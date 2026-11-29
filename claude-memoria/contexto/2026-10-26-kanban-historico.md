@@ -376,3 +376,65 @@ Nenhum cartão foi recusado pelo GitHub, e a sessão do navegador interno ficou 
 - #99 depende do escopo dos testes de campo, que é do Eric.
 - #14 (o épico) e #27 (a cópia e a sincronização) seguem até a última réplica.
 - Nada foi commitado nem replicado; os commits do principal foram lidos no arquivo `.git/logs/HEAD`, sem rodar git; este registro é o único arquivo do repositório principal tocado por esta sessão.
+
+<!-- ! Alteração de IA - Revisar: seção nova (28/11/2026) com o fechamento do Kanban do orientador e dos Status Reports: comentários nos Status Reports #12 e #13, 5 cartões fechados na coluna Producao (concluído), o #99 movido para Testes em DEV, o comentário no épico #14, os 2 cartões novos já fechados (issues #100 e #101) e o estado do quadro ao fim.
+     ! Motivo: o Eric aprovou no quadro de perguntas a lista de `.superpowers/sdd/pos-fase-4/kanban-28-11.md` para o fechamento do projeto; sem esta seção a próxima sessão não saberia o que já foi fechado, por que os cartões novos são TSK-DOC-016 e 017 e não os 010 e 011 da lista (esses IDs já eram das issues #70 e #71), nem como o quadro ficou. -->
+## 11. Fechamento do Kanban e dos Status Reports (28/11/2026)
+
+Pedido do Eric em 28/11/2026, repassado pela sessão principal, com a lista e os textos em `.superpowers/sdd/pos-fase-4/kanban-28-11.md`. As respostas dele no quadro de perguntas: "#12 de hoje e #13 final", "Publicar os dois", "Criar dois, já fechados" e "Push feito". Cada comentário e cada nota saiu palavra por palavra do arquivo: antes de publicar, a soma SHA-256 do campo no navegador foi comparada com a do texto lido do arquivo por script, e só se publicou com as duas iguais. A coluna Producao é a de concluído.
+
+### 11.1 Status Reports
+
+- **#12** (reunião de 27/11/2026): terceiro comentário, a atualização de 27/11 (o TCC na versão 7, com o que mudou nas versões 6 e 7; a coletânea de erros sorteados; `docs/` no estado final; o roteiro de arguição). Segue aberto.
+- **#13** (o Status Report final): comentário com o status do projeto (o resultado central da Fase 5, o TCC na versão 7, os ODS, o hub como central), o que está em andamento, os impedimentos e a apresentação de 04/12/2026. Segue aberto.
+
+O corpo das duas issues, que é do professor, ficou intacto, e nenhum comentário cita nome de integrante.
+
+### 11.2 Os 5 cartões fechados em Producao, cada um com a sua nota
+
+| Issue | ID | Coluna antes | O que a nota de fechamento diz |
+|---|---|---|---|
+| #92 | TSK-POS4-006 (Q8) | Fazendo | O texto final saiu em Word e PDF nas versões 5, 6 e 7; a final é a 7, conferida sem marcação de IA. |
+| #28 | TSK-DOC-002 (.docx do TCC) | Fazendo | A versão final, no template ABNT da disciplina, está em `TCC/`, com o PDF ao lado. |
+| #93 | TSK-INS-003 (I5) | Testes em DEV | As execuções do GitHub Actions foram lidas; o resumo está na FT008 e no relatório do instalador. |
+| #94 | TSK-INS-004 (I7) | Fazendo | O relatório do instalador e o texto do TCC dizem o que cada sistema provou, com a limitação e o trabalho futuro. |
+| #27 | TSK-DOC-001 (cópia e sincronização) | Fazendo | A pasta `projeto/` está em dia até o commit da coletânea (28/11/2026), replicada commit a commit. |
+
+### 11.3 Os que seguem abertos
+
+- **#99** (TSK-POS4-010): de Fazendo para Testes em DEV, com o comentário da coletânea (64 cartas, `coletanea.py`, feature FT007); vai para Producao depois da rodada de 5 casos com o modelo pelo botão do hub. O título continua "Testes de campo para a banca (decisão 170, a especificar pelo Eric)", porque a lista não pedia mudança nele.
+- **#14** (épico EP001): continua em Fazendo, aberto, com o comentário de que fica aberto até a rodada da coletânea com o modelo (#99).
+
+### 11.4 Os 2 cartões criados, já fechados em Producao
+
+| Issue | ID | Título | Tipo | Feature | Sprint |
+|---|---|---|---|---|---|
+| #100 | TSK-DOC-016 | Versões 6 e 7 do documento do TCC | Documentacao | EP001 | Sprint 3 (Novembro) |
+| #101 | TSK-DOC-017 | Atualização final do repositório da disciplina | Documentacao | EP001 | Sprint 3 (Novembro) |
+
+A descrição e o critério de aceite saíram do arquivo da lista, com a primeira letra em maiúscula, porque no formulário o texto abre o campo, e com o critério já marcado. Antes de marcar os critérios, três conferências:
+
+- Os dois arquivos da versão 7 (`TCC_v7_20261127.docx` e `.pdf`) estão em `TCC/` do clone.
+- O passo "Verificar estrutura de docs" do `.github/workflows/ci.yml` rodou na pasta do clone e imprimiu "Documentacao OK" (1 épico e 8 features).
+- A página de commits do GitHub mostrou no topo do main, nessa ordem, 1ea858c ("Coletânea de erros sorteados para a banca"), 57b3cc6 e 8da9c7a ("Atualização final: docs/ no estado final, README e TCC v7").
+
+### 11.5 O que não bateu com a lista
+
+- **IDs dos cartões novos.** A lista dizia que o próximo TSK-DOC livre era o 010, porque "o registro do Kanban vai até TSK-DOC-009". No GitHub, a busca por TSK-DOC achou de 001 a 015, e o 010 e o 011 são o #70 e o #71 (seção 8 deste registro). Os dois cartões saíram como TSK-DOC-016 e TSK-DOC-017, com o título e o texto da lista; a busca por "TSK-DOC-016" e por "TSK-DOC-017" não achou nada antes da criação.
+- **Área de transferência.** No clique em "Comment" do #13, a página do GitHub escreveu na área de transferência do Windows, e o aplicativo avisou; o comentário saiu certo.
+
+### 11.6 Estado do quadro ao fim (contagem por coluna no próprio quadro, 28/11/2026)
+
+- No Status: 5 (Status Reports #9 a #13).
+- Fazendo: 1 (#14).
+- Testes em DEV: 1 (#99).
+- Producao: 90 (os 83 de 26/11, mais #27, #28, #92, #93, #94, #100 e #101).
+- Backlog, Refinamento, A Fazer, Merge e Testes em HOM: 0.
+
+São 97 itens no quadro. As issues abertas no repositório são 11 (#1, #9 a #14, #76, #77, #78 e #99), conferidas pela busca de issues abertas: as 16 de 26/11 menos as 5 fechadas hoje.
+
+### 11.7 O que fica
+
+- O #99 vai para Producao, e o épico #14 pode fechar, depois da rodada de 5 casos da coletânea com o modelo, pelo botão do hub.
+- Os Status Reports #9 a #13 seguem abertos, como estavam.
+- Nada foi commitado nem replicado, e nenhum comando git rodou. No repositório principal, esta sessão tocou só este registro; no clone, só leu arquivos (o `ci.yml`, o modelo `task.yml` e a pasta `TCC/`).
