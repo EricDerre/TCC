@@ -1,0 +1,51 @@
+{
+ "_tag": "! Alteração de IA - Revisar: relatório do corte do bloco b05b: o que mudou, os números retirados com o motivo, as tabelas e figuras que mudaram de lugar e as dúvidas (revisão final do documento do TCC, 30/11 e 01/12/2026).",
+ "_motivo": "! Motivo: a revisão final do documento do TCC (decisões 198 a 205) cita cada número pelo arquivo de origem; o arquivo foi copiado da pasta de trabalho para o Memorial, sem mudar o conteúdo.",
+ "bloco": "b05b",
+ "o_que_mudou": [
+  "Seção 5.7: o texto passou a parágrafos curtos, um por assunto, na ordem pedida: a métrica primária, o intervalo de Wilson, os testes entre condições (McNemar, Q de Cochran, Holm, g de Cohen, efeito mínimo detectável, trocas de rótulo e prompts idênticos), o MTTR e o Task Success, a linha de base manual, a métrica da trilha e as regras fixadas antes de medir; todas as chamadas de citação continuam.",
+  "Seção 5.7, linha de base manual: ficou o que o leitor precisa para confiar na medida (quem, o quê, a página com o material capturado antes, a ordem sorteada, o treino, o limite de 10 minutos, onde o relógio começa e para, o que conta como corrigido, o perfil dos três e o que fugiu do protocolo, com as remissões ao Apêndice E e à seção 6.9.3); o passo a passo do perfil, do tutorial, do que roda antes, do que a página leva, de como a sessão corre, do aviso de que algo atrapalhou, dos três lugares em que a sessão fica guardada e de como ela é trazida foi para o fragmento E-protocolo.",
+  "Seção 5.7, regras da Fase 4: as oito regras ficaram num parágrafo, cada uma pelo que fixa e com o código entre parênteses uma vez, com o limite do prompt na tela e a remissão à tabela da seção 6.7.4; as duas exceções declaradas (R1 mais larga que o plano; R2 lida pelos casos que a tela perde, leitura fixada entre duas corridas) ficaram num parágrafo curto.",
+  "Seção 5.7, regras da Fase 5: as regras passaram a ser ditas em palavras, sem os códigos L1 a L15 (a unidade e o resumo de cada lado, o que fica fora da média e o piso, a anulação, os intervalos por reamostragem, o teste dos sinais com o empate de 5 s, as três condições do veredito em lista, o Task Success, por que não há veredito por tipo e o que entrou depois de fixadas as regras); a lista numerada, com o enunciado inteiro de cada regra e os valores de p, foi para o fragmento E-regras, como tabela, com o parágrafo do que entrou depois (a conferência da corrida a frio, com o critério, e a conta exploratória).",
+  "Seção 5.7: saíram as datas de dia, a versão do protocolo, os números de corrida, os códigos das regras de leitura da Fase 5 e a história da primeira corrida de medida do agente além do necessário; as sessões passaram a 'num intervalo de seis dias'.",
+  "Seção 5.8: o hub e a seleção de cenários pelo Git ficaram em cinco frases, que descrevem o que existe, com a remissão ao Apêndice F; a coletânea de erros sorteados entrou em uma frase, como uso do produto e sem número; ficou a frase de que as corridas que valem como medida são lançadas à parte, pela linha de comando, com uma oração sobre o que tem tempo gravado nelas; o detalhe (as vistas, o botão, os diagramas, o tempo de cada etapa, as contagens da coletânea e as três regras da seleção, com o prazo de sete dias) foi para os fragmentos F-hub e F-selecao-git.",
+  "Seção 5.8: o relatório por caso, os filtros de texto, a árvore de decisão e a revisão humana ficaram quase iguais, com as frases longas quebradas; a lista dos campos do relatório ficou resumida no corpo e inteira no fragmento F-hub; a barra de progresso ficou em uma frase (as duas etapas e a estimativa sem correção token a token foram para o fragmento F-hub); os três experimentos em texto viraram uma lista.",
+  "Seção 5.9: o parágrafo do Memorial ficou em frases curtas, com o endereço do repositório e 'mais de duzentas decisões numeradas' no lugar da contagem com data; saiu a frase da cópia no repositório da disciplina e do quadro de tarefas do orientador; o trecho das participações da inteligência artificial ficou letra por letra (copiado por script do bloco antes do corte e conferido), com o comentário de fonte logo depois; as frases da marcação e dos arquivos entregues passaram a um parágrafo próprio.",
+  "Marcação: os comentários de marcação antigos ficaram só nos parágrafos que continuam quase iguais (os métodos estatísticos, o MTTR e o Task Success, a métrica da trilha, a criação da seção 5.8, 'sugestão em linha' e o parágrafo do apoio de inteligência artificial); os demais saíram com os parágrafos reescritos."
+ ],
+ "numeros_retirados": [
+  {
+   "numero": "197",
+   "motivo": "contagem das decisões numeradas com data de dia; trocada por 'mais de duzentas decisões numeradas', como pedido (o número mudava a cada dia; a fonte ficou no comentário: 205 decisões em 30/11/2026)",
+   "secao": "5.9"
+  },
+  {
+   "numero": "3",
+   "motivo": "bastidor: versão do protocolo da linha de base ('na versão 3'), que vinha com data de dia",
+   "secao": "5.7"
+  },
+  {
+   "numero": "2",
+   "motivo": "bastidor: versão 2 do protocolo (a forma presencial, que ficou como reserva); o fragmento E-protocolo diz 'a forma presencial', sem o número da versão",
+   "secao": "5.7"
+  }
+ ],
+ "citacoes_retiradas": [],
+ "figuras_e_tabelas_retiradas": [],
+ "limitacoes_retiradas": [
+  "A chamada ao modelo não mudou, e por isso a estimativa da geração não é corrigida token a token (barra de progresso, seção 5.8; a frase não saiu do documento: foi para o fragmento F-hub)",
+  "A vista Métricas mostra em gráficos de barras, por corrida, o tempo de reparo, o Task Success e a confiança dos diagnósticos [...] com a ressalva do Task Success (seção 6.8) (item do inventário que é descrição do hub, e não limitação; foi para o fragmento F-hub)"
+ ],
+ "titulos_mudados": [],
+ "duvidas": [
+  "Tamanho: o corpo ficou com cerca de 3.920 palavras (41% a menos), no limite de cima da faixa pedida (3.300 a 3.900). O que resta é método, ressalva e citação a que os outros blocos remetem (Wilson e McNemar, b e c, a reamostragem, a regra R1 como rodou, as regras R3 e R5, o limite do prompt, a métrica da trilha, o relógio da linha de base e as regras do veredito da Fase 5).",
+  "Do corpo saíram, para o Apêndice E, três detalhes que o pedido não listava entre os que ficam: o que o navegador registrou em cada tipo de cenário (a chamada à API, o HTML e a imagem da tela), a regra do cenário em que só um lado chega ao fim (teste dos sinais) e a nota de que a conta do piso mostra o que a regra do veredito daria.",
+  "A ressalva da regra R2 não estava na seção 5.7: foi trazida do que o documento já diz dela (seções 6.7 e 7), com o comentário de fonte de lá (roadmap.md §2.19 e §2.21; decisões 82, 97 e 98), porque o pedido cita a ressalva da R1 e da R2.",
+  "As citações de Bacchelli e Bird (2013) e de Cynthia et al. (2026) passaram da forma no corpo da frase à forma entre parênteses, para o hub caber em três frases; as obras e os anos não mudaram. O achado de Cynthia et al. sobre comentário longo foi para o fragmento F-hub, com a chamada.",
+  "O bloco b06b remete à seção 5.8 em dois pontos da seção 6.7.6: 'só o roteiro e o modelo têm tempo gravado (seção 5.8)', que a 5.8 atende com uma oração (o detalhe está no fragmento F-hub), e 'uma coletânea de 64 cartas (seção 5.8)'. A seção 5.8 traz a coletânea sem número, pela decisão 204; a contagem está no fragmento F-hub, e o número no corpo da 6.7.6 é assunto do bloco b06b.",
+  "A seção 4.1.14 (bloco b04) diz que cada integrante fez os dez cenários 'depois de um treino sem cronômetro'; numa das três sessões o treino veio sem o exercício de seletor, o que a seção 5.7 declara. Não mexi em outro bloco.",
+  "O verbete 'Hub de revisão' do glossário (bloco b09) ainda traz 'Desde 25/11/2026 é também a central do projeto, aberta pelo Cobaia.exe'; a seção 5.8 já não tem a data nem o nome do executável.",
+  "No fragmento E-regras, a regra L9 traz as duas condições do plano e a terceira (a maioria dos cenários do mesmo lado da média), que a leitura em código acrescentou antes de qualquer medida, como o texto da seção 5.7 já dizia; a regra L2 diz 'temperatura baixa', como o texto, e não o valor que está no plano, e a regra L7 diz 'semente fixa', sem o número da semente, para não trazer número novo ao documento.",
+  "A seção 5.7 não ganhou frase de abertura: ela não tem subtítulos, e a frase custava palavras sem dizer método."
+ ]
+}

@@ -225,6 +225,10 @@ NAV = [
     ("Pesquisa e documentação", [
         ("pesquisa", "Pesquisa", "As rodadas de literatura, as afirmações verificadas e os filtros adotados."),
         ("ferramental", "Ferramental", "As ferramentas locais, a economia de tokens e a medição do servidor de memória do código."),
+        # ! Alteração de IA - Revisar: (01/12/2026) aba da revisão final do documento do TCC; o id entra junto com a seção (secao_revisao_final).
+        # ! Motivo: a revisão final (decisões 198 a 207) é uma análise nova e, pela regra do painel, vira uma aba lida dos JSON gravados; ela é do grupo da documentação, depois do ferramental.
+        ("revisao", "Revisão final do TCC", ("O documento do TCC ficou mais curto e mais direto? A revisão final: as medidas da versão 7 e da versão 8, bloco a bloco, e as notas "
+                                            "que os leitores (modelos de linguagem) deram à versão 7.")),
     ]),
 ]
 
@@ -2217,6 +2221,27 @@ function instNiveis(){
         tooltip:{callbacks:{label: c => c.dataset.label+': '+(c.datasetIndex === 0 ? L[c.dataIndex].primeira_texto : L[c.dataIndex].ultima_texto), footer: it => { const c = L[it[0].dataIndex]; return c.sistema+'; pedido até N'+c.pedido+'; '+c.rodadas+(c.rodadas === 1 ? ' rodada' : ' rodadas'); }}}},
       scales:{x:{min:0, max:4, ticks:{stepSize:1, callback: v => 'N'+v}, title:{display:true, text:'nível da prova alcançado (N0: nenhum passou)'}}, y:{ticks:{autoSkip:false}}}}});
 }
+// ! Alteração de IA - Revisar: (01/12/2026) os dois gráficos da aba "revisao" (a revisão final do documento do TCC): por bloco do documento, as palavras de texto e as palavras por
+// frase em média, na versão 7 e na versão 8, em barras deitadas lado a lado. `revisaoBarras` desenha os dois, e a caixa cresce com o número de blocos, como no gráfico do instalador.
+// ! Motivo: a revisão final só existia no registro em Markdown, e a regra do painel pede um ou dois gráficos lidos dos JSON. As barras são deitadas porque os nomes dos blocos são
+// longos e onze pares de barras em pé não cabem na largura de um celular; o rótulo é o nome partido no dois-pontos, e o nome inteiro vai na dica. As cores vêm de CORES_DA_REVISAO
+// (tokens da paleta), e os números da dica e do eixo saem no formato brasileiro.
+function revisaoBarras(id, campo, titulo, casas){
+  const R = T.revisao||{}; const L = R.blocos||[]; const V = R.versoes||[]; const N = R.nomes||{}; const C = R.cores||{};
+  if(!L.length) return;
+  const caixa = document.getElementById(id); if(caixa) caixa.parentElement.style.height = Math.max(320, L.length * 44 + 110) + 'px';
+  const num = v => v == null ? 'sem medida' : v.toLocaleString('pt-BR', {minimumFractionDigits: casas, maximumFractionDigits: casas});
+  grafico(id, {type:'bar', data:{labels: L.map(b => b.rotulo), datasets: V.map(v => ({label: N[v], data: L.map(b => (b[v]||{})[campo] ?? null), backgroundColor: css(C[v])}))},
+    options:{responsive:true, maintainAspectRatio:false, indexAxis:'y', locale:'pt-BR',
+      plugins:{tooltip:{callbacks:{title: it => L[it[0].dataIndex].nome, label: c => c.dataset.label+': '+num(c.raw)}}},
+      scales:{x:{beginAtZero:true, title:{display:true, text: titulo}}, y:{ticks:{autoSkip:false}}}}});
+  // ! Alteração de IA - Revisar: (01/12/2026) com as fontes da página ainda carregando, o gráfico é desenhado de novo quando elas terminam.
+  // ! Motivo: aberto direto no endereço da aba (#revisao), o Chart.js mediu os rótulos com a fonte de reserva (eixo de 154 px) e os desenhou com a IBM Plex Sans, que chega
+  // depois (o rótulo "abertura e seções 6.1 a 6.6" ocupa 146 px), e a primeira letra saiu cortada na borda. Um gráfico novo mede os rótulos de novo, já com a fonte certa.
+  if(document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => revisaoBarras(id, campo, titulo, casas));
+}
+function revisaoPalavras(){ revisaoBarras('g-revisao-palavras', 'palavras', 'palavras de texto do bloco, sem as tabelas', 0); }
+function revisaoFrase(){ revisaoBarras('g-revisao-frase', 'por_frase', 'palavras por frase, em média', 1); }
 // aba Avaliação da trilha (04/11/2026, corrida 22): TPR, TNR e o produto por sinal (o acaso dá 0,25) e as mutações pelo nó apontado
 function triSinais(){
   const A = T.trilha||{}; const S = A.sinais||[];
@@ -2429,6 +2454,9 @@ DESENHAR_TOPICOS = {"modelos": ["modGraficos"], "comparacao": ["cmpEtapas"], "pe
                     "analista": ["analistaPortoes", "analistaSequencia", "analistaLeituras", "analistaCasos"],
                     "medicao": ["medTempo", "medSucesso"],
                     "instalador": ["instNiveis"],
+                    # ! Alteração de IA - Revisar: (01/12/2026) os dois gráficos da aba "revisao" (palavras de texto e palavras por frase, por bloco, nas versões 7 e 8 do documento do TCC).
+                    # ! Motivo: sem o registro aqui, a aba abriria com as caixas dos gráficos vazias, porque o painel só desenha o gráfico da aba que está à vista.
+                    "revisao": ["revisaoPalavras", "revisaoFrase"],
                     "biblioteca": ["bibFiltros", "bibReavaliacao"], "cenarios": ["cenMttr", "cenSucesso"], "trilha": ["triSinais", "triMutacoes"], "experimento": ["expAcerto", "expTrocas"]}
 SELETORES_TOPICOS = {"sel-cq-conj": "cqTrajetoria", "sel-cq-met": "cqTrajetoria", "sel-cq-conf": "cqConfronto", "sel-tb-met": "tbGeneraliza", "sel-cz-met": "czLeitores",
                      "sel-rec-bib": "recMetodos", "sel-rec-met": "recMetodos", "sel-fer-met": "ferMcp"}
@@ -6233,6 +6261,253 @@ do projeto respondendo); N0 quer dizer que nenhum passou, e nem toda célula ped
     return dados_js, html_
 
 
+# ! Alteração de IA - Revisar: (01/12/2026) a aba "revisao", lida só de `medidas-v7.json`, `medidas-v8.json` e `painel-consolidado.json` (pasta `dados/revisao-final-tcc/`) e do limiar
+# da frase longa, que gerar_dashboard lê do medidor: os cartões da versão 7 contra a versão 8 (palavras de texto das seções 1 a 7, palavras por frase, frases longas, páginas do texto e
+# do documento, datas e horas em parágrafo), os dois gráficos por bloco (palavras de texto e palavras por frase), a leitura curta com os limites do método e, recolhidas, a tabela das
+# medidas de cada bloco e a das notas dos leitores por bloco e critério. Nenhum número de resultado é digitado: tudo é lido ou contado dos arquivos.
+# ! Motivo: a revisão final (decisões 198 a 207) só existia no registro em Markdown (`revisao-final-do-tcc.md`) e nos JSON da pasta dela, e a regra do projeto pede uma aba para toda
+# análise nova. O que não vem dos três arquivos são os nomes dos critérios e dos níveis de nota da rubrica (`CRITERIOS_DOS_LEITORES`, `ESCALA_DOS_LEITORES`): os JSON só trazem C1 a C6,
+# e o teste compara os nomes com a rubrica entregue aos leitores (`rubrica-dos-leitores.md`), para eles não ficarem para trás. As páginas do texto vão da página da Introdução até a
+# anterior às Referências, e as dos apêndices, da página do primeiro apêndice até a última, as mesmas contas da seção 8 do registro da revisão. O bloco sem palavras de texto nas duas
+# versões (as referências) fica fora dos gráficos. Sem um dos arquivos de medidas, a aba sai com o aviso de onde ele vem; sem o das notas, sai só com as medidas.
+TITULO_DA_REVISAO = "A revisão final deixou o documento mais curto e mais direto?"
+NOMES_DAS_VERSOES = {"v7": "versão 7", "v8": "versão 8"}
+# o antes e o depois com as mesmas cores do gráfico do instalador (primeira e última rodada), para o painel mostrar o par sempre do mesmo jeito
+CORES_DA_REVISAO = {"v7": CORES_DO_INSTALADOR["primeira"], "v8": CORES_DO_INSTALADOR["ultima"]}
+CRITERIOS_DOS_LEITORES = {"C1": "propósito", "C2": "conteúdo e evidência", "C3": "coesão e coerência", "C4": "concisão", "C5": "clareza e autossuficiência", "C6": "convenções"}
+ESCALA_DOS_LEITORES = {4: "exemplar", 3: "bom", 2: "regular", 1: "fraco"}
+# no consolidado, o leitor sem contexto se chama "frio-<modelo>", e o com contexto, "contexto-<modelo>"
+PREFIXO_SEM_CONTEXTO, PREFIXO_COM_CONTEXTO = "frio-", "contexto-"
+INICIO_DO_TEXTO = re.compile(r"^1\s")       # a parte "1 INTRODUÇÃO" do PDF
+FIM_DO_TEXTO, INICIO_DOS_APENDICES = "REFERÊNCIAS", "APÊNDICE"
+PASTA_DA_REVISAO = "Documentacao/memorial/5-metodo-e-ferramental/dados/revisao-final-tcc/"
+
+
+def milhar(n) -> str:
+    """Inteiro com o ponto dos milhares: 35528 vira 35.528."""
+    return f"{int(n):,}".replace(",", ".")
+
+
+def _plural(n: int, singular: str, plural: str) -> str:
+    return f"{n} {singular if n == 1 else plural}"
+
+
+def _lista_com_e(itens: list[str]) -> str:
+    if not itens:
+        return "sem nome"
+    return itens[0] if len(itens) == 1 else ", ".join(itens[:-1]) + " e " + itens[-1]
+
+
+def _medidas_da_revisao_validas(m) -> bool:
+    return isinstance(m, dict) and bool(m.get("blocos")) and bool(m.get("medidas_por_bloco")) and bool(m.get("total"))
+
+
+def _paginas_da_revisao(m: dict) -> dict | None:
+    """As páginas do documento, do texto (da Introdução até a anterior às Referências) e dos apêndices (do primeiro até a última página), de `formato_pdf`; None sem o PDF."""
+    pdf = m.get("formato_pdf") or {}
+    partes = pdf.get("pagina_de_cada_parte") or {}
+    inicio = next((p for nome, p in partes.items() if INICIO_DO_TEXTO.match(nome)), None)
+    fim = partes.get(FIM_DO_TEXTO)
+    apendice = min((p for nome, p in partes.items() if nome.startswith(INICIO_DOS_APENDICES)), default=None)
+    if not pdf.get("paginas") or None in (inicio, fim, apendice):
+        return None
+    return {"documento": pdf["paginas"], "texto": fim - inicio, "apendices": pdf["paginas"] - apendice + 1}
+
+
+def _variacao(antes, depois) -> str:
+    if not antes:
+        return "sem base para a conta"
+    pct = 100 * (depois - antes) / antes
+    return f"{fmt(-pct)}% a menos" if pct < 0 else f"{fmt(pct)}% a mais" if pct > 0 else "sem mudança"
+
+
+def _rotulo_do_bloco(nome: str) -> list[str]:
+    """O nome do bloco sem o parêntese do fim, partido no dois-pontos, para o rótulo do gráfico caber em poucas linhas; o nome inteiro vai na dica."""
+    return re.sub(r"\s*\(.*\)$", "", nome).split(": ")
+
+
+def _nota_dos_leitores(v) -> str:
+    return "sem nota" if v is None else fmt(v, 2)
+
+
+def _media(valores) -> float | None:
+    vs = [v for v in valores if v is not None]
+    return sum(vs) / len(vs) if vs else None
+
+
+def _celula_das_notas(v: dict, n_leitores: int) -> str:
+    """A média de todos e, entre parênteses, a dos sem contexto, a dos com contexto e a amplitude; quando menos leitores deram nota, quantos deram."""
+    amp = v.get("amplitude")
+    amp = "sem nota" if amp is None else str(amp) if isinstance(amp, int) else fmt(amp, 2)
+    fim = "" if v.get("n") == n_leitores else f"; {_plural(v.get('n') or 0, 'leitor', 'leitores')}"
+    return f"{_nota_dos_leitores(v.get('todos'))} ({_nota_dos_leitores(v.get('sem_contexto'))} / {_nota_dos_leitores(v.get('com_contexto'))}; {amp}{fim})"
+
+
+def _leitores_da_revisao(cons: dict) -> dict:
+    """Quantos leitores, quantos sem e com contexto, os modelos, e os modelos que têm o leitor com contexto e não têm o sem contexto."""
+    ids = [str(i) for i in cons.get("leitores") or []]
+    sem = sorted(i[len(PREFIXO_SEM_CONTEXTO):] for i in ids if i.startswith(PREFIXO_SEM_CONTEXTO))
+    com = sorted(i[len(PREFIXO_COM_CONTEXTO):] for i in ids if i.startswith(PREFIXO_COM_CONTEXTO))
+    def nome(m: str) -> str:
+        return m[:1].upper() + m[1:]
+    return {"n": len(ids), "sem": len(sem), "com": len(com), "modelos": [nome(m) for m in sorted(set(sem) | set(com))],
+            "sem_par": [nome(m) for m in sorted(set(com) - set(sem))]}
+
+
+def _concordancia_dos_leitores(cons: dict) -> tuple[int, int, int] | None:
+    """(células com amplitude até k, células com dois leitores ou mais, k), com o k lido do nome do campo do consolidado."""
+    total = cons.get("celulas_com_dois_ou_mais_leitores")
+    for chave, n in cons.items():
+        m = re.fullmatch(r"celulas_com_amplitude_ate_(\d+)", chave)
+        if m and isinstance(n, int) and isinstance(total, int):
+            return n, total, int(m.group(1))
+    return None
+
+
+def _notas_da_revisao(cons: dict, nomes_dos_blocos: dict) -> tuple[str, tuple[str, float] | None]:
+    """A tabela das notas por bloco e critério, com a média de cada bloco e a de cada critério, e o critério de menor média."""
+    notas = cons.get("notas") or {}
+    n = len(cons.get("leitores") or [])
+    crits = sorted({c for crit in notas.values() for c in crit}, key=lambda c: (int(re.sub(r"\D", "", c) or 0), c))
+    ordem = [b for b in nomes_dos_blocos if b in notas] + [b for b in notas if b not in nomes_dos_blocos]
+    linhas = []
+    for b in ordem:
+        linhas.append([esc(nomes_dos_blocos.get(b, b))] + [_celula_das_notas(notas[b][c], n) if c in notas[b] else "sem nota" for c in crits]
+                      + [_nota_dos_leitores(_media(notas[b][c].get("todos") for c in crits if c in notas[b]))])
+    medias = {c: _media(notas[b][c].get("todos") for b in ordem if c in notas[b]) for c in crits}
+    linhas.append(["<strong>Média dos blocos</strong>"] + [_nota_dos_leitores(medias[c]) for c in crits]
+                  + [_nota_dos_leitores(_media(v.get("todos") for b in ordem for v in notas[b].values()))])
+    cab = ["Bloco"] + [f"{c} {CRITERIOS_DOS_LEITORES.get(c, '')}".strip() for c in crits] + ["Média do bloco"]
+    menor = min((c for c in crits if medias[c] is not None), key=lambda c: medias[c], default=None)
+    return tabela(cab, linhas, raw=True), ((menor, medias[menor]) if menor else None)
+
+
+def secao_revisao_final(v7: dict | None, v8: dict | None, leitores: dict | None, frase_longa: int | None) -> tuple[dict, str]:
+    if not (_medidas_da_revisao_validas(v7) and _medidas_da_revisao_validas(v8)):
+        falta = {(False, True): "o primeiro", (True, False): "o segundo"}.get((_medidas_da_revisao_validas(v7), _medidas_da_revisao_validas(v8)), "os dois")
+        return {}, (f'<section id="revisao" hidden>\n<h1>{TITULO_DA_REVISAO}</h1>\n<p class="lead">As medidas da revisão final ainda não estão disponíveis. A aba lê dois arquivos, '
+                    f'<code>medidas-v7.json</code> e <code>medidas-v8.json</code>, em <code>{PASTA_DA_REVISAO}</code>, e falta {falta}, ou ele está vazio. Os dois são gravados por '
+                    '<code>python ferramentas/revisao_final_tcc.py --json</code>, com o PDF e o Word de cada versão (<code>--pdf</code> e <code>--docx</code>).</p>\n</section>')
+    t7, t8 = v7["total"], v8["total"]
+    mb7, mb8 = v7["medidas_por_bloco"], v8["medidas_por_bloco"]
+    nomes = dict(v8["blocos"])
+    blocos = []
+    for b, nome in nomes.items():
+        a, d = mb7.get(b) or {}, mb8.get(b) or {}
+        if not (a.get("palavras_no_texto") or d.get("palavras_no_texto")):
+            continue
+        blocos.append({"id": b, "nome": nome, "rotulo": _rotulo_do_bloco(nome),
+                       "v7": {"palavras": a.get("palavras_no_texto"), "por_frase": a.get("palavras_por_frase_media")},
+                       "v8": {"palavras": d.get("palavras_no_texto"), "por_frase": d.get("palavras_por_frase_media")}})
+    dados_js = {"blocos": blocos, "versoes": list(NOMES_DAS_VERSOES), "nomes": NOMES_DAS_VERSOES, "cores": CORES_DA_REVISAO}
+
+    p7, p8 = t7["palavras_no_texto"], t8["palavras_no_texto"]
+    m7, m8 = t7["palavras_por_frase_media"], t8["palavras_por_frase_media"]
+    f7, f8 = t7["frases"], t8["frases"]
+    l7, l8 = t7["frases_longas"], t8["frases_longas"]
+    pg7, pg8 = _paginas_da_revisao(v7), _paginas_da_revisao(v8)
+    paginas = pg7 is not None and pg8 is not None
+    datas7 = ((v7.get("datas") or {}).get("por_tipo_de_linha") or {}).get("paragrafo", 0)
+    datas8 = ((v8.get("datas") or {}).get("por_tipo_de_linha") or {}).get("paragrafo", 0)
+    sobra = Counter(x.get("padrao", "") for x in (v8.get("datas") or {}).get("lista") or [] if x.get("tipo") == "paragrafo")
+    caiu = (p8 < p7) + (m8 < m7)
+    comeco = {2: "Sim", 1: "Em parte", 0: "Não"}[caiu]
+    variacao = _variacao(p7, p8)
+    longas_txt = f"Frases de {frase_longa} palavras ou mais" if frase_longa else "Frases longas"
+    pct7, pct8 = t7.get("frases_longas_pct"), t8.get("frases_longas_pct")
+
+    lead_ = (f"{comeco}: as seções 1 a 7 foram de {milhar(p7)} para {milhar(p8)} palavras de texto ({variacao}) e de {fmt(m7)} para "
+             f"{fmt(m8)} palavras por frase, em média")
+    if paginas:
+        lead_ += f"; o documento foi de {pg7['documento']} para {pg8['documento']} páginas"
+        if pg8["apendices"] > pg7["apendices"]:
+            lead_ += ", porque o detalhe que saiu do texto foi para os apêndices"
+    lead_ += "."
+    nota_ = ("A versão 7 é o documento antes da revisão, e a versão 8, o gerado depois dela. O medidor (<code>ferramentas/revisao_final_tcc.py</code>) conta as palavras e as frases do "
+             "texto, sem as tabelas, e as datas, bloco a bloco, na fonte do documento, e as páginas no PDF. Nesta aba, o texto é o das seções 1 a 7; os outros blocos são os "
+             "pré-textuais, as referências e o glossário com os apêndices. As notas vêm de um painel de leitores: modelos de linguagem que leram a versão 7, cada um sozinho, e deram "
+             "notas por critério.")
+
+    itens_kpi = [("Palavras de texto, seções 1 a 7", f"{milhar(p7)} para {milhar(p8)}", f"versão 7 e versão 8; {variacao}"),
+                 ("Palavras por frase, em média", f"{fmt(m7)} para {fmt(m8)}", f"em {milhar(f7)} e {milhar(f8)} frases das seções 1 a 7"),
+                 (longas_txt, f"{milhar(l7)} para {milhar(l8)}", f"{fmt(pct7)}% e {fmt(pct8)}% das frases" if None not in (pct7, pct8) else "nas seções 1 a 7")]
+    if paginas:
+        itens_kpi += [("Páginas do texto, seções 1 a 7", f"{pg7['texto']} para {pg8['texto']}", "no PDF, da Introdução até antes das Referências"),
+                      ("Páginas do documento", f"{pg7['documento']} para {pg8['documento']}", f"os apêndices foram de {pg7['apendices']} para {pg8['apendices']} páginas")]
+    itens_kpi.append(("Datas e horas em parágrafo", f"{datas7} para {datas8}",
+                      "na versão 8, ficaram " + "; ".join(f"{n} de {padrao}" for padrao, n in sorted(sobra.items(), key=lambda x: (-x[1], x[0])))
+                      if sobra else "na versão 8, não ficou nenhuma"))
+
+    tab_medidas = tabela(["Bloco", "Palavras de texto, versão 7", "versão 8", "Palavras por frase, versão 7", "versão 8", f"{longas_txt}, versão 7", "versão 8"],
+                         [[nome] + [("sem medida" if (m.get(b) or {}).get(campo) is None else f((m.get(b) or {})[campo])) for campo, f in
+                                    (("palavras_no_texto", milhar), ("palavras_por_frase_media", fmt), ("frases_longas", milhar)) for m in (mb7, mb8)]
+                          for b, nome in nomes.items()]
+                         + [["Seções 1 a 7 (total)", milhar(p7), milhar(p8), fmt(m7), fmt(m8), milhar(l7), milhar(l8)]])
+
+    # a leitura: o tamanho do texto e das frases, para onde foi o detalhe e os limites do método (dos leitores e do medidor)
+    item_texto = ("<strong>O texto ficou mais curto e as frases, menores.</strong> " if caiu == 2 else "<strong>O tamanho do texto e das frases.</strong> ")
+    item_texto += f"{'As frases de ' + str(frase_longa) + ' palavras ou mais' if frase_longa else 'As frases longas'} foram de {milhar(l7)} para {milhar(l8)}"
+    item_texto += (f", e o número de frases subiu de {milhar(f7)} para {milhar(f8)}, porque as frases longas foram quebradas (decisão 198)." if f8 > f7 else ".")
+    bloco_notas, item_leitores = "", ("<strong>Limites do método: os leitores.</strong> As notas dos leitores não estão nesta aba: falta o arquivo <code>painel-consolidado.json</code>, "
+                                      "ou ele está vazio.")
+    if leitores and leitores.get("notas"):
+        tab_notas, menor = _notas_da_revisao(leitores, nomes)
+        info = _leitores_da_revisao(leitores)
+        if menor:
+            item_texto += (f" Na versão 7, o critério com a menor nota média dos leitores foi {CRITERIOS_DOS_LEITORES.get(menor[0], menor[0])} ({menor[0]}), "
+                           f"com {fmt(menor[1], 2)}.")
+        escala = f" As notas vão de {min(ESCALA_DOS_LEITORES)} ({ESCALA_DOS_LEITORES[min(ESCALA_DOS_LEITORES)]}) a {max(ESCALA_DOS_LEITORES)} ({ESCALA_DOS_LEITORES[max(ESCALA_DOS_LEITORES)]})."
+        bloco_notas = detalhes("As notas dos leitores na versão 7, por bloco e critério",
+                               f'<p class="nota">Cada célula traz a média dos {_plural(info["n"], "leitor", "leitores")} e, entre parênteses, a média dos sem contexto, a dos com contexto e a '
+                               f'amplitude (a maior nota menos a menor); quando menos leitores deram nota, o número deles vem junto.{escala}</p>' + tab_notas)
+        quem = "O leitor é um modelo" if info["n"] == 1 else f"Os {info['n']} leitores são modelos"
+        item_leitores = (f"<strong>Limites do método: os leitores.</strong> {quem} de linguagem ({_lista_com_e(info['modelos'])}), e não pessoas, da mesma família do agente de "
+                         "apoio que ajudou a escrever o documento; a literatura conferida recomenda avaliadores de famílias diferentes, e a preferência de cada modelo pelo "
+                         "próprio estilo não foi medida.")
+        if info["sem_par"]:
+            item_leitores += (f" Faltou o leitor sem contexto do modelo {_lista_com_e(info['sem_par'])}: ele foi barrado pelo filtro de segurança da plataforma, e o grupo seguiu "
+                              f"sem ele (decisão 198), com {_plural(info['sem'], 'leitor', 'leitores')} sem contexto e {info['com']} com contexto.")
+        item_leitores += " As notas são da versão 7: o painel de leitores não foi repetido sobre a versão 8, que foi medida por script."
+        conc = _concordancia_dos_leitores(leitores)
+        if conc:
+            item_leitores += (" A concordância entre os leitores não foi calculada por kappa nem por alfa de Krippendorff (medidas de concordância que descontam o acaso); o que existe "
+                              f"é a conta de que, em {conc[0]} de {_plural(conc[1], 'célula', 'células')} (bloco e critério), a maior e a menor nota diferem em até "
+                              f"{_plural(conc[2], 'ponto', 'pontos')}.")
+    itens_leitura = [item_texto]
+    if paginas:
+        item_pag = ("<strong>O detalhe foi para os apêndices.</strong> " if pg8["apendices"] > pg7["apendices"] else "<strong>As páginas.</strong> ")
+        item_pag += (f"O texto foi de {pg7['texto']} para {pg8['texto']} páginas e os apêndices, de {pg7['apendices']} para {pg8['apendices']}; "
+                     + ("por isso o documento inteiro " if pg8["apendices"] > pg7["apendices"] else "o documento inteiro ")
+                     + f"foi de {pg7['documento']} para {pg8['documento']} páginas.")
+        cresceu = max(blocos, key=lambda x: (x["v8"]["palavras"] or 0) - (x["v7"]["palavras"] or 0), default=None)
+        if cresceu and (cresceu["v8"]["palavras"] or 0) > (cresceu["v7"]["palavras"] or 0):
+            item_pag += (f" No primeiro gráfico, o bloco que mais cresceu foi “{esc(cresceu['nome'])}”, de {milhar(cresceu['v7']['palavras'])} para "
+                         f"{milhar(cresceu['v8']['palavras'])} palavras de texto.")
+        itens_leitura.append(item_pag)
+    itens_leitura += [item_leitores,
+                      "<strong>Limites do método: o medidor.</strong> O medidor separa as frases por regra, e abreviações, números com ponto e listas mudam a contagem; por isso as "
+                      "palavras por frase e as frases longas servem para comparar a versão 7 com a 8, e não como valor exato. "
+                      + (f"O limiar de {frase_longa} palavras" if frase_longa else "O limiar da frase longa") + " é do script, e não de uma fonte validada."]
+    fontes_ = [f"<code>{PASTA_DA_REVISAO}medidas-v7.json</code> e <code>medidas-v8.json</code> (<code>ferramentas/revisao_final_tcc.py</code>, com o PDF de cada versão)",
+               "<code>painel-consolidado.json</code>, na mesma pasta (as notas dos leitores, juntadas por script)",
+               "o registro da revisão, <code>Documentacao/memorial/5-metodo-e-ferramental/revisao-final-do-tcc.md</code>, seções 2 a 6 e 8; decisões 198 a 207"]
+    html_ = f"""<section id="revisao" hidden>
+<h1>{TITULO_DA_REVISAO}</h1>
+<p class="lead">{lead_}</p>
+<p class="nota">{nota_}</p>
+{kpis(itens_kpi)}
+<h2>Palavras de texto de cada bloco, na versão 7 e na versão 8</h2>
+<div class="chart alto"><canvas id="g-revisao-palavras"></canvas></div>
+<h2>Palavras por frase, em média, em cada bloco</h2>
+<div class="chart alto"><canvas id="g-revisao-frase"></canvas></div>
+{detalhes("As medidas de cada bloco, versão 7 e versão 8", tab_medidas)}
+{bloco_notas}
+{leitura(itens_leitura)}
+{fontes(fontes_)}
+</section>"""
+    return dados_js, html_
+
+
 def montar(ctx: dict) -> tuple[dict, str]:
     """ctx: dados (montar_dados), road, cartoes_corridas, md_para_html, md_doc_para_html, cq, blocos_cq, ineditos,
     curadoria, planilha_curadoria, recuperador, ablacao, medicao_mcp, readme. Devolve (dados_topicos, html)."""
@@ -6329,4 +6604,8 @@ def montar(ctx: dict) -> tuple[dict, str]:
     # ! Motivo: sem esta linha o id "instalador" estaria no mapa de navegação sem a seção correspondente, e o teste que confere as duas coisas falharia.
     d, h = secao_instalador(ctx.get("instalador_matriz"))
     partes.append(("instalador", d, h))
+    # ! Alteração de IA - Revisar: (01/12/2026) a aba da revisão final do documento do TCC entra na montagem; ela existe sempre (o mapa de navegação a lista) e, sem os arquivos de medidas, mostra o aviso.
+    # ! Motivo: sem esta linha o id "revisao" estaria no mapa de navegação sem a seção correspondente, e o teste que confere as duas coisas falharia.
+    d, h = secao_revisao_final(ctx.get("revisao_v7"), ctx.get("revisao_v8"), ctx.get("revisao_leitores"), ctx.get("revisao_frase_longa"))
+    partes.append(("revisao", d, h))
     return {k: d for k, d, _ in partes}, "\n".join(h for _, _, h in partes)

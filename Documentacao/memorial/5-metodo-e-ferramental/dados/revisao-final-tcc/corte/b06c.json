@@ -1,0 +1,91 @@
+{
+ "_tag": "! Alteração de IA - Revisar: relatório do corte do bloco b06c: o que mudou, os números retirados com o motivo, as tabelas e figuras que mudaram de lugar e as dúvidas (revisão final do documento do TCC, 30/11 e 01/12/2026).",
+ "_motivo": "! Motivo: a revisão final do documento do TCC (decisões 198 a 205) cita cada número pelo arquivo de origem; o arquivo foi copiado da pasta de trabalho para o Memorial, sem mudar o conteúdo.",
+ "bloco": "b06c",
+ "o_que_mudou": [
+  "6.8: a abertura e a subseção 6.8.1 viraram um texto só, com cada resultado dito uma vez; as regras de leitura passaram a ser ditas em palavras, sem os códigos L1 a L15; as tabelas das tentativas de cada integrante e da comparação refeita sem a sessão de cada integrante foram para o Apêndice D.",
+  "6.9: passou a ter as subseções 6.9.1 (o que moveu o acerto, com a tabela das relações encolhida), 6.9.2 (resposta à pergunta de pesquisa, com o agente entregue na primeira parte e a ressalva de que a AUROC não é calibração na segunda) e 6.9.3 (a lista única de limitações, em quatro grupos de ameaça à validade).",
+  "7: as frases de 322 e de 355 palavras viraram parágrafos curtos e listas: os cinco objetivos um a um, a resposta à pergunta, as contribuições, as limitações principais com a remissão à seção 6.9.3 e os trabalhos futuros em itens."
+ ],
+ "numeros_retirados": [
+  {
+   "numero": "1409",
+   "motivo": "repetido na seção da fase (limite do prompt, seção 6.7.1)",
+   "secao": "6.9"
+  },
+  {
+   "numero": "23,3%",
+   "motivo": "repetido na seção da fase (seção 6.3)",
+   "secao": "6.9"
+  },
+  {
+   "numero": "63,3%",
+   "motivo": "repetido na seção da fase (seção 6.3)",
+   "secao": "6.9"
+  },
+  {
+   "numero": "93,3%",
+   "motivo": "repetido na seção da fase (seção 6.3)",
+   "secao": "6.9"
+  },
+  {
+   "numero": "95,6%",
+   "motivo": "repetido na seção da fase (seção 6.3)",
+   "secao": "6.9"
+  },
+  {
+   "numero": "57,8%",
+   "motivo": "repetido na seção da fase",
+   "secao": "6.9"
+  },
+  {
+   "numero": "70,0%",
+   "motivo": "repetido na seção da fase",
+   "secao": "6.9"
+  },
+  {
+   "numero": "57,63",
+   "motivo": "repetido na seção da fase (experimento sem as notas do modelo, seção 6.7.5)",
+   "secao": "6.9"
+  },
+  {
+   "numero": "66,35",
+   "motivo": "repetido na seção da fase (experimento sem as notas do modelo, seção 6.7.5)",
+   "secao": "6.9"
+  },
+  {
+   "numero": "74,0",
+   "motivo": "repetido na seção da fase (ensaio dos dez cenários, seção 6.7.1)",
+   "secao": "6.9 e 7"
+  }
+ ],
+ "citacoes_retiradas": [],
+ "figuras_e_tabelas_retiradas": [
+  "Tabela: A comparação do tempo e do Task Success pelas regras L8 a L11: continua no corpo, com o título novo \"A comparação do tempo e do Task Success, pelas regras fixadas antes da medida\"",
+  "Tabela: As tentativas de cada integrante (só descrição; o integrante é um número): foi para o Apêndice D (fragmento D-fase5-b06c.md)",
+  "Tabela: A comparação refeita sem a sessão de cada integrante (conta exploratória): foi para o Apêndice D (fragmento D-fase5-b06c.md)"
+ ],
+ "limitacoes_retiradas": [],
+ "titulos_mudados": [
+  {
+   "de": "### 6.8.1 Agente contra pessoas: a corrida 28b e as três sessões",
+   "para": "(fundido à seção 6.8)"
+  },
+  {
+   "de": "(novo)",
+   "para": "### 6.9.1 O que moveu o acerto"
+  },
+  {
+   "de": "(novo)",
+   "para": "### 6.9.2 Resposta à pergunta de pesquisa"
+  },
+  {
+   "de": "(novo)",
+   "para": "### 6.9.3 Limitações e ameaças à validade"
+  }
+ ],
+ "duvidas": [
+  "O relatório foi escrito pela sessão principal; a resposta final do agente do bloco não chegou a ser entregue.",
+  "O corpo ficou em cerca de 6.000 palavras, acima da faixa pedida, porque a lista única de limitações (seção 6.9.3) recebeu as limitações de todas as seções."
+ ]
+}

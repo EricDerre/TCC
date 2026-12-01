@@ -1985,6 +1985,143 @@ Com a troca cruzada rodada, todas as corridas previstas da Fase 3-B estão feita
 - **Recomendação:** (a). A banca compara na hora, sem saber antes o que vinha.
 - **Decisão:** (a), pelo Eric em 27/11/2026, no quadro (decisão 196): "Revela após a resposta (Recomendado)". O desenho inteiro foi aprovado em seguida (decisão 197) e está em `claude-memoria/plano-aprovado-coletanea-da-banca.md`.
 
+## Abertas pela revisão final do documento do TCC (30/11/2026)
+
+<!-- ! Alteração de IA - Revisar: fichas 133 a 140 abertas em 30/11/2026, com as escolhas que a revisão final do documento do TCC (versão 7) deixou para o Eric: o tamanho do corte, as datas, o ajuste da pergunta e dos objetivos, as edições novas das normas, os nomes de dois termos, a declaração do uso de IA, a coletânea da banca no documento e o roteiro de arguição.
+     ! Motivo: o Eric pediu (30/11/2026) uma revisão final com métricas, capítulo por capítulo, com modelos diferentes com e sem contexto do projeto, e a conferência das datas; a revisão achou consertos de norma e de contradição, que são feitos direto, e oito pontos que são escolha, cada um numa ficha. Os números vêm do registro das medidas (`ferramentas/revisao_final_tcc.py`) e das avaliações dos sete leitores, juntadas por script; nenhum foi digitado de cabeça. -->
+
+<!-- ! Alteração de IA - Revisar: fichas 133 a 140 fechadas em 30/11/2026, com a resposta do Eric a cada uma no quadro da sessão principal (decisões 198 a 205).
+     ! Motivo: as oito fichas estavam abertas e o Eric respondeu todas no mesmo dia; fechar é trocar o Estado e preencher a Decisão, com as palavras dele, sem apagar o texto da ficha. -->
+
+### 133. Quanto do texto do TCC é cortado na revisão final?
+- **Estado:** fechada em 30/11/2026
+- **Quem decide:** Eric
+- **Aberta em:** 30/11/2026
+- **O que é:** A revisão final mediu a versão 7 por script (`ferramentas/revisao_final_tcc.py`) e passou o texto por sete leitores, cada um um modelo de linguagem: três sem nenhum contexto do projeto (Haiku, Opus e Fable) e quatro com contexto (Haiku, Sonnet, Opus e Fable), todos com a mesma rubrica de seis critérios e notas de 1 a 4. O que saiu: nas seções 1 a 7 a frase tem em média 35,1 palavras, 357 das 1.012 frases têm 40 palavras ou mais, e a Conclusão tem uma frase de 322 palavras; em concisão, a seção 6.7 teve nota 1,0 e a Metodologia 1,29, enquanto conteúdo e evidência ficou entre 3,14 e 3,29 nas seções de resultado; 127 trechos foram apontados por dois leitores ou mais; os cortes que cada leitor marcou somam, na mediana, 6.990 palavras. Os sete põem entre as prioridades tirar do corpo o bastidor (as etapas internas P0 a P8 e Q0 a Q8, as regras de leitura numeradas, os códigos de commit, os nomes de arquivo e de script, as contagens de teste, o histórico do hub) e contar cada resultado uma vez só. O parecer do ChatGPT sobre a versão 7 e o do Gemini sobre a versão 5 dizem o mesmo.
+- **Por que importa:** O resultado do trabalho é sólido, mas hoje fica difícil de achar no meio do texto. A versão final é a que a banca lê, e a apresentação é em 04/12/2026.
+- **Opções:**
+  - (a) Corte firme. Sai do corpo o bastidor listado acima; na seção 6, a abertura de cada fase e a subseção de detalhe viram um texto só, com cada resultado dito uma vez, e a tabela de resumo da Discussão encolhe; as limitações, hoje espalhadas, viram uma lista só; o instalador, o hub, a seleção pelo Git, o colibri e o Brainiac ficam em poucas frases, com o detalhe nos apêndices; as frases de mais de 60 palavras são quebradas. É a opção que mais mexe: cerca de metade dos parágrafos das seções 5 e 6. O trabalho é feito bloco a bloco, com um script que confere que nenhum número de resultado sumiu, e a versão 7 continua guardada.
+  - (b) Corte médio. Só os 127 trechos apontados por dois leitores ou mais, as frases de mais de 60 palavras, as limitações numa lista só e o bastidor mais evidente (códigos de commit, nomes de arquivo, contagens de teste). A estrutura da seção 6 fica como está.
+  - (c) Sem corte. Entram só os consertos de norma, de contradição e de data das outras fichas.
+- **Recomendação:** (a). Os sete leitores, o Gemini e o ChatGPT apontam o mesmo problema, e as notas de concisão das seções 5 e 6.7 são as mais baixas do documento. O risco é mexer muito a dois dias da reunião com o orientador; ele é contido pela conferência por script e por o Eric ver, bloco a bloco, quantas palavras saíram, antes de o Word ser gerado.
+- **Decisão:** (a), pelo Eric em 30/11/2026, no quadro (decisão 198): "Corte firme (Recomendado)".
+
+### 134. O que acontece com as datas que aparecem no documento?
+- **Estado:** fechada em 30/11/2026
+- **Quem decide:** Eric
+- **Aberta em:** 30/11/2026
+- **O que é:** O Eric considera que as datas, a maioria em tabelas, não são informação útil ao documento, e pediu que fossem conferidas e, se necessárias, mostradas de outro jeito. O script achou 198 datas e horas na versão 7. Delas, 97 estão nas referências (93 em "Acesso em:", que a NBR 6023 exige) e 1 nos dados da capa. Sobram 100: 39 em tabelas (25 no quadro das corridas do Apêndice C, 13 na tabela das fases da seção 5.1 e 1 no Apêndice B), 53 em parágrafos (3 delas são durações de máquina, como 57h59) e 8 em títulos de tabela, fontes de figura, listas e glossário. Os sete leitores deram veredito por tipo de data. Consideraram dispensáveis as do histórico do hub e das capturas de tela, as das tabelas do corpo, as de fechamento de fase e as de cada corrida no texto. Cinco pediram que o período das sessões com as pessoas vire um intervalo em dias, porque é o que pesa como limite da medida. Sobre a coluna de data do quadro das corridas eles se dividiram entre manter só ali, tirar e reduzir ao mês.
+- **Por que importa:** Data de dia no texto conta a história do desenvolvimento, e não o método nem o resultado. O que quem lê precisa saber é em que período cada medida foi feita e em que ordem.
+- **Opções:**
+  - (a) O texto e as tabelas do corpo ficam sem data de dia. O período de cada fase, em mês e ano, entra uma vez só, na tabela das fases da seção 5.1, no lugar da coluna "Estado", que hoje diz "Concluída" em todas as linhas. As sessões com as pessoas passam a dizer o intervalo entre a primeira e a última. As durações de máquina ficam, em horas. O quadro das corridas do Apêndice C mantém a data, porque é ela que liga cada corrida ao registro no repositório.
+  - (b) Igual à (a), mas o quadro das corridas também perde a coluna de data: nenhuma data de dia no documento, fora as referências.
+  - (c) Deixar como está.
+- **Recomendação:** (a). Tira as datas de onde elas são ruído e guarda, num lugar só e fora do corpo, a que serve para achar o registro de cada corrida.
+- **Decisão:** (a), pelo Eric em 30/11/2026, no quadro (decisão 199): "Só no Apêndice C (Recomendado)".
+
+### 135. A pergunta de pesquisa e os objetivos são ajustados ao que foi feito?
+- **Estado:** fechada em 30/11/2026
+- **Quem decide:** Eric
+- **Aberta em:** 30/11/2026
+- **O que é:** Cinco dos sete leitores deram nota 2 ao alinhamento entre objetivos, método e resultados, e dois deram 3. Os pontos: a comparação com as pessoas, que o resumo chama de resultado central, não está na pergunta de pesquisa nem nos objetivos, e a Conclusão liga essa comparação ao quinto objetivo, que não fala em pessoas; o quinto objetivo ainda cita o fuzzing (mutação aleatória das respostas da API) "reservado a fases posteriores", que não foi feito; e o objetivo geral diz que a autocura usa o modelo de linguagem, quando ela é feita em código, o que o Eric já decidiu manter e explicar no texto (decisão 181).
+- **Por que importa:** É a primeira coisa que uma banca confere: se cada objetivo tem método, resultado e conclusão, e se o resultado principal responde a um objetivo.
+- **Opções:**
+  - (a) Manter a pergunta e os objetivos como estão e só explicar: a frase que explica as três partes da pergunta (seção 1.2) passa a dizer que o tempo de reparo é comparado com o de pessoas, e a seção 5.6 passa a dizer que a cura é feita em código.
+  - (b) Além da (a), ajustar a redação do quinto objetivo específico: ele passa a dizer que o desempenho é medido contra uma linha de base manual, que o projeto de pesquisa já previa no método, e perde a menção ao fuzzing. O título, o objetivo geral e os outros quatro objetivos ficam.
+  - (c) Reescrever a pergunta, a hipótese e os objetivos.
+- **Recomendação:** (b). Resolve o que os leitores apontam com a menor mudança: o resultado central passa a responder a um objetivo, e sai do objetivo o que não foi feito.
+- **Decisão:** (b), pelo Eric em 30/11/2026, no quadro (decisão 200): "Ajustar o 5º objetivo (Recomendado)".
+
+### 136. O documento passa a seguir as edições novas das normas da ABNT?
+- **Estado:** fechada em 30/11/2026
+- **Quem decide:** Eric
+- **Aberta em:** 30/11/2026
+- **O que é:** A conferência na origem, em 30/11/2026, mostrou três edições mais novas do que as que o documento segue: a NBR 14724 (trabalhos acadêmicos), de dezembro de 2024; a NBR 6023 (referências), de maio de 2025; e a NBR 10520 (citações), de julho de 2023. Não foi achado manual de normalização da UNICID aberto na web. O que o script e os revisores acharam fora da norma em vigor: as 74 chamadas de citação entre parênteses estão em caixa alta, e a norma de 2023 pede só a inicial maiúscula, como em (Lopes, 2020); as 51 ocorrências de "et al." estão sem itálico; 48 das 51 linhas "Fonte:" de figura e de tabela apontam para seções do Memorial, scripts ou pastas, e a norma pede uma citação ou a frase "elaborado pelos próprios autores"; 57 das 98 referências têm algo a acertar, quase sempre a forma dos trabalhos de evento e dos textos ainda sem revisão por pares, e algumas têm erro de fato conferido na origem, como um prenome, uma editora, um veículo e um ano; o número da página está a 1,22 cm do topo, e a norma pede 2 cm; o glossário tem dois pares fora da ordem alfabética, e quatro seções abrem direto num subtítulo, sem texto; a capa e a folha de rosto usam título em corpo 16 e 14, como no molde do orientador, e a norma diz corpo 12 em todo o texto, inclusive na capa.
+- **Por que importa:** A banca pode conferir a forma pelo que está em vigor, e a caixa das citações aparece em quase todas as páginas.
+- **Opções:**
+  - (a) Aplicar tudo, inclusive o corpo 12 na capa e na folha de rosto.
+  - (b) Aplicar tudo, menos a capa e a folha de rosto, que ficam como no molde do orientador.
+  - (c) Aplicar só as referências, as fontes de figura e de tabela e o glossário, sem trocar a caixa das citações.
+- **Recomendação:** (b). As mudanças são feitas por script e conferidas por contagem; a capa é a do molde que o orientador entregou.
+- **Decisão:** (b), pelo Eric em 30/11/2026, no quadro (decisão 201): "Tudo, menos a capa (Recomendado)".
+
+### 137. Os nomes "MTTR" e "trilha de raciocínio aberta" ficam, com definição mais clara, ou mudam?
+- **Estado:** fechada em 30/11/2026
+- **Quem decide:** Eric
+- **Aberta em:** 30/11/2026
+- **O que é:** O parecer do ChatGPT sobre a versão 7, conferido ponto a ponto contra o documento, levanta três nomes. O MTTR (tempo médio de reparo) soma duas coisas: na quebra de localizador o relógio para quando o fluxo volta a passar, e na quebra de contrato para quando o diagnóstico é conferido, sem reparo. "Trilha de raciocínio aberta" pode ser lida como o raciocínio interno do modelo, e é um registro montado por código. E "sabe quando não sabe" promete mais do que foi medido: a confiança separa em parte os acertos dos erros, e o documento já diz que ela serve de triagem, e não de barreira, mas ela não foi calibrada. A conferência mostrou que o documento já separa os dois tempos e já diz o que a trilha é; falta dizer isso na primeira vez em que cada nome aparece.
+- **Por que importa:** São os nomes que a banca vai ouvir na apresentação, e os três convidam a mesma pergunta: o nome diz mais do que a medida?
+- **Opções:**
+  - (a) Manter os dois nomes e definir na primeira menção: o MTTR como o tempo até o resultado verificado, com o tempo de reparo e o tempo de diagnóstico mostrados em separado; a trilha como o registro, montado por código, do que o agente observou, recuperou e respondeu. "Sabe quando não sabe" vira "sinaliza quando pode estar errado" na explicação da pergunta e na Discussão.
+  - (b) Renomear: o MTTR agregado vira "tempo até o resultado verificado" (38 ocorrências, uma figura e as regras escritas antes da medida) e a trilha vira "trilha de auditoria" (10 ocorrências).
+- **Recomendação:** (a). Os nomes vêm do projeto de pesquisa e das regras escritas antes de medir; trocar depois do resultado pareceria ajuste posterior, e a definição resolve a ambiguidade.
+- **Decisão:** (a), pelo Eric em 30/11/2026, no quadro (decisão 202): "Manter e definir (Recomendado)".
+
+### 138. A declaração do uso de inteligência artificial (seção 5.9) é completada?
+- **Estado:** fechada em 30/11/2026
+- **Quem decide:** Eric
+- **Aberta em:** 30/11/2026
+- **O que é:** A seção 5.9 declara que o desenvolvimento contou com um agente de apoio de IA e lista três pontos em que ele tomou parte na avaliação. A conferência contra as decisões do Memorial achou outros que o documento não declara nesse lugar: a primeira passada dos vereditos das edições da Fase 3, dita só na seção 5.4; a curadoria das leituras dos verbetes da biblioteca, em que a IA fez 77 trocas em 26 leituras (decisão 115), que não está dita em lugar nenhum do documento; e a pré-análise dos 36 casos inéditos da Fase 4, que apontou os 10 que um autor leu um a um (decisão 100). Além disso, esta revisão final usou sete modelos como leitores, e o grupo pediu parecer a dois assistentes de fora: o Gemini, sobre a versão 5, e o ChatGPT, sobre a versão 7.
+- **Por que importa:** A declaração é o que protege o trabalho de uma leitura de má-fé: tudo o que a IA fez em algo que foi medido tem de estar dito num lugar só.
+- **Opções:**
+  - (a) Completar a seção 5.9: as participações da IA na avaliação passam de três para as que a conferência achou, uma frase cada, e entra uma frase sobre a revisão final do texto por modelos de linguagem, com as correções conferidas contra as fontes.
+  - (b) Deixar como está.
+- **Recomendação:** (a).
+- **Decisão:** (a), pelo Eric em 30/11/2026, no quadro (decisão 203): "Completar (Recomendado)".
+
+### 139. A coletânea de erros sorteados para a banca entra no documento?
+- **Estado:** fechada em 30/11/2026
+- **Quem decide:** Eric
+- **Aberta em:** 30/11/2026
+- **O que é:** A coletânea (64 cartas: 58 erros já provados nas corridas e 6 sem erro, sorteadas por uma pilha que o número dito pela banca embaralha) foi feita em 27/11/2026, depois da versão 7, e o documento não fala dela. Um leitor com contexto apontou a falta.
+- **Por que importa:** É o que a banca vai ver rodando em 04/12/2026; se o documento não disser o que é, ela parece coisa de fora do trabalho.
+- **Opções:**
+  - (a) Uma frase na seção do hub (5.8), como uso do produto e sem número de medida, porque a rodada com o modelo não é medida do trabalho.
+  - (b) Fica fora do documento e só aparece na apresentação.
+- **Recomendação:** (a).
+- **Decisão:** (a), pelo Eric em 30/11/2026, no quadro (decisão 204): "Uma frase no hub (Recomendado)".
+
+### 140. O roteiro de arguição ganha as perguntas do parecer do ChatGPT?
+- **Estado:** fechada em 30/11/2026
+- **Quem decide:** Eric
+- **Aberta em:** 30/11/2026
+- **O que é:** O roteiro de arguição (`Documentacao/memorial/3-resultados-e-analises/roteiro-de-arguicao.md`) tem seis perguntas prováveis da banca. O parecer do ChatGPT traz vinte, e a conferência achou cinco temas que o roteiro não cobre: por que não usar ferramentas de teste de contrato (Pact, OpenAPI); o que acontece quando a causa não está entre as 23 da taxonomia; por que a busca é por palavras (BM25) e não por embedding; confiança contra calibração; e a proteção de dados ao rodar o modelo na máquina.
+- **Por que importa:** São perguntas que um avaliador de fora fez só com o PDF na mão.
+- **Opções:**
+  - (a) Acrescentar os cinco temas, cada um com a resposta curta que o documento sustenta e a seção.
+  - (b) Deixar o roteiro como está.
+- **Recomendação:** (a). Não muda o documento do TCC.
+- **Decisão:** (a), pelo Eric em 30/11/2026, no quadro (decisão 205): "Ampliar (Recomendado)".
+
+<!-- ! Alteração de IA - Revisar: fichas 141 e 142 abertas e fechadas em 01/12/2026 (decisões 206 e 207), depois de o corte da decisão 198 ser aplicado na fonte do documento do TCC e de a prévia em PDF ser medida.
+     ! Motivo: o corte tirou 15 páginas do texto das seções 1 a 7, mas o detalhe que foi para os apêndices fez o total de páginas subir, o que é uma escolha do Eric; e a conferência das alegações deixou uma pergunta de fato sobre a origem de uma meta citada na seção 6.2. -->
+
+### 141. Os apêndices novos ficam com todo o detalhe ou são enxugados antes de a versão 8 ser gerada?
+- **Estado:** fechada em 01/12/2026
+- **Quem decide:** Eric
+- **Aberta em:** 01/12/2026
+- **O que é:** O corte da ficha 133 está aplicado na fonte do documento. Nas seções 1 a 7 o texto caiu de 35.528 para 28.611 palavras, a frase média foi de 35,1 para 25,0 palavras, e não sobrou frase de 60 palavras ou mais (`medidas-v7.json` e `medidas-v8-fonte.json`, de `ferramentas/revisao_final_tcc.py`). Na prévia em PDF, essas seções foram de 102 para 87 páginas. O detalhe que saiu do corpo foi para três apêndices novos: o E (protocolo da linha de base manual e regras de leitura da Fase 5), o F (instalador, hub de revisão e seleção de cenários pelo Git) e o G (ferramentas avaliadas e descartadas); o Apêndice D também recebeu tabelas. Com isso os apêndices foram de 9 para 29 páginas, e o total, de 142 para 149.
+- **Por que importa:** O pedido da revisão era um documento menos prolixo. O texto que a banca lê está mais curto, mas o arquivo ficou sete páginas maior que a versão 7.
+- **Opções:**
+  - (a) Enxugar os apêndices E e F antes de gerar. O E fica com o quadro das regras de leitura e um resumo do protocolo; o F, com o essencial do instalador, as duas capturas de tela do hub e a tabela da seleção pelo Git. O passo a passo completo continua no repositório (`protocolo-linha-de-base-manual.md`, `tutorial-do-integrante.md`, `relatorio-instalador-maquina-limpa.md`), que o Apêndice B indica. Estimativa: cerca de 140 páginas.
+  - (b) Gerar como está, com 149 páginas: o texto mais curto e os apêndices com todo o detalhe, como a opção (a) da ficha 133 dizia.
+  - (c) Ainda não gerar: o Eric lê a prévia em PDF e diz o que ajustar.
+- **Recomendação:** (a). É a que atende ao pedido de um documento mais enxuto sem tirar nada do repositório; os apêndices E e F guardam hoje o passo a passo que só interessa a quem vai repetir a sessão ou instalar o produto.
+- **Decisão:** (a), pelo Eric em 01/12/2026, no quadro (decisão 206): "Enxugar E e F e gerar (Recomendado)".
+
+### 142. De onde veio a meta de 70 a 80% de acerto citada na seção 6.2?
+- **Estado:** fechada em 01/12/2026
+- **Quem decide:** Eric
+- **Aberta em:** 01/12/2026
+- **O que é:** A seção 6.2 diz que, no prompt linear, só o granite4.2:8b chegou perto "da meta de 70–80% de acerto". A conferência das alegações não achou a origem dessa meta: ela aparece no plano da Fase 2-B (`claude-memoria/plano-aprovado-fase-2b.md`) e em nenhum registro anterior. Na dúvida, o texto da versão 8 passou a dizer que é uma meta "que o grupo se pôs para o diagnóstico (um alvo do projeto)".
+- **Por que importa:** Uma meta sem origem pode ser lida como tirada da literatura. Se ela veio do projeto de pesquisa ou do orientador, o texto deve dizer isso.
+- **Opções:**
+  - (a) É um alvo que o próprio grupo se pôs: o texto fica como está na versão 8.
+  - (b) Veio do projeto de pesquisa aprovado: o texto passa a dizer isso.
+  - (c) Foi combinada com o orientador: o texto passa a dizer isso.
+- **Recomendação:** (a), se for o caso; só o Eric sabe a origem.
+- **Decisão:** (a), pelo Eric em 01/12/2026, no quadro (decisão 207): primeiro "Do projeto de pesquisa"; depois de saber que a meta não aparece nas versões do projeto de pesquisa do repositório, "Deixar 'alvo do grupo' (Recomendado)".
+
 ## Histórico — pendências fechadas ou consolidadas (texto original preservado)
 
 <!-- ! Alteração de IA - Revisar: bloco criado em 28/09/2026 com o texto ORIGINAL das pendências anteriores (lista da seção 8 do Memorial e blocos de 11/09, 21/09 e 22/09), movido sem reescrita; as que continuam de pé apontam para a ficha que as consolidou ("→ ficha N"); os comentários de alteração antigos deste arquivo vêm logo abaixo, também sem mudança.

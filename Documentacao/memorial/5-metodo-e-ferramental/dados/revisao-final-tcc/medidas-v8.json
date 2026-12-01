@@ -1,0 +1,3499 @@
+{
+ "_tag": "! Alteração de IA - Revisar: medidas do documento do TCC para a revisão final, gravadas por ferramentas/revisao_final_tcc.py (nenhum número digitado à mão).",
+ "_motivo": "! Motivo: a revisão final pede cada medida com origem; o arquivo guarda o que o script mediu na fonte e no PDF, para o diagnóstico e as fichas citarem o campo.",
+ "fonte": "Documentacao/TCC - ABNT 14724 - V1.md",
+ "blocos": {
+  "00": "Pré-textuais (capa, agradecimentos, resumo, abstract e lista de siglas)",
+  "01": "1 Introdução",
+  "02": "2 Objetivos",
+  "03": "3 Justificativa",
+  "04": "4 Fundamentação teórica",
+  "05": "5 Metodologia",
+  "06a": "6 Resultados e discussão: abertura e seções 6.1 a 6.6",
+  "06b": "6 Resultados e discussão: seção 6.7",
+  "06c": "6 Resultados e discussão: seções 6.8 e 6.9",
+  "07": "7 Conclusão",
+  "08": "Referências",
+  "09": "Glossário e apêndices"
+ },
+ "medidas_por_bloco": {
+  "00": {
+   "palavras_no_texto": 1072,
+   "palavras_em_tabelas": 0,
+   "frases": 46,
+   "paragrafos": 8,
+   "palavras_por_frase_media": 23.3,
+   "palavras_por_frase_mediana": 23.0,
+   "palavras_por_frase_p90": 34,
+   "frases_longas": 0,
+   "frases_longas_pct": 0.0,
+   "palavras_por_paragrafo_media": 134,
+   "paragrafos_longos": 2,
+   "silabas_por_palavra": 2.022,
+   "letras_por_palavra": 4.85,
+   "flesch_pt": 54.1,
+   "faixa_flesch": "fácil",
+   "conectivos_por_mil": 2.8,
+   "pares_vizinhos_com_palavra_repetida_pct": 42.2,
+   "figuras": 0,
+   "tabelas": 0,
+   "linhas_de_tabela": 0,
+   "trechos_entre_crases": 0,
+   "trechos_entre_crases_por_mil": 0.0,
+   "nomes_de_arquivo_ou_caminho": 0,
+   "mencoes_a_corridas": 0,
+   "maiores_frases": [
+    {
+     "linha": 63,
+     "secao": "ABSTRACT",
+     "palavras": 38,
+     "inicio": "Quantized local models (compressed to fit in ordinary memory) were compared without documentation, with a docu"
+    },
+    {
+     "linha": 53,
+     "secao": "RESUMO",
+     "palavras": 37,
+     "inicio": "Foram comparados modelos locais quantizados (comprimidos para caber na memória comum) sem documentação, com um"
+    },
+    {
+     "linha": 63,
+     "secao": "ABSTRACT",
+     "palavras": 37,
+     "inicio": "The method is experimental: two target applications of the group, a legacy PHP front end and a FastAPI back en"
+    },
+    {
+     "linha": 53,
+     "secao": "RESUMO",
+     "palavras": 36,
+     "inicio": "O método é experimental: duas aplicações-alvo do grupo, um front-end legado em PHP e uma API em FastAPI, receb"
+    },
+    {
+     "linha": 63,
+     "secao": "ABSTRACT",
+     "palavras": 36,
+     "inicio": "Diagnosis read from the screen got 32 of 37 cases right, against 30 of the same cases read from the written ca"
+    },
+    {
+     "linha": 53,
+     "secao": "RESUMO",
+     "palavras": 34,
+     "inicio": "Cada caso sai com uma trilha de raciocínio aberta (o registro, montado por código, do que o agente observou, r"
+    },
+    {
+     "linha": 63,
+     "secao": "ABSTRACT",
+     "palavras": 34,
+     "inicio": "In the value measurement, on ten scenarios with five repetitions, the agent repaired (in the four locator scen"
+    },
+    {
+     "linha": 53,
+     "secao": "RESUMO",
+     "palavras": 33,
+     "inicio": "Na medida de valor, em dez cenários com cinco repetições, o agente reparou (nos quatro cenários de localizador"
+    }
+   ],
+   "maiores_paragrafos": [
+    {
+     "linha": 53,
+     "secao": "RESUMO",
+     "palavras": 492,
+     "inicio": "A automação de testes de ponta a ponta (end-to-end, E2E) custa caro para manter. Mudar a i"
+    },
+    {
+     "linha": 63,
+     "secao": "ABSTRACT",
+     "palavras": 484,
+     "inicio": "End-to-end (E2E) test automation is costly to maintain. Changing the user interface breaks"
+    },
+    {
+     "linha": 43,
+     "secao": "AGRADECIMENTOS",
+     "palavras": 24,
+     "inicio": "Ao analista de QA que leu e avaliou os relatórios do agente e as propostas de edição da bi"
+    },
+    {
+     "linha": 39,
+     "secao": "AGRADECIMENTOS",
+     "palavras": 17,
+     "inicio": "Ao Prof. Me. Rafael Oliveira Cotrin, pela orientação e pelas reuniões de acompanhamento ao"
+    },
+    {
+     "linha": 55,
+     "secao": "RESUMO",
+     "palavras": 17,
+     "inicio": "Palavras-chave: testes end-to-end; self-healing; modelos de linguagem locais; diagnóstico "
+    }
+   ]
+  },
+  "01": {
+   "palavras_no_texto": 1063,
+   "palavras_em_tabelas": 0,
+   "frases": 49,
+   "paragrafos": 13,
+   "palavras_por_frase_media": 21.7,
+   "palavras_por_frase_mediana": 21,
+   "palavras_por_frase_p90": 37,
+   "frases_longas": 4,
+   "frases_longas_pct": 8.2,
+   "palavras_por_paragrafo_media": 70,
+   "paragrafos_longos": 0,
+   "silabas_por_palavra": 2.265,
+   "letras_por_palavra": 5.06,
+   "flesch_pt": 35.2,
+   "faixa_flesch": "pouco difícil",
+   "conectivos_por_mil": 11.3,
+   "pares_vizinhos_com_palavra_repetida_pct": 62.5,
+   "figuras": 0,
+   "tabelas": 0,
+   "linhas_de_tabela": 0,
+   "trechos_entre_crases": 2,
+   "trechos_entre_crases_por_mil": 1.9,
+   "nomes_de_arquivo_ou_caminho": 0,
+   "mencoes_a_corridas": 0,
+   "maiores_frases": [
+    {
+     "linha": 162,
+     "secao": "1.2",
+     "palavras": 52,
+     "inicio": "Como um modelo de linguagem grande (LLM), aliado à interceptação bidimensional (a árvore de acessibilidade da "
+    },
+    {
+     "linha": 146,
+     "secao": "1.1",
+     "palavras": 44,
+     "inicio": "A dissertação ilustra esse tipo de quebra com um exemplo: o identificador de um campo de texto muda de cod par"
+    },
+    {
+     "linha": 162,
+     "secao": "1.2",
+     "palavras": 40,
+     "inicio": "Diante da fragilidade dos testes automatizados e das limitações de infraestrutura corporativa (máquinas sem GP"
+    },
+    {
+     "linha": 174,
+     "secao": "1.3",
+     "palavras": 40,
+     "inicio": "Descreve também o diagnóstico ao vivo com a trilha de raciocínio aberta (o registro, montado por código, do qu"
+    },
+    {
+     "linha": 154,
+     "secao": "1.1",
+     "palavras": 39,
+     "inicio": "A primeira é a quebra do localizador que o roteiro de teste usa para encontrar um elemento na tela: o agente b"
+    },
+    {
+     "linha": 168,
+     "secao": "1.2",
+     "palavras": 37,
+     "inicio": "se a cura de localizador e o diagnóstico ao vivo funcionam na tela real, com o tempo de reparo medido e compar"
+    },
+    {
+     "linha": 148,
+     "secao": "1.1",
+     "palavras": 35,
+     "inicio": "Nesse contexto, a divergência entre o contrato esperado e a resposta efetivamente entregue pela API, associada"
+    },
+    {
+     "linha": 152,
+     "secao": "1.1",
+     "palavras": 32,
+     "inicio": "Neste escopo, o presente trabalho delimita-se ao desenvolvimento de um agente de QA E2E autônomo com capacidad"
+    }
+   ],
+   "maiores_paragrafos": [
+    {
+     "linha": 146,
+     "secao": "1.1",
+     "palavras": 120,
+     "inicio": "Hammoudi (2016) analisou 453 versões de oito aplicações web (p. 10) e identificou que 73,6"
+    },
+    {
+     "linha": 148,
+     "secao": "1.1",
+     "palavras": 118,
+     "inicio": "O problema também alcança a integração entre sistemas por meio de interfaces de programaçã"
+    },
+    {
+     "linha": 150,
+     "secao": "1.1",
+     "palavras": 117,
+     "inicio": "Diante desses desafios, abordagens baseadas em inteligência artificial têm sido exploradas"
+    },
+    {
+     "linha": 162,
+     "secao": "1.2",
+     "palavras": 92,
+     "inicio": "Diante da fragilidade dos testes automatizados e das limitações de infraestrutura corporat"
+    },
+    {
+     "linha": 174,
+     "secao": "1.3",
+     "palavras": 88,
+     "inicio": "A seção 2 apresenta os objetivos, e a seção 3, a justificativa. A seção 4 reúne a fundamen"
+    }
+   ]
+  },
+  "02": {
+   "palavras_no_texto": 240,
+   "palavras_em_tabelas": 0,
+   "frases": 7,
+   "paragrafos": 2,
+   "palavras_por_frase_media": 34.3,
+   "palavras_por_frase_mediana": 29,
+   "palavras_por_frase_p90": 48,
+   "frases_longas": 3,
+   "frases_longas_pct": 42.9,
+   "palavras_por_paragrafo_media": 34.5,
+   "paragrafos_longos": 0,
+   "silabas_por_palavra": 2.378,
+   "letras_por_palavra": 5.32,
+   "flesch_pt": 12.8,
+   "faixa_flesch": "muito difícil",
+   "conectivos_por_mil": 0.0,
+   "pares_vizinhos_com_palavra_repetida_pct": 16.7,
+   "figuras": 0,
+   "tabelas": 0,
+   "linhas_de_tabela": 0,
+   "trechos_entre_crases": 0,
+   "trechos_entre_crases_por_mil": 0.0,
+   "nomes_de_arquivo_ou_caminho": 0,
+   "mencoes_a_corridas": 0,
+   "maiores_frases": [
+    {
+     "linha": 198,
+     "secao": "2.1",
+     "palavras": 53,
+     "inicio": "Desenvolver, implementar e mensurar a eficácia de um agente de QA E2E autônomo, utilizando um LLM executado lo"
+    },
+    {
+     "linha": 208,
+     "secao": "2.2",
+     "palavras": 48,
+     "inicio": "Mensurar e validar a precisão e o desempenho do agente contra as aplicações de teste, utilizando injeção deter"
+    },
+    {
+     "linha": 205,
+     "secao": "2.2",
+     "palavras": 46,
+     "inicio": "Prototipar a camada de inferência local, configurando o orquestrador e o runtime de modelos (Ollama) para exec"
+    },
+    {
+     "linha": 207,
+     "secao": "2.2",
+     "palavras": 29,
+     "inicio": "Desenvolver o agente de interceptação e self-healing, integrando a automação do navegador para capturar as req"
+    },
+    {
+     "linha": 204,
+     "secao": "2.2",
+     "palavras": 26,
+     "inicio": "Levantar a fundamentação teórica e preparar o ambiente base, pesquisando metodologias de automação com LLMs, e"
+    },
+    {
+     "linha": 206,
+     "secao": "2.2",
+     "palavras": 22,
+     "inicio": "Implementar o módulo de filtragem de contexto (poda da árvore de acessibilidade) para impedir o estouro da jan"
+    },
+    {
+     "linha": 192,
+     "secao": "2",
+     "palavras": 16,
+     "inicio": "Esta seção apresenta o objetivo geral do trabalho e os cinco objetivos específicos que o desdobram."
+    }
+   ],
+   "maiores_paragrafos": [
+    {
+     "linha": 198,
+     "secao": "2.1",
+     "palavras": 53,
+     "inicio": "Desenvolver, implementar e mensurar a eficácia de um agente de QA E2E autônomo, utilizando"
+    },
+    {
+     "linha": 192,
+     "secao": "2",
+     "palavras": 16,
+     "inicio": "Esta seção apresenta o objetivo geral do trabalho e os cinco objetivos específicos que o d"
+    }
+   ]
+  },
+  "03": {
+   "palavras_no_texto": 459,
+   "palavras_em_tabelas": 0,
+   "frases": 17,
+   "paragrafos": 4,
+   "palavras_por_frase_media": 27,
+   "palavras_por_frase_mediana": 28,
+   "palavras_por_frase_p90": 37,
+   "frases_longas": 2,
+   "frases_longas_pct": 11.8,
+   "palavras_por_paragrafo_media": 114.8,
+   "paragrafos_longos": 0,
+   "silabas_por_palavra": 2.179,
+   "letras_por_palavra": 4.84,
+   "flesch_pt": 37.1,
+   "faixa_flesch": "pouco difícil",
+   "conectivos_por_mil": 17.4,
+   "pares_vizinhos_com_palavra_repetida_pct": 18.8,
+   "figuras": 0,
+   "tabelas": 0,
+   "linhas_de_tabela": 0,
+   "trechos_entre_crases": 0,
+   "trechos_entre_crases_por_mil": 0.0,
+   "nomes_de_arquivo_ou_caminho": 0,
+   "mencoes_a_corridas": 0,
+   "maiores_frases": [
+    {
+     "linha": 220,
+     "secao": "3",
+     "palavras": 46,
+     "inicio": "O segundo é o ODS 8, na meta 8.2, de produtividade por modernização tecnológica e inovação: nos dez cenários d"
+    },
+    {
+     "linha": 220,
+     "secao": "3",
+     "palavras": 43,
+     "inicio": "O primeiro é o ODS 9, na meta 9.5, que trata de fortalecer a pesquisa científica, melhorar as capacidades tecn"
+    },
+    {
+     "linha": 216,
+     "secao": "3",
+     "palavras": 37,
+     "inicio": "Ele une a leitura estruturada da interface renderizada à interceptação nativa de rede do framework Playwright,"
+    },
+    {
+     "linha": 216,
+     "secao": "3",
+     "palavras": 37,
+     "inicio": "O projeto visa melhorar o tempo de resposta da equipe a defeitos de API e reduzir o desgaste com a manutenção "
+    },
+    {
+     "linha": 216,
+     "secao": "3",
+     "palavras": 30,
+     "inicio": "\"Copiloto\" diz quem decide sobre o código, e não como o agente roda: a execução é autônoma, e a decisão de inc"
+    },
+    {
+     "linha": 218,
+     "secao": "3",
+     "palavras": 30,
+     "inicio": "Este trabalho parte da premissa de que muitas equipes não dispõem de GPU ou não podem enviar dados da aplicaçã"
+    },
+    {
+     "linha": 220,
+     "secao": "3",
+     "palavras": 28,
+     "inicio": "O trabalho também se relaciona com três Objetivos de Desenvolvimento Sustentável (ODS) da Agenda 2030 (Nações "
+    },
+    {
+     "linha": 220,
+     "secao": "3",
+     "palavras": 28,
+     "inicio": "O terceiro, que o grupo quis destacar, é o ODS 17, na meta 17.6, de acesso à ciência, à tecnologia e à inovaçã"
+    }
+   ],
+   "maiores_paragrafos": [
+    {
+     "linha": 220,
+     "secao": "3",
+     "palavras": 195,
+     "inicio": "O trabalho também se relaciona com três Objetivos de Desenvolvimento Sustentável (ODS) da "
+    },
+    {
+     "linha": 216,
+     "secao": "3",
+     "palavras": 113,
+     "inicio": "O agente proposto atua como um copiloto de depuração. Ele une a leitura estruturada da int"
+    },
+    {
+     "linha": 218,
+     "secao": "3",
+     "palavras": 109,
+     "inicio": "Há ainda uma justificativa de viabilidade. Este trabalho parte da premissa de que muitas e"
+    },
+    {
+     "linha": 214,
+     "secao": "3",
+     "palavras": 42,
+     "inicio": "Este trabalho justifica-se pela necessidade de ferramentas de assistência que acelerem a a"
+    }
+   ]
+  },
+  "04": {
+   "palavras_no_texto": 4653,
+   "palavras_em_tabelas": 0,
+   "frases": 164,
+   "paragrafos": 44,
+   "palavras_por_frase_media": 28.4,
+   "palavras_por_frase_mediana": 29.0,
+   "palavras_por_frase_p90": 41,
+   "frases_longas": 25,
+   "frases_longas_pct": 15.2,
+   "palavras_por_paragrafo_media": 105.8,
+   "paragrafos_longos": 0,
+   "silabas_por_palavra": 2.085,
+   "letras_por_palavra": 4.71,
+   "flesch_pt": 43.7,
+   "faixa_flesch": "pouco difícil",
+   "conectivos_por_mil": 14.0,
+   "pares_vizinhos_com_palavra_repetida_pct": 55.2,
+   "figuras": 0,
+   "tabelas": 0,
+   "linhas_de_tabela": 0,
+   "trechos_entre_crases": 0,
+   "trechos_entre_crases_por_mil": 0.0,
+   "nomes_de_arquivo_ou_caminho": 0,
+   "mencoes_a_corridas": 0,
+   "maiores_frases": [
+    {
+     "linha": 361,
+     "secao": "4.2.2",
+     "palavras": 69,
+     "inicio": "Na Pré-Fase 4, a pesquisa cobriu catorze tópicos e classificou cada opção como adotada, adiada (serviria com o"
+    },
+    {
+     "linha": 355,
+     "secao": "4.2.1",
+     "palavras": 54,
+     "inicio": "Boa parte da cura é determinística: Joseph (2026), no mesmo texto sem revisão por pares, monta uma hierarquia "
+    },
+    {
+     "linha": 252,
+     "secao": "4.1.2",
+     "palavras": 48,
+     "inicio": "O Capítulo 10 trata da matriz de confusão, com um exemplo de três classes (p. 176), das métricas dela derivada"
+    },
+    {
+     "linha": 332,
+     "secao": "4.1.13",
+     "palavras": 48,
+     "inicio": "Na injeção de falhas de software, a falha injetada é um defeito posto de forma deliberada para antecipar os pi"
+    },
+    {
+     "linha": 298,
+     "secao": "4.1.9",
+     "palavras": 46,
+     "inicio": "A quantização em 4 bits (GPTQ) diminuiu a confiança no rótulo verdadeiro em tarefas de escolha fechada (Prosku"
+    },
+    {
+     "linha": 318,
+     "secao": "4.1.11",
+     "palavras": 46,
+     "inicio": "Quanto à espera, Nielsen (1993) põe em cerca de dez segundos o limite da atenção sem retorno do sistema, Myers"
+    },
+    {
+     "linha": 336,
+     "secao": "4.1.13",
+     "palavras": 46,
+     "inicio": "Este trabalho usa a injeção de falhas como a descrevem Natella, Cotroneo e Madeira (2016): os modos de falha d"
+    },
+    {
+     "linha": 248,
+     "secao": "4.1.2",
+     "palavras": 45,
+     "inicio": "Segundo Faceli et al. (2025, p. 1-2), a codificação manual de regras e procedimentos, passo a passo, mostrou-s"
+    }
+   ],
+   "maiores_paragrafos": [
+    {
+     "linha": 264,
+     "secao": "4.1.4",
+     "palavras": 172,
+     "inicio": "A janela útil é menor que a nominal. Quando o prompt excede o limite, o runtime Ollama des"
+    },
+    {
+     "linha": 324,
+     "secao": "4.1.12",
+     "palavras": 166,
+     "inicio": "Rodar todos os testes a cada mudança é o mais seguro e o mais caro. A seleção de testes de"
+    },
+    {
+     "linha": 306,
+     "secao": "4.1.10",
+     "palavras": 161,
+     "inicio": "Na documentação autogerida da Fase 4, os filtros foram separados em adotados, adiados e de"
+    },
+    {
+     "linha": 355,
+     "secao": "4.2.1",
+     "palavras": 153,
+     "inicio": "O reparo automático de testes antecede os modelos de linguagem: o reparo visual de testes "
+    },
+    {
+     "linha": 316,
+     "secao": "4.1.11",
+     "palavras": 150,
+     "inicio": "A seção 5.5 do syllabus lista os campos de um relatório de defeitos, do identificador e do"
+    }
+   ]
+  },
+  "05": {
+   "palavras_no_texto": 7018,
+   "palavras_em_tabelas": 389,
+   "frases": 272,
+   "paragrafos": 75,
+   "palavras_por_frase_media": 25.8,
+   "palavras_por_frase_mediana": 25.0,
+   "palavras_por_frase_p90": 41,
+   "frases_longas": 35,
+   "frases_longas_pct": 12.9,
+   "palavras_por_paragrafo_media": 85.2,
+   "paragrafos_longos": 1,
+   "silabas_por_palavra": 1.997,
+   "letras_por_palavra": 4.47,
+   "flesch_pt": 53.7,
+   "faixa_flesch": "fácil",
+   "conectivos_por_mil": 16.8,
+   "pares_vizinhos_com_palavra_repetida_pct": 55.7,
+   "figuras": 2,
+   "tabelas": 3,
+   "linhas_de_tabela": 21,
+   "trechos_entre_crases": 0,
+   "trechos_entre_crases_por_mil": 0.0,
+   "nomes_de_arquivo_ou_caminho": 0,
+   "mencoes_a_corridas": 5,
+   "maiores_frases": [
+    {
+     "linha": 665,
+     "secao": "5.9",
+     "palavras": 58,
+     "inicio": "A revisão final deste documento também usou modelos de linguagem: sete leitores, da mesma família do agente de"
+    },
+    {
+     "linha": 521,
+     "secao": "5.5",
+     "palavras": 52,
+     "inicio": "Cada proposta passa pelo validador da Fase 3 e por 13 filtros em código, sem nova chamada ao modelo: evidência"
+    },
+    {
+     "linha": 462,
+     "secao": "5.3",
+     "palavras": 50,
+     "inicio": "A Fase 1 entregou 7 modos de injeção na CobaiaAPI, e a Fase 4 acrescentou 14 modos novos, para a tela reproduz"
+    },
+    {
+     "linha": 591,
+     "secao": "5.7",
+     "palavras": 49,
+     "inicio": "Para avaliar a própria trilha, a medida é TPR (a parcela dos erros que o sinal pega) vezes TNR (a parcela dos "
+    },
+    {
+     "linha": 649,
+     "secao": "5.8",
+     "palavras": 49,
+     "inicio": "O hub de revisão é uma página local, à imagem da revisão de uma pull request, o pedido de revisão de uma mudan"
+    },
+    {
+     "linha": 398,
+     "secao": "5.1",
+     "palavras": 48,
+     "inicio": "Pós-Fase 4: cuidou do que chega a quem revisa, sem mudar o que o agente mede: relatório por caso, árvore de de"
+    },
+    {
+     "linha": 375,
+     "secao": "5",
+     "palavras": 47,
+     "inicio": "Esta seção descreve como o trabalho foi feito: as fases, a infraestrutura, as aplicações-alvo e a injeção de f"
+    },
+    {
+     "linha": 569,
+     "secao": "5.7",
+     "palavras": 47,
+     "inicio": "Para a autocura e a medição de valor, o Tempo Médio de Reparo (MTTR) é o intervalo entre a detecção da falha p"
+    }
+   ],
+   "maiores_paragrafos": [
+    {
+     "linha": 665,
+     "secao": "5.9",
+     "palavras": 227,
+     "inicio": "O desenvolvimento contou com um agente de apoio de inteligência artificial (Claude Code), "
+    },
+    {
+     "linha": 531,
+     "secao": "5.5",
+     "palavras": 184,
+     "inicio": "A própria trilha é avaliada nos 36 casos oficiais de avaliação, lidos do arquivo e sem gab"
+    },
+    {
+     "linha": 593,
+     "secao": "5.7",
+     "palavras": 160,
+     "inicio": "As corridas da Fase 4 têm oito regras de leitura (R1 a R8), fixadas no plano da fase, um d"
+    },
+    {
+     "linha": 553,
+     "secao": "5.7",
+     "palavras": 146,
+     "inicio": "A métrica primária de comparação entre modelos e entre versões da biblioteca é a acurácia "
+    },
+    {
+     "linha": 519,
+     "secao": "5.5",
+     "palavras": 136,
+     "inicio": "A resposta do modelo tem quatro linhas conferidas em código: CAUSA_RAIZ, CAMPO, IMPACTO e "
+    }
+   ]
+  },
+  "06a": {
+   "palavras_no_texto": 4058,
+   "palavras_em_tabelas": 227,
+   "frases": 184,
+   "paragrafos": 55,
+   "palavras_por_frase_media": 22.1,
+   "palavras_por_frase_mediana": 22.0,
+   "palavras_por_frase_p90": 35,
+   "frases_longas": 10,
+   "frases_longas_pct": 5.4,
+   "palavras_por_paragrafo_media": 65.6,
+   "paragrafos_longos": 0,
+   "silabas_por_palavra": 1.906,
+   "letras_por_palavra": 4.26,
+   "flesch_pt": 65.2,
+   "faixa_flesch": "fácil",
+   "conectivos_por_mil": 13.6,
+   "pares_vizinhos_com_palavra_repetida_pct": 51.9,
+   "figuras": 7,
+   "tabelas": 4,
+   "linhas_de_tabela": 19,
+   "trechos_entre_crases": 0,
+   "trechos_entre_crases_por_mil": 0.0,
+   "nomes_de_arquivo_ou_caminho": 0,
+   "mencoes_a_corridas": 5,
+   "maiores_frases": [
+    {
+     "linha": 867,
+     "secao": "6.5",
+     "palavras": 50,
+     "inicio": "A ablação comparou um modelo base, sem ajuste por instrução, com o modelo de instrução do mesmo porte, de meio"
+    },
+    {
+     "linha": 821,
+     "secao": "6.5",
+     "palavras": 44,
+     "inicio": "São três: se a medida se repete quando o Ollama, servidor local que executa os modelos, muda de versão; se o g"
+    },
+    {
+     "linha": 873,
+     "secao": "6.6",
+     "palavras": 43,
+     "inicio": "A Pré-Fase 4 foi uma pausa de pesquisa, sem código do agente, com três frentes: modelos grandes lendo os pesos"
+    },
+    {
+     "linha": 695,
+     "secao": "6.2",
+     "palavras": 41,
+     "inicio": "Seis modelos, em quantização Q4_K_M (pesos comprimidos), responderam aos 90 casos do banco (seção 5.3) em três"
+    },
+    {
+     "linha": 780,
+     "secao": "6.4",
+     "palavras": 41,
+     "inicio": "O granite4.2:8b, o mais caro, não escreveu nada que entrasse: teve 0 de 181 propostas aceitas, 133 delas barra"
+    },
+    {
+     "linha": 879,
+     "secao": "6.6",
+     "palavras": 41,
+     "inicio": "Na terceira frente, uma medida gravou a probabilidade de cada token do rótulo nos 72 casos de avaliação, que n"
+    },
+    {
+     "linha": 892,
+     "secao": "6.6",
+     "palavras": 41,
+     "inicio": "Ela prevê um arquivo por corrida, com o modelo, a versão do Ollama e os hashes no cabeçalho, e separa, em cada"
+    },
+    {
+     "linha": 689,
+     "secao": "6.1",
+     "palavras": 40,
+     "inicio": "Em máquinas criadas pelo GitHub Actions, que já trazem parte das ferramentas e não são limpas, a instalação fo"
+    }
+   ],
+   "maiores_paragrafos": [
+    {
+     "linha": 879,
+     "secao": "6.6",
+     "palavras": 123,
+     "inicio": "Na terceira frente, uma medida gravou a probabilidade de cada token do rótulo nos 72 casos"
+    },
+    {
+     "linha": 673,
+     "secao": "6",
+     "palavras": 121,
+     "inicio": "Esta seção apresenta os resultados na ordem em que foram obtidos, uma subseção por fase (s"
+    },
+    {
+     "linha": 877,
+     "secao": "6.6",
+     "palavras": 118,
+     "inicio": "Na segunda frente, o método do atlas de especialistas do colibri foi aplicado aos dados do"
+    },
+    {
+     "linha": 849,
+     "secao": "6.5",
+     "palavras": 117,
+     "inicio": "Com a L1 do doador, o Coder de 7 bilhões de parâmetros foi de 80,6% a 83,3% (3 ganhos e 2 "
+    },
+    {
+     "linha": 865,
+     "secao": "6.5",
+     "palavras": 116,
+     "inicio": "Na mesma fase, o recuperador foi comparado, sem modelo, com o embedding denso (busca por v"
+    }
+   ]
+  },
+  "06b": {
+   "palavras_no_texto": 5891,
+   "palavras_em_tabelas": 676,
+   "frases": 251,
+   "paragrafos": 80,
+   "palavras_por_frase_media": 23.5,
+   "palavras_por_frase_mediana": 24,
+   "palavras_por_frase_p90": 38,
+   "frases_longas": 15,
+   "frases_longas_pct": 6.0,
+   "palavras_por_paragrafo_media": 73.6,
+   "paragrafos_longos": 0,
+   "silabas_por_palavra": 1.883,
+   "letras_por_palavra": 4.21,
+   "flesch_pt": 65.7,
+   "faixa_flesch": "fácil",
+   "conectivos_por_mil": 19.5,
+   "pares_vizinhos_com_palavra_repetida_pct": 64.8,
+   "figuras": 14,
+   "tabelas": 4,
+   "linhas_de_tabela": 23,
+   "trechos_entre_crases": 0,
+   "trechos_entre_crases_por_mil": 0.0,
+   "nomes_de_arquivo_ou_caminho": 0,
+   "mencoes_a_corridas": 39,
+   "maiores_frases": [
+    {
+     "linha": 1092,
+     "secao": "6.7.4",
+     "palavras": 48,
+     "inicio": "Nas duas pontes de versão do runtime do modelo (R6), foram b = 1 e c = 0: a da versão 0.40.2, reaproveitada pe"
+    },
+    {
+     "linha": 1119,
+     "secao": "6.7.5",
+     "palavras": 48,
+     "inicio": "Na curadoria, o analista de QA aprovou 13 como estavam e reescreveu 26; em seguida o agente de apoio fez 77 tr"
+    },
+    {
+     "linha": 1167,
+     "secao": "6.7.5",
+     "palavras": 48,
+     "inicio": "As chamadas foram mais curtas e mais rápidas que as da medida da biblioteca em produção (seção 6.7.2), com os "
+    },
+    {
+     "linha": 924,
+     "secao": "6.7.1",
+     "palavras": 47,
+     "inicio": "A contagem segue a regra de reprodução (R1) como ela rodou, mais larga que o texto do plano (seção 5.7): conta"
+    },
+    {
+     "linha": 1081,
+     "secao": "6.7.3",
+     "palavras": 46,
+     "inicio": "Dos 11 relatórios da amostra, os 5 erros e mais 6 acertos, só um teve resposta própria: a de um analista de QA"
+    },
+    {
+     "linha": 1176,
+     "secao": "6.7.6",
+     "palavras": 46,
+     "inicio": "Ele reúne os casos das três medidas finais da Fase 4 e da noite do agente contra as pessoas, na Fase 5 (corrid"
+    },
+    {
+     "linha": 903,
+     "secao": "6.7",
+     "palavras": 44,
+     "inicio": "As medidas usam os conjuntos de casos da seção 5.3: os 90 casos oficiais (54 de aprendizado e 36 de avaliação)"
+    },
+    {
+     "linha": 976,
+     "secao": "6.7.1",
+     "palavras": 44,
+     "inicio": "O que a figura mostra: na medida final, a tela só perde para o caso escrito na classe de tradução, com 5 de 8 "
+    }
+   ],
+   "maiores_paragrafos": [
+    {
+     "linha": 966,
+     "secao": "6.7.1",
+     "palavras": 180,
+     "inicio": "A regra fixada para essa comparação (R2) admite que a tela perca no máximo 3 casos para o "
+    },
+    {
+     "linha": 1081,
+     "secao": "6.7.3",
+     "palavras": 158,
+     "inicio": "A terceira pergunta, se o relatório ajuda um revisor humano, não foi medida aqui. Dos 11 r"
+    },
+    {
+     "linha": 1188,
+     "secao": "6.7.6",
+     "palavras": 145,
+     "inicio": "Dá para rodar só o que a mudança atinge? A seleção de cenários pelo Git escolhe o que roda"
+    },
+    {
+     "linha": 901,
+     "secao": "6.7",
+     "palavras": 142,
+     "inicio": "A Fase 4 leva o diagnóstico do caso escrito para a tela: o qwen2.5:7b, com a cópia curada "
+    },
+    {
+     "linha": 1117,
+     "secao": "6.7.5",
+     "palavras": 133,
+     "inicio": "O que o analista recebe? O relatório por caso foi refeito no molde do relatório de defeito"
+    }
+   ]
+  },
+  "06c": {
+   "palavras_no_texto": 4194,
+   "palavras_em_tabelas": 585,
+   "frases": 157,
+   "paragrafos": 29,
+   "palavras_por_frase_media": 26.7,
+   "palavras_por_frase_mediana": 25,
+   "palavras_por_frase_p90": 44,
+   "frases_longas": 22,
+   "frases_longas_pct": 14.0,
+   "palavras_por_paragrafo_media": 81,
+   "paragrafos_longos": 0,
+   "silabas_por_palavra": 1.92,
+   "letras_por_palavra": 4.34,
+   "flesch_pt": 59.3,
+   "faixa_flesch": "fácil",
+   "conectivos_por_mil": 14.1,
+   "pares_vizinhos_com_palavra_repetida_pct": 59.6,
+   "figuras": 1,
+   "tabelas": 3,
+   "linhas_de_tabela": 21,
+   "trechos_entre_crases": 0,
+   "trechos_entre_crases_por_mil": 0.0,
+   "nomes_de_arquivo_ou_caminho": 0,
+   "mencoes_a_corridas": 3,
+   "maiores_frases": [
+    {
+     "linha": 1353,
+     "secao": "6.9.3",
+     "palavras": 58,
+     "inicio": "a linha de base são três estudantes do grupo no começo da prática, e não analistas de teste de fora, com quem "
+    },
+    {
+     "linha": 1335,
+     "secao": "6.9.3",
+     "palavras": 54,
+     "inicio": "duas regras da Fase 4 não valeram como o plano as escreveu: a da reprodução da falha na tela rodou mais larga,"
+    },
+    {
+     "linha": 1369,
+     "secao": "6.9.3",
+     "palavras": 52,
+     "inicio": "na Fase 5 a unidade é o cenário, e são dez, porque as cinco repetições do agente não são independentes e três "
+    },
+    {
+     "linha": 1203,
+     "secao": "6.8",
+     "palavras": 51,
+     "inicio": "Dos dois lados o relógio mede a mesma tarefa em cada tipo de cenário: no contrato, vai do começo do cenário at"
+    },
+    {
+     "linha": 1339,
+     "secao": "6.9.3",
+     "palavras": 50,
+     "inicio": "na Fase 3, cada modelo leu a biblioteca que escreveu, nos mesmos 36 casos da Fase 2-B; a Fase 3-B trouxe casos"
+    },
+    {
+     "linha": 1341,
+     "secao": "6.9.3",
+     "palavras": 50,
+     "inicio": "o mesmo agente deu a primeira passada nos vereditos das edições da Fase 3, ratificada por um revisor do grupo,"
+    },
+    {
+     "linha": 1285,
+     "secao": "6.9.2",
+     "palavras": 49,
+     "inicio": "Serviu de premissa a sensibilidade ao formato do prompt (Sclar et al., 2024), razão pela qual o prompt ficou c"
+    },
+    {
+     "linha": 1293,
+     "secao": "6.9.2",
+     "palavras": 49,
+     "inicio": "É a ordem de grandeza que a literatura relata para a cura sem modelo: Joseph (2026), em texto sem revisão por "
+    }
+   ],
+   "maiores_paragrafos": [
+    {
+     "linha": 1293,
+     "secao": "6.9.2",
+     "palavras": 188,
+     "inicio": "A terceira parte pergunta se a cura de localizador e o diagnóstico ao vivo funcionam na te"
+    },
+    {
+     "linha": 1232,
+     "secao": "6.8",
+     "palavras": 163,
+     "inicio": "O integrante 2 não corrigiu nenhum dos dez cenários e deixou 6 sem entrega, enquanto os ou"
+    },
+    {
+     "linha": 1281,
+     "secao": "6.9.2",
+     "palavras": 136,
+     "inicio": "A primeira parte pergunta se um modelo pequeno, quantizado e rodando em CPU acerta a causa"
+    },
+    {
+     "linha": 1213,
+     "secao": "6.8",
+     "palavras": 130,
+     "inicio": "O MTTR médio do agente foi de 66,3 s (intervalo de 95% de 60,9 a 71,5 s), e o tempo médio "
+    },
+    {
+     "linha": 1287,
+     "secao": "6.9.2",
+     "palavras": 129,
+     "inicio": "A segunda parte pergunta se o agente sinaliza quando pode estar errado. A resposta é parci"
+    }
+   ]
+  },
+  "07": {
+   "palavras_no_texto": 1035,
+   "palavras_em_tabelas": 0,
+   "frases": 44,
+   "paragrafos": 8,
+   "palavras_por_frase_media": 23.5,
+   "palavras_por_frase_mediana": 22.5,
+   "palavras_por_frase_p90": 41,
+   "frases_longas": 6,
+   "frases_longas_pct": 13.6,
+   "palavras_por_paragrafo_media": 59.2,
+   "paragrafos_longos": 0,
+   "silabas_por_palavra": 2.012,
+   "letras_por_palavra": 4.57,
+   "flesch_pt": 54.7,
+   "faixa_flesch": "fácil",
+   "conectivos_por_mil": 15.5,
+   "pares_vizinhos_com_palavra_repetida_pct": 39.5,
+   "figuras": 0,
+   "tabelas": 0,
+   "linhas_de_tabela": 0,
+   "trechos_entre_crases": 0,
+   "trechos_entre_crases_por_mil": 0.0,
+   "nomes_de_arquivo_ou_caminho": 0,
+   "mencoes_a_corridas": 0,
+   "maiores_frases": [
+    {
+     "linha": 1418,
+     "secao": "7",
+     "palavras": 51,
+     "inicio": "a saída do modelo presa às quatro linhas por uma gramática, com nova tentativa quando uma linha falta, já que "
+    },
+    {
+     "linha": 1386,
+     "secao": "7",
+     "palavras": 47,
+     "inicio": "o quarto, o agente de interceptação, cura e diagnóstico ao vivo, foi cumprido com ressalvas: a cura, em código"
+    },
+    {
+     "linha": 1406,
+     "secao": "7",
+     "palavras": 47,
+     "inicio": "Ele traz as duas aplicações-alvo, o instalador, o harness de experimentos, as bibliotecas por modelo e época, "
+    },
+    {
+     "linha": 1387,
+     "secao": "7",
+     "palavras": 43,
+     "inicio": "o quinto, mensurar o desempenho contra a linha de base manual, foi cumprido: o agente reparou, nos quatro cená"
+    },
+    {
+     "linha": 1390,
+     "secao": "7",
+     "palavras": 43,
+     "inicio": "As ressalvas do quarto objetivo são as quebras armadas pelo grupo, a única repetição do ensaio dos dez cenário"
+    },
+    {
+     "linha": 1385,
+     "secao": "7",
+     "palavras": 41,
+     "inicio": "o terceiro, a filtragem de contexto, foi cumprido: a poda e o corte do caso ao vivo deixaram o prompt na tela "
+    },
+    {
+     "linha": 1408,
+     "secao": "7",
+     "palavras": 36,
+     "inicio": "As falhas são armadas, e não ocorridas, em duas aplicações sob controle do grupo, e as medidas valem para uma "
+    },
+    {
+     "linha": 1390,
+     "secao": "7",
+     "palavras": 35,
+     "inicio": "No quinto objetivo, o agente teve também Task Success em 49 de 50 execuções, contra 14 de 30 tentativas das pe"
+    }
+   ],
+   "maiores_paragrafos": [
+    {
+     "linha": 1392,
+     "secao": "7",
+     "palavras": 117,
+     "inicio": "A expectativa do projeto de pesquisa, de que o agente reduzisse o MTTR significativamente "
+    },
+    {
+     "linha": 1390,
+     "secao": "7",
+     "palavras": 107,
+     "inicio": "As ressalvas do quarto objetivo são as quebras armadas pelo grupo, a única repetição do en"
+    },
+    {
+     "linha": 1408,
+     "secao": "7",
+     "palavras": 98,
+     "inicio": "As limitações estão reunidas na seção 6.9.3, e as principais são quatro. As falhas são arm"
+    },
+    {
+     "linha": 1379,
+     "secao": "7",
+     "palavras": 63,
+     "inicio": "O trabalho propôs um agente de QA E2E autônomo com autocura de localizadores e diagnóstico"
+    },
+    {
+     "linha": 1406,
+     "secao": "7",
+     "palavras": 60,
+     "inicio": "O artefato é o repositório público (github.com/EricDerre/TCC, sob licença MIT). Ele traz a"
+    }
+   ]
+  },
+  "08": {
+   "palavras_no_texto": 0,
+   "palavras_em_tabelas": 0,
+   "frases": 0,
+   "paragrafos": 0,
+   "palavras_por_frase_media": 0,
+   "palavras_por_frase_mediana": 0,
+   "palavras_por_frase_p90": 0,
+   "frases_longas": 0,
+   "frases_longas_pct": 0,
+   "palavras_por_paragrafo_media": 0,
+   "paragrafos_longos": 0,
+   "silabas_por_palavra": 0,
+   "letras_por_palavra": 0,
+   "flesch_pt": 0.0,
+   "faixa_flesch": "",
+   "conectivos_por_mil": 0,
+   "pares_vizinhos_com_palavra_repetida_pct": 0,
+   "figuras": 0,
+   "tabelas": 0,
+   "linhas_de_tabela": 0,
+   "trechos_entre_crases": 0,
+   "trechos_entre_crases_por_mil": 0,
+   "nomes_de_arquivo_ou_caminho": 0,
+   "mencoes_a_corridas": 0,
+   "maiores_frases": [],
+   "maiores_paragrafos": []
+  },
+  "09": {
+   "palavras_no_texto": 6197,
+   "palavras_em_tabelas": 4478,
+   "frases": 252,
+   "paragrafos": 47,
+   "palavras_por_frase_media": 24.6,
+   "palavras_por_frase_mediana": 25.0,
+   "palavras_por_frase_p90": 40,
+   "frases_longas": 32,
+   "frases_longas_pct": 12.7,
+   "palavras_por_paragrafo_media": 82.9,
+   "paragrafos_longos": 0,
+   "silabas_por_palavra": 1.995,
+   "letras_por_palavra": 4.49,
+   "flesch_pt": 55.1,
+   "faixa_flesch": "fácil",
+   "conectivos_por_mil": 13.6,
+   "pares_vizinhos_com_palavra_repetida_pct": 59.0,
+   "figuras": 2,
+   "tabelas": 15,
+   "linhas_de_tabela": 172,
+   "trechos_entre_crases": 0,
+   "trechos_entre_crases_por_mil": 0.0,
+   "nomes_de_arquivo_ou_caminho": 0,
+   "mencoes_a_corridas": 24,
+   "maiores_frases": [
+    {
+     "linha": 2115,
+     "secao": "APÊNDICE F",
+     "palavras": 59,
+     "inicio": "O hub é também a central do projeto, aberta pelo executável do Windows, com três vistas: Início, com o estado "
+    },
+    {
+     "linha": 1686,
+     "secao": "GLOSSÁRIO",
+     "palavras": 54,
+     "inicio": "Ciclo de correção: a marcação, em código, de um verbete como corrigido quando o caso ligado a ele volta a pass"
+    },
+    {
+     "linha": 1664,
+     "secao": "GLOSSÁRIO",
+     "palavras": 52,
+     "inicio": "Árvore de decisão (do caso): leitura de um caso na ordem em que o agente decidiu (o que a poda manteve, que ve"
+    },
+    {
+     "linha": 1726,
+     "secao": "GLOSSÁRIO",
+     "palavras": 49,
+     "inicio": "Neste trabalho, é o tempo até o resultado verificado: o reparo, na quebra de localizador, contado da detecção "
+    },
+    {
+     "linha": 2100,
+     "secao": "APÊNDICE F",
+     "palavras": 49,
+     "inicio": "A instalação é provada por um comando do próprio instalador, em quatro níveis: o site e a API no ar, com os da"
+    },
+    {
+     "linha": 2141,
+     "secao": "APÊNDICE F",
+     "palavras": 49,
+     "inicio": "Três entregas vieram com o hub: o trace do Playwright gravado na falha (a gravação passo a passo que o navegad"
+    },
+    {
+     "linha": 2019,
+     "secao": "APÊNDICE D",
+     "palavras": 47,
+     "inicio": "A medição do agente (corrida 28b) vale pelas conferências da própria leitura: 50 de 50 execuções gravadas, uma"
+    },
+    {
+     "linha": 1736,
+     "secao": "GLOSSÁRIO",
+     "palavras": 45,
+     "inicio": "Poda (DOM pruning): redução de contexto que descarta, antes do envio ao modelo, os nós da árvore de acessibili"
+    }
+   ],
+   "maiores_paragrafos": [
+    {
+     "linha": 2188,
+     "secao": "APÊNDICE G",
+     "palavras": 178,
+     "inicio": "O colibri na máquina de medição. Na Pré-Fase 4, o grupo fez a conta de quais modelos MoE o"
+    },
+    {
+     "linha": 2113,
+     "secao": "APÊNDICE F",
+     "palavras": 174,
+     "inicio": "Hub de revisão. O hub de revisão é uma página local, servida só para a própria máquina, à "
+    },
+    {
+     "linha": 1953,
+     "secao": "APÊNDICE D",
+     "palavras": 171,
+     "inicio": "Tamanho do prompt e tempo por caso na tela. Na corrida 18b, os 37 prompts tinham de 1595 a"
+    },
+    {
+     "linha": 2192,
+     "secao": "APÊNDICE G",
+     "palavras": 158,
+     "inicio": "O Brainiac: um segundo cérebro local. O Brainiac guarda notas em Markdown, com um índice r"
+    },
+    {
+     "linha": 1951,
+     "secao": "APÊNDICE D",
+     "palavras": 157,
+     "inicio": "O rótulo foi o mesmo nos dois lados em 26 de 37 casos na corrida 18b, em 28 de 37 na 18c e"
+    }
+   ]
+  }
+ },
+ "total": {
+  "palavras_no_texto": 28611,
+  "palavras_em_tabelas": 1877,
+  "frases": 1145,
+  "paragrafos": 310,
+  "palavras_por_frase_media": 25.0,
+  "palavras_por_frase_mediana": 25,
+  "palavras_por_frase_p90": 40,
+  "frases_longas": 122,
+  "frases_longas_pct": 10.7,
+  "palavras_por_paragrafo_media": 80.0,
+  "paragrafos_longos": 1,
+  "silabas_por_palavra": 1.983,
+  "letras_por_palavra": 4.45,
+  "flesch_pt": 55.8,
+  "faixa_flesch": "fácil",
+  "conectivos_por_mil": 15.7,
+  "pares_vizinhos_com_palavra_repetida_pct": 56.3,
+  "figuras": 24,
+  "tabelas": 14,
+  "linhas_de_tabela": 84,
+  "trechos_entre_crases": 2,
+  "trechos_entre_crases_por_mil": 0.1,
+  "nomes_de_arquivo_ou_caminho": 0,
+  "mencoes_a_corridas": 52,
+  "maiores_frases": [
+   {
+    "linha": 361,
+    "secao": "4.2.2",
+    "palavras": 69,
+    "inicio": "Na Pré-Fase 4, a pesquisa cobriu catorze tópicos e classificou cada opção como adotada, adiada (serviria com o"
+   },
+   {
+    "linha": 665,
+    "secao": "5.9",
+    "palavras": 58,
+    "inicio": "A revisão final deste documento também usou modelos de linguagem: sete leitores, da mesma família do agente de"
+   },
+   {
+    "linha": 1353,
+    "secao": "6.9.3",
+    "palavras": 58,
+    "inicio": "a linha de base são três estudantes do grupo no começo da prática, e não analistas de teste de fora, com quem "
+   },
+   {
+    "linha": 355,
+    "secao": "4.2.1",
+    "palavras": 54,
+    "inicio": "Boa parte da cura é determinística: Joseph (2026), no mesmo texto sem revisão por pares, monta uma hierarquia "
+   },
+   {
+    "linha": 1335,
+    "secao": "6.9.3",
+    "palavras": 54,
+    "inicio": "duas regras da Fase 4 não valeram como o plano as escreveu: a da reprodução da falha na tela rodou mais larga,"
+   },
+   {
+    "linha": 198,
+    "secao": "2.1",
+    "palavras": 53,
+    "inicio": "Desenvolver, implementar e mensurar a eficácia de um agente de QA E2E autônomo, utilizando um LLM executado lo"
+   },
+   {
+    "linha": 162,
+    "secao": "1.2",
+    "palavras": 52,
+    "inicio": "Como um modelo de linguagem grande (LLM), aliado à interceptação bidimensional (a árvore de acessibilidade da "
+   },
+   {
+    "linha": 521,
+    "secao": "5.5",
+    "palavras": 52,
+    "inicio": "Cada proposta passa pelo validador da Fase 3 e por 13 filtros em código, sem nova chamada ao modelo: evidência"
+   }
+  ],
+  "maiores_paragrafos": [
+   {
+    "linha": 665,
+    "secao": "5.9",
+    "palavras": 227,
+    "inicio": "O desenvolvimento contou com um agente de apoio de inteligência artificial (Claude Code), "
+   },
+   {
+    "linha": 220,
+    "secao": "3",
+    "palavras": 195,
+    "inicio": "O trabalho também se relaciona com três Objetivos de Desenvolvimento Sustentável (ODS) da "
+   },
+   {
+    "linha": 1293,
+    "secao": "6.9.2",
+    "palavras": 188,
+    "inicio": "A terceira parte pergunta se a cura de localizador e o diagnóstico ao vivo funcionam na te"
+   },
+   {
+    "linha": 531,
+    "secao": "5.5",
+    "palavras": 184,
+    "inicio": "A própria trilha é avaliada nos 36 casos oficiais de avaliação, lidos do arquivo e sem gab"
+   },
+   {
+    "linha": 966,
+    "secao": "6.7.1",
+    "palavras": 180,
+    "inicio": "A regra fixada para essa comparação (R2) admite que a tela perca no máximo 3 casos para o "
+   }
+  ]
+ },
+ "datas": {
+  "total": 137,
+  "por_padrao": {
+   "acesso em": 95,
+   "dd/mm/aaaa": 26,
+   "mês de aaaa": 9,
+   "hora ou duração": 4,
+   "dd mmm aaaa": 3
+  },
+  "por_tipo_de_linha": {
+   "referencia": 98,
+   "tabela": 35,
+   "paragrafo": 3,
+   "dados": 1
+  },
+  "por_bloco": {
+   "08": 98,
+   "09": 25,
+   "05": 10,
+   "06a": 3,
+   "00": 1
+  },
+  "lista": [
+   {
+    "linha": 33,
+    "bloco": "00",
+    "secao": "CAPA",
+    "tipo": "dados",
+    "padrao": "dd/mm/aaaa",
+    "texto": "01/12/2026",
+    "contexto": "- **Data:** 01/12/2026"
+   },
+   {
+    "linha": 406,
+    "bloco": "05",
+    "secao": "5.1",
+    "tipo": "tabela",
+    "padrao": "mês de aaaa",
+    "texto": "setembro de 2026",
+    "contexto": "m 7 modos de injeção de falha, banco de 90 casos | agosto e setembro de 2026 |"
+   },
+   {
+    "linha": 407,
+    "bloco": "05",
+    "secao": "5.1",
+    "tipo": "tabela",
+    "padrao": "mês de aaaa",
+    "texto": "setembro de 2026",
+    "contexto": "os e estratégias de prompt, na máquina de desenvolvimento | setembro de 2026 |"
+   },
+   {
+    "linha": 408,
+    "bloco": "05",
+    "secao": "5.1",
+    "tipo": "tabela",
+    "padrao": "mês de aaaa",
+    "texto": "setembro de 2026",
+    "contexto": "0 a A2 e 3 deles nas A3 a A5 (seção 6.3), na máquina-alvo | setembro de 2026 |"
+   },
+   {
+    "linha": 409,
+    "bloco": "05",
+    "secao": "5.1",
+    "tipo": "tabela",
+    "padrao": "mês de aaaa",
+    "texto": "setembro de 2026",
+    "contexto": " modelo | 4 modelos, 3 épocas, 90 casos, 57h59 de máquina | setembro de 2026 |"
+   },
+   {
+    "linha": 409,
+    "bloco": "05",
+    "secao": "5.1",
+    "tipo": "tabela",
+    "padrao": "hora ou duração",
+    "texto": "57h59",
+    "contexto": "lioteca gerida pelo modelo | 4 modelos, 3 épocas, 90 casos, 57h59 de máquina | setembro de 2026 |"
+   },
+   {
+    "linha": 410,
+    "bloco": "05",
+    "secao": "5.1",
+    "tipo": "tabela",
+    "padrao": "mês de aaaa",
+    "texto": "outubro de 2026",
+    "contexto": "zada, sonda de correção, recuperador e ablação | setembro e outubro de 2026 |"
+   },
+   {
+    "linha": 411,
+    "bloco": "05",
+    "secao": "5.1",
+    "tipo": "tabela",
+    "padrao": "mês de aaaa",
+    "texto": "outubro de 2026",
+    "contexto": "des pelo disco, atlas das competências, raciocínio aberto | outubro de 2026 |"
+   },
+   {
+    "linha": 412,
+    "bloco": "05",
+    "secao": "5.1",
+    "tipo": "tabela",
+    "padrao": "mês de aaaa",
+    "texto": "novembro de 2026",
+    "contexto": "r, biblioteca em produção com ciclo de correção | outubro e novembro de 2026 |"
+   },
+   {
+    "linha": 413,
+    "bloco": "05",
+    "secao": "5.1",
+    "tipo": "tabela",
+    "padrao": "mês de aaaa",
+    "texto": "novembro de 2026",
+    "contexto": "são humana, hub de revisão e seleção de cenários pelo Git | novembro de 2026 |"
+   },
+   {
+    "linha": 414,
+    "bloco": "05",
+    "secao": "5.1",
+    "tipo": "tabela",
+    "padrao": "mês de aaaa",
+    "texto": "novembro de 2026",
+    "contexto": "ess contra linha de base manual, nas duas aplicações-alvo | novembro de 2026 |"
+   },
+   {
+    "linha": 767,
+    "bloco": "06a",
+    "secao": "6.4",
+    "tipo": "paragrafo",
+    "padrao": "hora ou duração",
+    "texto": "57h59",
+    "contexto": "L2 e L3 são as cópias ao fim de cada época. A bateria levou 57h59 de máquina, em 2.088 inferências."
+   },
+   {
+    "linha": 780,
+    "bloco": "06a",
+    "secao": "6.4",
+    "tipo": "paragrafo",
+    "padrao": "hora ou duração",
+    "texto": "26h58",
+    "contexto": " uma versão para outra. Ele levou 131,3 s por diagnóstico e 26h58 de bateria, contra 66,8 s e 13h53 do qwen2.5:7b. "
+   },
+   {
+    "linha": 780,
+    "bloco": "06a",
+    "secao": "6.4",
+    "tipo": "paragrafo",
+    "padrao": "hora ou duração",
+    "texto": "13h53",
+    "contexto": "131,3 s por diagnóstico e 26h58 de bateria, contra 66,8 s e 13h53 do qwen2.5:7b. Os tempos por diagnóstico são medi"
+   },
+   {
+    "linha": 1430,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "1 out. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2312.11514. Acesso em: 1 out. 2026."
+   },
+   {
+    "linha": 1432,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "30 nov. 2026",
+    "contexto": "ublication/guidelines-for-human-ai-interaction/. Acesso em: 30 nov. 2026."
+   },
+   {
+    "linha": 1434,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "23 out. 2026",
+    "contexto": "/openinference/blob/main/spec/decision_spans.md. Acesso em: 23 out. 2026."
+   },
+   {
+    "linha": 1436,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "23 out. 2026",
+    "contexto": "ercontent.com/Autopsias/brainiac/main/README.md. Acesso em: 23 out. 2026."
+   },
+   {
+    "linha": 1438,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "23 out. 2026",
+    "contexto": "ontent.com/Autopsias/brainiac/main/CHANGELOG.md. Acesso em: 23 out. 2026."
+   },
+   {
+    "linha": 1440,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "23 out. 2026",
+    "contexto": "topsias/brainiac/main/docs/benchmark-results.md. Acesso em: 23 out. 2026."
+   },
+   {
+    "linha": 1442,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "7 nov. 2026",
+    "contexto": "outcomes-and-challenges-modern-code-review.html. Acesso em: 7 nov. 2026."
+   },
+   {
+    "linha": 1444,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "23 set. 2026",
+    "contexto": "ps://www.researchgate.net/publication/399515915. Acesso em: 23 set. 2026."
+   },
+   {
+    "linha": 1446,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "1 out. 2026",
+    "contexto": " https://github.com/JustVugg/colibri/issues/113. Acesso em: 1 out. 2026."
+   },
+   {
+    "linha": 1448,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "30 nov. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2503.01747. Acesso em: 30 nov. 2026."
+   },
+   {
+    "linha": 1452,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "11 nov. 2026",
+    "contexto": "nível em: https://doi.org/10.1109/ICPR.2010.764. Acesso em: 11 nov. 2026."
+   },
+   {
+    "linha": 1454,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "23 out. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2505.05410. Acesso em: 23 out. 2026."
+   },
+   {
+    "linha": 1456,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "11 nov. 2026",
+    "contexto": "l em: https://doi.org/10.1093/biomet/37.3-4.256. Acesso em: 11 nov. 2026."
+   },
+   {
+    "linha": 1460,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "23 out. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2409.00729. Acesso em: 23 out. 2026."
+   },
+   {
+    "linha": 1462,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "30 nov. 2026",
+    "contexto": "https://aclanthology.org/2026.eacl-industry.69/. Acesso em: 30 nov. 2026."
+   },
+   {
+    "linha": 1464,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "11 set. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2401.16640. Acesso em: 11 set. 2026."
+   },
+   {
+    "linha": 1466,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "30 nov. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2603.03543. Acesso em: 30 nov. 2026."
+   },
+   {
+    "linha": 1468,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "11 set. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2401.14887. Acesso em: 11 set. 2026."
+   },
+   {
+    "linha": 1470,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "30 nov. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2607.21997. Acesso em: 30 nov. 2026."
+   },
+   {
+    "linha": 1472,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "23 out. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2505.08638. Acesso em: 23 out. 2026."
+   },
+   {
+    "linha": 1476,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "16 nov. 2026",
+    "contexto": " https://doi.org/10.1080/01621459.1946.10501898. Acesso em: 16 nov. 2026."
+   },
+   {
+    "linha": 1478,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "7 nov. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2404.04475. Acesso em: 7 nov. 2026."
+   },
+   {
+    "linha": 1482,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "27 nov. 2026",
+    "contexto": "onível em: https://doi.org/10.1109/TSE.2006.113. Acesso em: 27 nov. 2026."
+   },
+   {
+    "linha": 1484,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "11 set. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2407.09141. Acesso em: 11 set. 2026."
+   },
+   {
+    "linha": 1486,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "11 nov. 2026",
+    "contexto": "ível em: https://doi.org/10.1214/aos/1176344552. Acesso em: 11 nov. 2026."
+   },
+   {
+    "linha": 1490,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "27 nov. 2026",
+    "contexto": "nhabiblioteca.com.br/reader/books/9788521639213. Acesso em: 27 nov. 2026."
+   },
+   {
+    "linha": 1492,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "23 out. 2026",
+    "contexto": " em: https://doi.org/10.1038/s41586-024-07421-0. Acesso em: 23 out. 2026."
+   },
+   {
+    "linha": 1494,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "11 nov. 2026",
+    "contexto": "m: https://doi.org/10.1016/j.patrec.2005.10.010. Acesso em: 11 nov. 2026."
+   },
+   {
+    "linha": 1496,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "11 nov. 2026",
+    "contexto": "Disponível em: https://doi.org/10.1037/h0057532. Acesso em: 11 nov. 2026."
+   },
+   {
+    "linha": 1498,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "11 set. 2026",
+    "contexto": "jmlr.org/papers/volume9/garcia08a/garcia08a.pdf. Acesso em: 11 set. 2026."
+   },
+   {
+    "linha": 1500,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "7 nov. 2026",
+    "contexto": "oric/papers/abstracts/GligoricETAL15Ekstazi.txt. Acesso em: 7 nov. 2026."
+   },
+   {
+    "linha": 1504,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "11 nov. 2026",
+    "contexto": "/github.com/pedrohtgoncalvesgit/Projeto-CHULETA. Acesso em: 11 nov. 2026."
+   },
+   {
+    "linha": 1508,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "30 nov. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2512.18311. Acesso em: 30 nov. 2026."
+   },
+   {
+    "linha": 1512,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "27 nov. 2026",
+    "contexto": "s://digitalcommons.unl.edu/computerscidiss/100/. Acesso em: 27 nov. 2026."
+   },
+   {
+    "linha": 1514,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "7 nov. 2026",
+    "contexto": "n.net/projects/progressbars/ProgBarHarrison.pdf. Acesso em: 7 nov. 2026."
+   },
+   {
+    "linha": 1518,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "23 out. 2026",
+    "contexto": "/leveraging-ai-for-efficient-incident-response/. Acesso em: 23 out. 2026."
+   },
+   {
+    "linha": 1518,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "dd mmm aaaa",
+    "texto": "24 jun. 2024",
+    "contexto": " AI for efficient incident response**. Engineering at Meta, 24 jun. 2024. Disponível em: https://engineering.fb.com/2024/0"
+   },
+   {
+    "linha": 1522,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "27 nov. 2026",
+    "contexto": "Disponível em: https://doi.org/10.1109/2.585157. Acesso em: 27 nov. 2026."
+   },
+   {
+    "linha": 1524,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "23 out. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2310.01798. Acesso em: 23 out. 2026."
+   },
+   {
+    "linha": 1526,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "26 nov. 2026",
+    "contexto": "ps://ijecs.in/index.php/ijecs/article/view/5189. Acesso em: 26 nov. 2026."
+   },
+   {
+    "linha": 1528,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "29 set. 2026",
+    "contexto": "drift-before-it-reaches-production-6c2a77baa2a3. Acesso em: 29 set. 2026."
+   },
+   {
+    "linha": 1530,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "7 nov. 2026",
+    "contexto": "m 6 jan. 2025. Disponível em: https://bstqb.qa/. Acesso em: 7 nov. 2026."
+   },
+   {
+    "linha": 1530,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "dd mmm aaaa",
+    "texto": "21 abr. 2023",
+    "contexto": "g Qualifications Board, 2023. 66 p. Versão de lançamento de 21 abr. 2023; tradução revisada em 6 jan. 2025. Disponível em:"
+   },
+   {
+    "linha": 1530,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "dd mmm aaaa",
+    "texto": "6 jan. 2025",
+    "contexto": " Versão de lançamento de 21 abr. 2023; tradução revisada em 6 jan. 2025. Disponível em: https://bstqb.qa/. Acesso em: 7 n"
+   },
+   {
+    "linha": 1532,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "1 out. 2026",
+    "contexto": "el em: https://doi.org/10.1162/neco.1991.3.1.79. Acesso em: 1 out. 2026."
+   },
+   {
+    "linha": 1534,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "30 nov. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2603.20358. Acesso em: 30 nov. 2026."
+   },
+   {
+    "linha": 1536,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "30 nov. 2026",
+    "contexto": "ol.sbc.org.br/index.php/sbes/article/view/37006. Acesso em: 30 nov. 2026."
+   },
+   {
+    "linha": 1538,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "1 out. 2026",
+    "contexto": "ponível em: https://github.com/JustVugg/colibri. Acesso em: 1 out. 2026."
+   },
+   {
+    "linha": 1540,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "30 nov. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2502.08554. Acesso em: 30 nov. 2026."
+   },
+   {
+    "linha": 1544,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "27 nov. 2026",
+    "contexto": "l em: https://doi.org/10.1007/s10664-013-9279-3. Acesso em: 27 nov. 2026."
+   },
+   {
+    "linha": 1546,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "30 nov. 2026",
+    "contexto": ": https://github.com/ollama/ollama/issues/14259. Acesso em: 30 nov. 2026."
+   },
+   {
+    "linha": 1548,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "7 nov. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2201.03445. Acesso em: 7 nov. 2026."
+   },
+   {
+    "linha": 1550,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "30 nov. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2605.01471. Acesso em: 30 nov. 2026."
+   },
+   {
+    "linha": 1552,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "26 nov. 2026",
+    "contexto": "l em: https://doi.org/10.1016/j.jss.2024.112110. Acesso em: 26 nov. 2026."
+   },
+   {
+    "linha": 1554,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "30 nov. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2505.21512. Acesso em: 30 nov. 2026."
+   },
+   {
+    "linha": 1556,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "30 nov. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2409.10955. Acesso em: 30 nov. 2026."
+   },
+   {
+    "linha": 1558,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "11 set. 2026",
+    "contexto": "vel em: https://aclanthology.org/2024.tacl-1.9/. Acesso em: 11 set. 2026."
+   },
+   {
+    "linha": 1560,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "23 out. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2401.07927. Acesso em: 23 out. 2026."
+   },
+   {
+    "linha": 1562,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "11 set. 2026",
+    "contexto": "https://rdrr.io/cran/rcompanion/man/cohenG.html. Acesso em: 11 set. 2026."
+   },
+   {
+    "linha": 1564,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "11 nov. 2026",
+    "contexto": "sponível em: https://doi.org/10.1007/BF02295996. Acesso em: 11 nov. 2026."
+   },
+   {
+    "linha": 1566,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "7 nov. 2026",
+    "contexto": "s.vanderbilt.edu/cs4278/readings/googletest.pdf. Acesso em: 7 nov. 2026."
+   },
+   {
+    "linha": 1568,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "23 out. 2026",
+    "contexto": "ft/playwright/main/docs/src/release-notes-js.md. Acesso em: 23 out. 2026."
+   },
+   {
+    "linha": 1570,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "7 nov. 2026",
+    "contexto": "zure/devops/pipelines/test/test-impact-analysis. Acesso em: 7 nov. 2026."
+   },
+   {
+    "linha": 1572,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "7 nov. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/1706.07269. Acesso em: 7 nov. 2026."
+   },
+   {
+    "linha": 1574,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "7 nov. 2026",
+    "contexto": "ce.org/wp-content/uploads/2015/03/gi1985-24.pdf. Acesso em: 7 nov. 2026."
+   },
+   {
+    "linha": 1576,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "25 nov. 2026",
+    "contexto": "-agenda-2030-para-o-desenvolvimento-sustentavel. Acesso em: 25 nov. 2026."
+   },
+   {
+    "linha": 1580,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "27 nov. 2026",
+    "contexto": " Disponível em: https://doi.org/10.1145/2841425. Acesso em: 27 nov. 2026."
+   },
+   {
+    "linha": 1582,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "7 nov. 2026",
+    "contexto": "com/articles/response-times-3-important-limits/. Acesso em: 7 nov. 2026."
+   },
+   {
+    "linha": 1584,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "23 out. 2026",
+    "contexto": "onível em: https://docs.ollama.com/api/generate. Acesso em: 23 out. 2026."
+   },
+   {
+    "linha": 1586,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "23 out. 2026",
+    "contexto": "b.com/open-telemetry/semantic-conventions-genai. Acesso em: 23 out. 2026."
+   },
+   {
+    "linha": 1588,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "11 set. 2026",
+    "contexto": "el em: https://aclanthology.org/2024.tacl-1.46/. Acesso em: 11 set. 2026."
+   },
+   {
+    "linha": 1590,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "23 out. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2311.07466. Acesso em: 23 out. 2026."
+   },
+   {
+    "linha": 1592,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "23 out. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2405.00632. Acesso em: 23 out. 2026."
+   },
+   {
+    "linha": 1594,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "11 set. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/1811.12808. Acesso em: 11 set. 2026."
+   },
+   {
+    "linha": 1596,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "21 set. 2026",
+    "contexto": "sponível em: https://doi.org/10.1561/1500000019. Acesso em: 21 set. 2026."
+   },
+   {
+    "linha": 1598,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "7 nov. 2026",
+    "contexto": "omes/xyzhang/spring07/Papers/p173-rothermel.pdf. Acesso em: 7 nov. 2026."
+   },
+   {
+    "linha": 1600,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "11 set. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2310.11324. Acesso em: 11 set. 2026."
+   },
+   {
+    "linha": 1602,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "1 out. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/1701.06538. Acesso em: 1 out. 2026."
+   },
+   {
+    "linha": 1604,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "30 nov. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2509.20552. Acesso em: 30 nov. 2026."
+   },
+   {
+    "linha": 1606,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "23 out. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2508.02866. Acesso em: 23 out. 2026."
+   },
+   {
+    "linha": 1608,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "23 out. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2409.12183. Acesso em: 23 out. 2026."
+   },
+   {
+    "linha": 1610,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "30 nov. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2401.13835. Acesso em: 30 nov. 2026."
+   },
+   {
+    "linha": 1612,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "11 set. 2026",
+    "contexto": " https://dl.acm.org/doi/10.1145/3236024.3236063. Acesso em: 11 set. 2026."
+   },
+   {
+    "linha": 1614,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "11 set. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2504.07952. Acesso em: 11 set. 2026."
+   },
+   {
+    "linha": 1616,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "23 out. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2305.04388. Acesso em: 23 out. 2026."
+   },
+   {
+    "linha": 1618,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "23 out. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2212.06823. Acesso em: 23 out. 2026."
+   },
+   {
+    "linha": 1620,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "30 nov. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2603.27277. Acesso em: 30 nov. 2026."
+   },
+   {
+    "linha": 1622,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "23 out. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2412.18004. Acesso em: 23 out. 2026."
+   },
+   {
+    "linha": 1624,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "11 set. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2305.16291. Acesso em: 11 set. 2026."
+   },
+   {
+    "linha": 1626,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "13 set. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2307.07221. Acesso em: 13 set. 2026."
+   },
+   {
+    "linha": 1628,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "23 out. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2402.14499. Acesso em: 23 out. 2026."
+   },
+   {
+    "linha": 1632,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "11 set. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2404.10198. Acesso em: 11 set. 2026."
+   },
+   {
+    "linha": 1634,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "23 out. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2505.16067. Acesso em: 23 out. 2026."
+   },
+   {
+    "linha": 1636,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "30 nov. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2603.04549. Acesso em: 30 nov. 2026."
+   },
+   {
+    "linha": 1638,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "30 nov. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2511.21398. Acesso em: 30 nov. 2026."
+   },
+   {
+    "linha": 1640,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "11 set. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2510.04618. Acesso em: 11 set. 2026."
+   },
+   {
+    "linha": 1642,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "11 set. 2026",
+    "contexto": "Disponível em: https://arxiv.org/abs/2308.10144. Acesso em: 11 set. 2026."
+   },
+   {
+    "linha": 1644,
+    "bloco": "08",
+    "secao": "REFERÊNCIAS",
+    "tipo": "referencia",
+    "padrao": "acesso em",
+    "texto": "11 set. 2026",
+    "contexto": "e/usenixsecurity25/presentation/zou-poisonedrag. Acesso em: 11 set. 2026."
+   },
+   {
+    "linha": 1903,
+    "bloco": "09",
+    "secao": "APÊNDICE C",
+    "tipo": "tabela",
+    "padrao": "dd/mm/aaaa",
+    "texto": "06/10/2026",
+    "contexto": "| 7 | 06/10/2026 | Confronto, nos inéditos da Fase 3-B, entre o qw"
+   },
+   {
+    "linha": 1904,
+    "bloco": "09",
+    "secao": "APÊNDICE C",
+    "tipo": "tabela",
+    "padrao": "dd/mm/aaaa",
+    "texto": "06/10/2026",
+    "contexto": "| 12 | 06/10/2026 | Gravou a probabilidade de cada token do rótulo "
+   },
+   {
+    "linha": 1906,
+    "bloco": "09",
+    "secao": "APÊNDICE C",
+    "tipo": "tabela",
+    "padrao": "dd/mm/aaaa",
+    "texto": "23/10/2026",
+    "contexto": "| 14 | 23/10/2026 | Ponte de versão para o Ollama 0.40.2, com os do"
+   },
+   {
+    "linha": 1907,
+    "bloco": "09",
+    "secao": "APÊNDICE C",
+    "tipo": "tabela",
+    "padrao": "dd/mm/aaaa",
+    "texto": "23/10/2026",
+    "contexto": "| 15 | 23/10/2026 | Repetiu o confronto dos inéditos entre o qwen2."
+   },
+   {
+    "linha": 1908,
+    "bloco": "09",
+    "secao": "APÊNDICE C",
+    "tipo": "tabela",
+    "padrao": "dd/mm/aaaa",
+    "texto": "27/10/2026",
+    "contexto": "| 16 | 27/10/2026 | Calibrou o selo de confiança e escolheu quantos"
+   },
+   {
+    "linha": 1909,
+    "bloco": "09",
+    "secao": "APÊNDICE C",
+    "tipo": "tabela",
+    "padrao": "dd/mm/aaaa",
+    "texto": "26 e 27/10/2026",
+    "contexto": "| 17 | 26 e 27/10/2026 | Conferiu, sem modelo, quantos casos a falha inj"
+   },
+   {
+    "linha": 1910,
+    "bloco": "09",
+    "secao": "APÊNDICE C",
+    "tipo": "tabela",
+    "padrao": "dd/mm/aaaa",
+    "texto": "01/11/2026",
+    "contexto": "| 18 | 01/11/2026 | Pôs o qwen2.5:7b para diagnosticar os casos que"
+   },
+   {
+    "linha": 1911,
+    "bloco": "09",
+    "secao": "APÊNDICE C",
+    "tipo": "tabela",
+    "padrao": "dd/mm/aaaa",
+    "texto": "01/11/2026",
+    "contexto": "| 18b | 01/11/2026 | Repetiu a leitura da tela e do caso escrito, co"
+   },
+   {
+    "linha": 1912,
+    "bloco": "09",
+    "secao": "APÊNDICE C",
+    "tipo": "tabela",
+    "padrao": "dd/mm/aaaa",
+    "texto": "05/11/2026",
+    "contexto": "| 18c | 05/11/2026 | Repetiu a leitura da tela e do caso escrito com"
+   },
+   {
+    "linha": 1913,
+    "bloco": "09",
+    "secao": "APÊNDICE C",
+    "tipo": "tabela",
+    "padrao": "dd/mm/aaaa",
+    "texto": "06/11/2026",
+    "contexto": "| 18d | 06/11/2026 | Repetiu a leitura com a busca de verbetes usand"
+   },
+   {
+    "linha": 1914,
+    "bloco": "09",
+    "secao": "APÊNDICE C",
+    "tipo": "tabela",
+    "padrao": "dd/mm/aaaa",
+    "texto": "06/11/2026",
+    "contexto": "| 18e | 06/11/2026 | Leu da tela e do caso escrito os inéditos criad"
+   },
+   {
+    "linha": 1915,
+    "bloco": "09",
+    "secao": "APÊNDICE C",
+    "tipo": "tabela",
+    "padrao": "dd/mm/aaaa",
+    "texto": "01/11/2026",
+    "contexto": "| 19 | 01/11/2026 | Mediu, sem modelo, a cura de seletor do front l"
+   },
+   {
+    "linha": 1916,
+    "bloco": "09",
+    "secao": "APÊNDICE C",
+    "tipo": "tabela",
+    "padrao": "dd/mm/aaaa",
+    "texto": "03 e 04/11/2026",
+    "contexto": "| 20 | 03 e 04/11/2026 | Fez o modelo diagnosticar os casos de aprendiza"
+   },
+   {
+    "linha": 1917,
+    "bloco": "09",
+    "secao": "APÊNDICE C",
+    "tipo": "tabela",
+    "padrao": "dd/mm/aaaa",
+    "texto": "04/11/2026",
+    "contexto": "| 21 | 04/11/2026 | Rodou o agente inteiro nos dez cenários escolhi"
+   },
+   {
+    "linha": 1918,
+    "bloco": "09",
+    "secao": "APÊNDICE C",
+    "tipo": "tabela",
+    "padrao": "dd/mm/aaaa",
+    "texto": "04/11/2026",
+    "contexto": "| 21b | 04/11/2026 | Repetiu os dez cenários no mesmo dia, com a cor"
+   },
+   {
+    "linha": 1919,
+    "bloco": "09",
+    "secao": "APÊNDICE C",
+    "tipo": "tabela",
+    "padrao": "dd/mm/aaaa",
+    "texto": "05/11/2026",
+    "contexto": "| 21c | 05/11/2026 | Repetiu os dez cenários com o caso ao vivo encu"
+   },
+   {
+    "linha": 1920,
+    "bloco": "09",
+    "secao": "APÊNDICE C",
+    "tipo": "tabela",
+    "padrao": "dd/mm/aaaa",
+    "texto": "06/11/2026",
+    "contexto": "| 21d | 06/11/2026 | Repetiu os dez cenários com os sinais novos da "
+   },
+   {
+    "linha": 1921,
+    "bloco": "09",
+    "secao": "APÊNDICE C",
+    "tipo": "tabela",
+    "padrao": "dd/mm/aaaa",
+    "texto": "04 e 05/11/2026",
+    "contexto": "| 22 | 04 e 05/11/2026 | Fez o qwen2.5:7b ler com a biblioteca de produç"
+   },
+   {
+    "linha": 1922,
+    "bloco": "09",
+    "secao": "APÊNDICE C",
+    "tipo": "tabela",
+    "padrao": "dd/mm/aaaa",
+    "texto": "05/11/2026",
+    "contexto": "| 23 | 05/11/2026 | Experimento em texto com dois itens do prompt: "
+   },
+   {
+    "linha": 1923,
+    "bloco": "09",
+    "secao": "APÊNDICE C",
+    "tipo": "tabela",
+    "padrao": "dd/mm/aaaa",
+    "texto": "06/11/2026",
+    "contexto": "| 24 | 06/11/2026 | O agente leu em texto, com a biblioteca de prod"
+   },
+   {
+    "linha": 1924,
+    "bloco": "09",
+    "secao": "APÊNDICE C",
+    "tipo": "tabela",
+    "padrao": "dd/mm/aaaa",
+    "texto": "11/11/2026",
+    "contexto": "| 25 | 11/11/2026 | Experimento em texto: a biblioteca sem as notas"
+   },
+   {
+    "linha": 1925,
+    "bloco": "09",
+    "secao": "APÊNDICE C",
+    "tipo": "tabela",
+    "padrao": "dd/mm/aaaa",
+    "texto": "11 e 12/11/2026",
+    "contexto": "| 26 | 11 e 12/11/2026 | Experimento em texto: um segundo pedido ao mode"
+   },
+   {
+    "linha": 1926,
+    "bloco": "09",
+    "secao": "APÊNDICE C",
+    "tipo": "tabela",
+    "padrao": "dd/mm/aaaa",
+    "texto": "12/11/2026",
+    "contexto": "| 27 | 12/11/2026 | Experimento em texto: o modelo no papel de anal"
+   },
+   {
+    "linha": 1927,
+    "bloco": "09",
+    "secao": "APÊNDICE C",
+    "tipo": "tabela",
+    "padrao": "dd/mm/aaaa",
+    "texto": "18/11/2026",
+    "contexto": "| 28 | 18/11/2026 | Primeira noite do agente nos dez cenários da Fa"
+   },
+   {
+    "linha": 1928,
+    "bloco": "09",
+    "secao": "APÊNDICE C",
+    "tipo": "tabela",
+    "padrao": "dd/mm/aaaa",
+    "texto": "18/11/2026",
+    "contexto": "| 28b | 18/11/2026 | Noite do agente nos dez cenários da Fase 5, cin"
+   }
+  ]
+ },
+ "citacoes_e_referencias": {
+  "chamadas_no_texto": 134,
+  "obras_citadas": 95,
+  "referencias_na_lista": 98,
+  "citadas_sem_referencia": [],
+  "referencias_sem_citacao": []
+ },
+ "caixa_das_chamadas": {
+  "maiusculas": 0,
+  "minusculas": 89,
+  "mista": 0,
+  "sigla": 8,
+  "exemplos": {
+   "minusculas": [
+    "linha 146: (Hammoudi, 2016, p. 8)",
+    "linha 146: (Hammoudi, 2016, p. 30-31)",
+    "linha 220: (Nações Unidas, 2015)",
+    "linha 240: (Mesbah, 2018)",
+    "linha 252: (Faceli et al., 2025)",
+    "linha 256: (Júnior et al., 2025)",
+    "linha 260: (Zhang, J. et al., 2026)",
+    "linha 262: (Corrêa et al., 2024)",
+    "linha 264: (Kuligowski, 2026)",
+    "linha 264: (Liu et al., 2024)",
+    "linha 264: (Cuconasu et al., 2024)",
+    "linha 268: (Lercher et al., 2024)"
+   ],
+   "mista": []
+  }
+ },
+ "frases_quase_iguais": [
+  {
+   "secao_a": "4.2",
+   "linha_a": 363,
+   "frase_a": "A ideia vem da mistura de especialistas de Jacobs et al. (1991), tornada esparsa por Shazeer et al. (2017); para modelos densos, o \"LLM in a flash\" explora uma esparsidad",
+   "secao_b": "APÊNDICE G",
+   "linha_b": 2186,
+   "frase_b": "A ideia vem da mistura de especialistas de Jacobs et al. (1991), tornada esparsa por Shazeer et al. (2017).",
+   "contido": 1.0
+  },
+  {
+   "secao_a": "6.9",
+   "linha_a": 1304,
+   "frase_a": "o diagnóstico é a escolha numa lista fechada de 23 causas, sem a opção de dizer que a causa não está na lista; causas de fora, como concorrência, infraestrutura e falhas ",
+   "secao_b": "7",
+   "linha_b": 1408,
+   "frase_b": "E o diagnóstico é a escolha numa lista fechada de 23 causas, sem a opção de dizer que a causa não está na lista.",
+   "contido": 0.95
+  },
+  {
+   "secao_a": "5.2",
+   "linha_a": 440,
+   "frase_a": "O ambiente inteiro sobe por um instalador único, que traz o Python quando ele falta e guarda a versão testada e a faixa aceita de cada ferramenta.",
+   "secao_b": "APÊNDICE F",
+   "linha_b": 2100,
+   "frase_b": "O instalador traz o Python quando ele falta e guarda a versão testada e a faixa aceita de cada ferramenta.",
+   "contido": 0.89
+  },
+  {
+   "secao_a": "4.2",
+   "linha_a": 365,
+   "frase_a": "O Brainiac guarda notas em Markdown e funde a busca lexical BM25 com a busca por vetores (Autopsias, 2026a).",
+   "secao_b": "APÊNDICE G",
+   "linha_b": 2192,
+   "frase_b": "O Brainiac guarda notas em Markdown, com um índice reconstruível, e funde a busca lexical BM25 com a busca por vetores (Autopsias, 2026a).",
+   "contido": 0.88
+  },
+  {
+   "secao_a": "5.8",
+   "linha_a": 645,
+   "frase_a": "Nos três, o agente só mudaria se a diferença saísse do ruído, pelo teste exato com corte de 0,05.",
+   "secao_b": "6.7",
+   "linha_b": 1143,
+   "frase_b": "Em cada um, a regra do veredito foi fixada antes de rodar: o agente só mudaria se a diferença saísse do ruído, pelo teste exato com corte de 0,05 (seção 5.8).",
+   "contido": 0.88
+  },
+  {
+   "secao_a": "5.7",
+   "linha_a": 585,
+   "frase_a": "Em outra sessão, a pessoa também tinha lido a lista, e o treino veio sem o exercício de seletor; não havia substituto, e a sessão entra com as duas coisas declaradas (Apê",
+   "secao_b": "APÊNDICE E",
+   "linha_b": 2061,
+   "frase_b": "Em outra sessão, a pessoa também tinha lido a lista e o treino veio sem o exercício de seletor; sem substituto, a sessão entra com as duas coisas declaradas.",
+   "contido": 0.85
+  },
+  {
+   "secao_a": "6.8",
+   "linha_a": 1246,
+   "frase_a": "A expectativa do projeto de pesquisa era que o agente reduzisse o MTTR significativamente em relação à correção manual dos mesmos cenários.",
+   "secao_b": "7",
+   "linha_b": 1392,
+   "frase_b": "A expectativa do projeto de pesquisa, de que o agente reduzisse o MTTR significativamente em relação à correção manual dos mesmos cenários, confirmou-se nos dez cenários ",
+   "contido": 0.85
+  },
+  {
+   "secao_a": "4.2",
+   "linha_a": 361,
+   "frase_a": "Na Pré-Fase 4, a pesquisa cobriu catorze tópicos e classificou cada opção como adotada, adiada (serviria com outra máquina, outro motor ou depois da Fase 4) ou descartada",
+   "secao_b": "APÊNDICE G",
+   "linha_b": 2173,
+   "frase_b": "A pesquisa da Pré-Fase 4 cobriu catorze tópicos e classificou cada opção como adotada, adiada (serviria com outra máquina, outro motor ou depois da Fase 4) ou descartada,",
+   "contido": 0.83
+  },
+  {
+   "secao_a": "4.2",
+   "linha_a": 367,
+   "frase_a": "Como figura de diagnóstico, o grafo também tem risco: visualizações úteis levaram profissionais a confiar demais em saídas erradas do modelo (Li, H. et al., 2025).",
+   "secao_b": "APÊNDICE G",
+   "linha_b": 2194,
+   "frase_b": "Como figura de diagnóstico, o grafo também é arriscado: visualizações úteis levaram profissionais a confiar demais em saídas erradas do modelo (Li, H. et al., 2025).",
+   "contido": 0.83
+  },
+  {
+   "secao_a": "4.2",
+   "linha_a": 363,
+   "frase_a": "Dele se aproveitam a separação entre otimizações exatas e com perda e a escolha entre opções fechadas por probabilidade.",
+   "secao_b": "APÊNDICE G",
+   "linha_b": 2190,
+   "frase_b": "Do colibri se aproveitam, sem trocar de motor, a separação entre otimizações exatas e com perda e a escolha entre opções fechadas por probabilidade.",
+   "contido": 0.82
+  },
+  {
+   "secao_a": "5.5",
+   "linha_a": 511,
+   "frase_a": "Só nas corridas na tela o trecho da poda vai ao prompt.",
+   "secao_b": "6.7",
+   "linha_b": 1090,
+   "frase_b": "Só na tela o trecho da poda vai ao prompt, e ali não muda nenhum dos 209 corpos guardados nas 7 corridas na tela, 158 deles listas com mais de um item, inclusive os dos c",
+   "contido": 0.8
+  },
+  {
+   "secao_a": "5.7",
+   "linha_a": 575,
+   "frase_a": "Não recebe a resposta esperada nem a biblioteca do agente (Apêndice E).",
+   "secao_b": "APÊNDICE E",
+   "linha_b": 2057,
+   "frase_b": "A pessoa não recebe a resposta esperada nem a biblioteca do agente.",
+   "contido": 0.8
+  },
+  {
+   "secao_a": "5.7",
+   "linha_a": 583,
+   "frase_a": "Pelo perfil, a prática dos três vai de \"não muito tempo\" a seis meses de programação para a web, dois nunca tinham usado as ferramentas do desenvolvedor do navegador, e n",
+   "secao_b": "6.9",
+   "linha_b": 1353,
+   "frase_b": "a linha de base são três estudantes do grupo no começo da prática, e não analistas de teste de fora, com quem o tempo tenderia a ser outro: têm de \"não muito tempo\" a sei",
+   "contido": 0.79
+  },
+  {
+   "secao_a": "4.2",
+   "linha_a": 363,
+   "frase_a": "O colibri é um motor de inferência em C, mantido pela comunidade, que roda modelos de mistura de especialistas (MoE) maiores que a memória lendo do disco os blocos de pes",
+   "secao_b": "APÊNDICE G",
+   "linha_b": 2186,
+   "frase_b": "O colibri é um motor de inferência em C, mantido pela comunidade, para modelos de mistura de especialistas (MoE) maiores que a memória da máquina.",
+   "contido": 0.78
+  },
+  {
+   "secao_a": "RESUMO",
+   "linha_a": 53,
+   "frase_a": "A linha de base são três estudantes do próprio grupo, no começo da prática.",
+   "secao_b": "6.9",
+   "linha_b": 1353,
+   "frase_b": "a linha de base são três estudantes do grupo no começo da prática, e não analistas de teste de fora, com quem o tempo tenderia a ser outro: têm de \"não muito tempo\" a sei",
+   "contido": 0.75
+  },
+  {
+   "secao_a": "5.8",
+   "linha_a": 651,
+   "frase_a": "Arquivo fora desse mapa manda rodar tudo, a rodada completa volta em prazo fixo, e o que a seleção deixa de rodar é conferido contra a rodada completa seguinte (Apêndice ",
+   "secao_b": "APÊNDICE F",
+   "linha_b": 2147,
+   "frase_b": "Arquivo da aplicação fora desse mapa manda rodar tudo, a rodada completa volta em prazo fixo, de sete dias, e o que a seleção deixa de rodar fica registrado e é conferido",
+   "contido": 0.75
+  },
+  {
+   "secao_a": "1.2",
+   "linha_a": 168,
+   "frase_a": "se a cura de localizador e o diagnóstico ao vivo funcionam na tela real, com o tempo de reparo medido e comparado com o de pessoas que fazem à mão os mesmos cenários (Fas",
+   "secao_b": "6.9",
+   "linha_b": 1293,
+   "frase_b": "A terceira parte pergunta se a cura de localizador e o diagnóstico ao vivo funcionam na tela.",
+   "contido": 0.73
+  },
+  {
+   "secao_a": "1.2",
+   "linha_a": 166,
+   "frase_a": "se um modelo pequeno, quantizado e rodando em CPU acerta a causa raiz com frequência suficiente para ser útil (Fases 2-A, 2-B e 3);",
+   "secao_b": "6.9",
+   "linha_b": 1281,
+   "frase_b": "A primeira parte pergunta se um modelo pequeno, quantizado e rodando em CPU acerta a causa raiz com frequência útil.",
+   "contido": 0.72
+  },
+  {
+   "secao_a": "5.3",
+   "linha_a": 460,
+   "frase_a": "Ela é o Projeto CHULETA (Gonçalves, 2024), cedido pelo autor, integrante do grupo, e mantido como veio, salvo o item de menu da aba que lê a API e a variante de quebra da",
+   "secao_b": "6.1",
+   "linha_b": 682,
+   "frase_b": "o site legado cedido (CobaiaFront, em PHP; Gonçalves, 2024), mantido como veio, salvo o item de menu da aba que lê a API e a variante de quebra da Fase 4, desligada por p",
+   "contido": 0.72
+  },
+  {
+   "secao_a": "5.5",
+   "linha_a": 527,
+   "frase_a": "Cada nó tem três camadas: o que o programa fez, o que o modelo declarou e o que o código conferiu.",
+   "secao_b": "6.6",
+   "linha_b": 892,
+   "frase_b": "Ela prevê um arquivo por corrida, com o modelo, a versão do Ollama e os hashes no cabeçalho, e separa, em cada nó de decisão, o que o programa fez, o que o modelo declaro",
+   "contido": 0.71
+  },
+  {
+   "secao_a": "5.8",
+   "linha_a": 649,
+   "frase_a": "O hub de revisão é uma página local, à imagem da revisão de uma pull request, o pedido de revisão de uma mudança de código: o analista vê o relatório do caso com a evidên",
+   "secao_b": "APÊNDICE F",
+   "linha_b": 2113,
+   "frase_b": "O hub de revisão é uma página local, servida só para a própria máquina, à imagem da revisão de uma pull request, o pedido de revisão de uma mudança de código.",
+   "contido": 0.71
+  },
+  {
+   "secao_a": "5.5",
+   "linha_a": 531,
+   "frase_a": "A sonda de pós-racionalização planta um trecho que afirma a causa respondida num verbete entregue que a FONTE não citou; a repetição da base, sem nada plantado, é o contr",
+   "secao_b": "6.7",
+   "linha_b": 1077,
+   "frase_b": "A sonda de pós-racionalização planta, num verbete entregue que a FONTE não citou, um trecho que afirma a causa respondida (seção 5.5).",
+   "contido": 0.7
+  },
+  {
+   "secao_a": "1.3",
+   "linha_a": 176,
+   "frase_a": "Cada resultado é dito uma vez, com uma figura e a explicação de como lê-la.",
+   "secao_b": "6",
+   "linha_b": 673,
+   "frase_b": "Cada resultado é dito uma vez, com a figura que o mostra e a explicação de como lê-la.",
+   "contido": 0.69
+  },
+  {
+   "secao_a": "1.3",
+   "linha_a": 184,
+   "frase_a": "Apêndice E: o protocolo da linha de base manual e as regras de leitura da Fase 5;",
+   "secao_b": "APÊNDICE E",
+   "linha_b": 2055,
+   "frase_b": "Este apêndice traz o protocolo da linha de base manual e o quadro das regras de leitura da Fase 5.",
+   "contido": 0.67
+  },
+  {
+   "secao_a": "5.1",
+   "linha_a": 398,
+   "frase_a": "Pós-Fase 4: cuidou do que chega a quem revisa, sem mudar o que o agente mede: relatório por caso, árvore de decisão, revisão por um analista de fora do projeto, três expe",
+   "secao_b": "5.8",
+   "linha_b": 629,
+   "frase_b": "A Pós-Fase 4 muda o que chega a quem revisa, sem mudar o que o agente mede.",
+   "contido": 0.67
+  },
+  {
+   "secao_a": "6.7",
+   "linha_a": 1117,
+   "frase_a": "O relatório por caso foi refeito no molde do relatório de defeitos do syllabus CTFL 4.0, com a árvore de decisão ao lado, sem rodar o agente de novo: os 120 relatórios fo",
+   "secao_b": "7",
+   "linha_b": 1401,
+   "frase_b": "o relatório por caso no molde do relatório de defeitos do syllabus CTFL 4.0, com a origem de cada afirmação",
+   "contido": 0.67
+  },
+  {
+   "secao_a": "4.1",
+   "linha_a": 288,
+   "frase_a": "O projeto definiu um nó por decisão, com alternativas, evidência, resultado e um campo obrigatório de divergência entre o que o modelo declarou e o que o código mediu.",
+   "secao_b": "6.7",
+   "linha_b": 1121,
+   "frase_b": "Em 22 casos há divergência entre o que o modelo declarou e o que o código conferiu.",
+   "contido": 0.64
+  },
+  {
+   "secao_a": "5.8",
+   "linha_a": 651,
+   "frase_a": "A seleção de cenários pelo Git, desligada por padrão, decide o que rodar pelo que mudou no código das aplicações-alvo (seção 4.1.12): cruza os arquivos alterados desde a ",
+   "secao_b": "APÊNDICE F",
+   "linha_b": 2147,
+   "frase_b": "A seleção de cenários pelo Git decide o que rodar a partir do que mudou no código das aplicações-alvo (seção 4.1.12).",
+   "contido": 0.63
+  },
+  {
+   "secao_a": "6.7",
+   "linha_a": 948,
+   "frase_a": "Um exemplar resolvido fixo no prompt deu 70 acertos, contra os 68 da calibração (p = 0,754), e os rótulos das causas em palavras, 67 (p = 1,000).",
+   "secao_b": "APÊNDICE D",
+   "linha_b": 1976,
+   "frase_b": "Nos 90 casos oficiais, com a biblioteca da calibração, o exemplar resolvido fixo no prompt deu 70 acertos, contra 68 (b = 6, c = 4, p = 0,754), e os rótulos das causas em",
+   "contido": 0.62
+  },
+  {
+   "secao_a": "5.8",
+   "linha_a": 653,
+   "frase_a": "As corridas que valem como medida neste trabalho são lançadas à parte, pela linha de comando, nas condições de cada fase, e nelas só os passos do roteiro, a inferência do",
+   "secao_b": "APÊNDICE F",
+   "linha_b": 2143,
+   "frase_b": "Uma corrida lançada pelo botão é uso do produto, e não medida: as corridas que valem como medida neste trabalho são lançadas à parte, pela linha de comando, nas condições",
+   "contido": 0.61
+  },
+  {
+   "secao_a": "1.2",
+   "linha_a": 167,
+   "frase_a": "se o agente sinaliza quando pode estar errado, para chamar o humano em vez de errar com confiança (Pré-Fase 4 e Fase 4);",
+   "secao_b": "6.9",
+   "linha_b": 1287,
+   "frase_b": "A segunda parte pergunta se o agente sinaliza quando pode estar errado.",
+   "contido": 0.6
+  },
+  {
+   "secao_a": "1.3",
+   "linha_a": 185,
+   "frase_a": "Apêndice F: o produto (o instalador, o hub de revisão e a seleção de cenários pelo Git);",
+   "secao_b": "APÊNDICE F",
+   "linha_b": 2098,
+   "frase_b": "Este apêndice descreve o produto que acompanha o agente e o que se provou dele: o instalador, o hub de revisão, a coletânea de erros sorteados e a seleção de cenários pel",
+   "contido": 0.6
+  },
+  {
+   "secao_a": "5.8",
+   "linha_a": 631,
+   "frase_a": "O relatório por caso segue os campos do relatório de defeitos do syllabus CTFL 4.0 (seção 4.1.11).",
+   "secao_b": "APÊNDICE F",
+   "linha_b": 2113,
+   "frase_b": "Ele reúne o relatório do caso, nos campos do relatório de defeitos do syllabus CTFL 4.0 (seção 4.1.11), com a evidência ao lado, o comentário preso ao trecho, a conversa ",
+   "contido": 0.6
+  },
+  {
+   "secao_a": "5.8",
+   "linha_a": 639,
+   "frase_a": "Antes da Fase 5, três experimentos em texto perguntaram se valia mudar o agente, cada um com a regra do veredito fixada antes de rodar e com código fora do agente:",
+   "secao_b": "6.7",
+   "linha_b": 1143,
+   "frase_b": "Antes da Fase 5, três experimentos em texto testaram mudanças no agente.",
+   "contido": 0.6
+  },
+  {
+   "secao_a": "6.9",
+   "linha_a": 1310,
+   "frase_a": "no contrato, a entrega errada também para o cronômetro e conta como tempo curto das pessoas; só com as medidas que tiveram Task Success, o tempo médio delas é de 246,0 s,",
+   "secao_b": "APÊNDICE D",
+   "linha_b": 2017,
+   "frase_b": "Fase 5: o tempo só com as medidas que tiveram Task Success.",
+   "contido": 0.6
+  }
+ ],
+ "numeros_repetidos": [
+  {
+   "numero": "0,05",
+   "secoes": [
+    "5.7",
+    "5.8",
+    "6.4",
+    "6.5",
+    "6.7",
+    "6.8",
+    "6.9",
+    "APÊNDICE E"
+   ],
+   "vezes": 14
+  },
+  {
+   "numero": "95%",
+   "secoes": [
+    "5.7",
+    "6.3",
+    "6.7",
+    "6.8",
+    "6.9",
+    "APÊNDICE D",
+    "APÊNDICE E"
+   ],
+   "vezes": 19
+  },
+  {
+   "numero": "69,4%",
+   "secoes": [
+    "6.3",
+    "6.4",
+    "6.5",
+    "6.7",
+    "6.9"
+   ],
+   "vezes": 7
+  },
+  {
+   "numero": "0,125",
+   "secoes": [
+    "5.7",
+    "6.5",
+    "6.7",
+    "APÊNDICE D",
+    "APÊNDICE E"
+   ],
+   "vezes": 6
+  },
+  {
+   "numero": "66,3",
+   "secoes": [
+    "6.8",
+    "6.9",
+    "7",
+    "APÊNDICE D",
+    "RESUMO"
+   ],
+   "vezes": 6
+  },
+  {
+   "numero": "0,002",
+   "secoes": [
+    "5.7",
+    "6.3",
+    "6.5",
+    "6.9",
+    "APÊNDICE E"
+   ],
+   "vezes": 5
+  },
+  {
+   "numero": "80,6%",
+   "secoes": [
+    "6.4",
+    "6.5",
+    "6.6",
+    "6.9"
+   ],
+   "vezes": 9
+  },
+  {
+   "numero": "100%",
+   "secoes": [
+    "5.7",
+    "6.7",
+    "6.9",
+    "APÊNDICE C"
+   ],
+   "vezes": 8
+  },
+  {
+   "numero": "10%",
+   "secoes": [
+    "5.7",
+    "6.4",
+    "6.6",
+    "6.7"
+   ],
+   "vezes": 7
+  },
+  {
+   "numero": "83,3%",
+   "secoes": [
+    "4.1",
+    "6.4",
+    "6.5",
+    "6.7"
+   ],
+   "vezes": 7
+  },
+  {
+   "numero": "75,0%",
+   "secoes": [
+    "6.4",
+    "6.5",
+    "6.7",
+    "6.9"
+   ],
+   "vezes": 6
+  },
+  {
+   "numero": "14 de 30",
+   "secoes": [
+    "6.8",
+    "6.9",
+    "7",
+    "RESUMO"
+   ],
+   "vezes": 5
+  },
+  {
+   "numero": "219,7",
+   "secoes": [
+    "6.8",
+    "6.9",
+    "7",
+    "RESUMO"
+   ],
+   "vezes": 5
+  },
+  {
+   "numero": "49 de 50",
+   "secoes": [
+    "6.8",
+    "6.9",
+    "7",
+    "RESUMO"
+   ],
+   "vezes": 5
+  },
+  {
+   "numero": "5,6%",
+   "secoes": [
+    "6.2",
+    "6.3",
+    "6.4",
+    "6.7"
+   ],
+   "vezes": 5
+  },
+  {
+   "numero": "66,7%",
+   "secoes": [
+    "6.3",
+    "6.4",
+    "6.8",
+    "6.9"
+   ],
+   "vezes": 5
+  },
+  {
+   "numero": "0,0625",
+   "secoes": [
+    "5.7",
+    "6.8",
+    "APÊNDICE D",
+    "APÊNDICE E"
+   ],
+   "vezes": 4
+  },
+  {
+   "numero": "10 de 10",
+   "secoes": [
+    "6.7",
+    "6.9",
+    "APÊNDICE D",
+    "APÊNDICE F"
+   ],
+   "vezes": 4
+  },
+  {
+   "numero": "52,0",
+   "secoes": [
+    "6.7",
+    "6.8",
+    "6.9",
+    "APÊNDICE D"
+   ],
+   "vezes": 4
+  },
+  {
+   "numero": "86,1%",
+   "secoes": [
+    "6.4",
+    "6.5",
+    "6.7",
+    "6.9"
+   ],
+   "vezes": 4
+  }
+ ],
+ "siglas": {
+  "na_lista": 38,
+  "usadas_sem_estar_na_lista": [
+   [
+    "L1",
+    43
+   ],
+   [
+    "L3",
+    20
+   ],
+   [
+    "L0",
+    17
+   ],
+   [
+    "FONTE",
+    14
+   ],
+   [
+    "GB",
+    13
+   ],
+   [
+    "L2",
+    9
+   ],
+   [
+    "R2",
+    7
+   ],
+   [
+    "A2",
+    6
+   ],
+   [
+    "R1",
+    6
+   ],
+   [
+    "N4",
+    5
+   ],
+   [
+    "R8",
+    5
+   ],
+   [
+    "A0",
+    4
+   ],
+   [
+    "A3",
+    4
+   ],
+   [
+    "A5",
+    4
+   ],
+   [
+    "N3",
+    4
+   ],
+   [
+    "R3",
+    4
+   ],
+   [
+    "R4",
+    4
+   ],
+   [
+    "R5",
+    4
+   ],
+   [
+    "TCC",
+    4
+   ],
+   [
+    "A1",
+    3
+   ],
+   [
+    "GLM-5",
+    3
+   ],
+   [
+    "L15",
+    3
+   ],
+   [
+    "R6",
+    3
+   ],
+   [
+    "A4",
+    2
+   ],
+   [
+    "CAMPO",
+    2
+   ],
+   [
+    "H1",
+    2
+   ],
+   [
+    "IMPACTO",
+    2
+   ],
+   [
+    "L11",
+    2
+   ],
+   [
+    "L12",
+    2
+   ],
+   [
+    "L13",
+    2
+   ],
+   [
+    "L7",
+    2
+   ],
+   [
+    "L8",
+    2
+   ],
+   [
+    "MIT",
+    2
+   ],
+   [
+    "N0",
+    2
+   ],
+   [
+    "N1",
+    2
+   ],
+   [
+    "R7",
+    2
+   ],
+   [
+    "TRAIL",
+    2
+   ]
+  ],
+  "na_lista_sem_uso_no_texto": [
+   "CI/CD",
+   "MoE",
+   "NVMe",
+   "UNICID"
+  ]
+ },
+ "formato_pdf": {
+  "paginas": 144,
+  "papel_cm": [
+   21.0,
+   29.7
+  ],
+  "paginas_com_conteudo_fora_da_margem": [],
+  "primeira_pagina_numerada": {
+   "pagina": 17,
+   "impresso": 15,
+   "da_borda_direita_cm": 1.89,
+   "do_topo_cm": 1.95
+  },
+  "paginas_numeradas": 128,
+  "numeracao_em_sequencia": true,
+  "posicao_do_numero_cm": {
+   "da_borda_direita": [
+    1.89
+   ],
+   "do_topo": [
+    1.95
+   ]
+  },
+  "fontes_mais_usadas": [
+   {
+    "fonte": "TimesNewRomanPSMT",
+    "tamanho": 12.0,
+    "caracteres": 241088
+   },
+   {
+    "fonte": "TimesNewRomanPSMT",
+    "tamanho": 10.0,
+    "caracteres": 35419
+   },
+   {
+    "fonte": "TimesNewRomanPS-BoldMT",
+    "tamanho": 12.0,
+    "caracteres": 11993
+   },
+   {
+    "fonte": "TimesNewRomanPS-BoldMT",
+    "tamanho": 10.0,
+    "caracteres": 3396
+   },
+   {
+    "fonte": "TimesNewRomanPS-ItalicMT",
+    "tamanho": 12.0,
+    "caracteres": 3251
+   },
+   {
+    "fonte": "TimesNewRomanPS-BoldMT",
+    "tamanho": 13.0,
+    "caracteres": 189
+   },
+   {
+    "fonte": "TimesNewRomanPS-BoldMT",
+    "tamanho": 16.0,
+    "caracteres": 186
+   },
+   {
+    "fonte": "TimesNewRomanPSMT",
+    "tamanho": 11.0,
+    "caracteres": 111
+   },
+   {
+    "fonte": "TimesNewRomanPS-BoldMT",
+    "tamanho": 14.0,
+    "caracteres": 93
+   },
+   {
+    "fonte": "TimesNewRomanPS-ItalicMT",
+    "tamanho": 14.0,
+    "caracteres": 66
+   }
+  ],
+  "titulos_sozinhos_no_pe": [],
+  "legendas_de_figura_em_pagina_sem_imagem": [
+   {
+    "pagina": 8,
+    "legenda": "Figura 5 – O que acontece com o verbete certo, com verbetes parecidos "
+   },
+   {
+    "pagina": 8,
+    "legenda": "Figura 9 – Casos certos de cada modelo com a biblioteca original e com"
+   },
+   {
+    "pagina": 8,
+    "legenda": "Figura 12 – Acurácia balanceada e tamanho do prompt com 3 e com 5 verb"
+   },
+   {
+    "pagina": 8,
+    "legenda": "Figura 15 – Tamanho do prompt contra o limite do plano, antes e depois"
+   },
+   {
+    "pagina": 8,
+    "legenda": "Figura 17 – Tempo por etapa, com e sem o modelo de linguagem (corridas"
+   },
+   {
+    "pagina": 8,
+    "legenda": "Figura 19 – Casos certos e errados por classe de defeito, nos 36 casos"
+   },
+   {
+    "pagina": 8,
+    "legenda": "Figura 21 – Decisão de quem revisou os 36 relatórios da corrida 24, no"
+   },
+   {
+    "pagina": 8,
+    "legenda": "Figura 22 – O acerto com e sem cada mudança testada na Pós-Fase 4 (cor"
+   },
+   {
+    "pagina": 8,
+    "legenda": "Figura 23 – O hub aberto num caso da corrida 28b, com a linha de produ"
+   },
+   {
+    "pagina": 8,
+    "legenda": "Figura 24 – Tempo de reparo do agente e das pessoas, por cenário (corr"
+   }
+  ],
+  "pagina_de_cada_parte": {
+   "AGRADECIMENTOS": 5,
+   "RESUMO": 6,
+   "ABSTRACT": 7,
+   "LISTA DE ABREVIATURAS E SIGLAS": 12,
+   "1 INTRODUÇÃO": 17,
+   "2 OBJETIVOS": 20,
+   "3 JUSTIFICATIVA": 21,
+   "4 FUNDAMENTAÇÃO TEÓRICA": 23,
+   "5 METODOLOGIA": 35,
+   "6 RESULTADOS E DISCUSSÃO": 54,
+   "7 CONCLUSÃO": 102,
+   "REFERÊNCIAS": 105,
+   "GLOSSÁRIO": 115,
+   "APÊNDICE A – Taxonomia de causas raiz": 121,
+   "APÊNDICE B – Onde está cada coisa no repositório": 123,
+   "APÊNDICE C – As corridas": 125,
+   "APÊNDICE D – Tabelas auxiliares por corrida": 128
+  }
+ },
+ "formato_docx": {
+  "secoes": [
+   {
+    "papel_cm": [
+     21.0,
+     29.7
+    ],
+    "margens_cm": {
+     "top": 3.0,
+     "left": 3.0,
+     "bottom": 2.0,
+     "right": 2.0,
+     "header": 2.0
+    },
+    "numeracao_comeca_em": "0",
+    "tem_cabecalho": true
+   },
+   {
+    "papel_cm": [
+     21.0,
+     29.7
+    ],
+    "margens_cm": {
+     "top": 3.0,
+     "left": 3.0,
+     "bottom": 2.0,
+     "right": 2.0,
+     "header": 2.0
+    },
+    "numeracao_comeca_em": null,
+    "tem_cabecalho": false
+   },
+   {
+    "papel_cm": [
+     21.0,
+     29.7
+    ],
+    "margens_cm": {
+     "top": 3.0,
+     "left": 3.0,
+     "bottom": 2.0,
+     "right": 2.0,
+     "header": 2.0
+    },
+    "numeracao_comeca_em": "2",
+    "tem_cabecalho": false
+   },
+   {
+    "papel_cm": [
+     21.0,
+     29.7
+    ],
+    "margens_cm": {
+     "top": 3.0,
+     "left": 3.0,
+     "bottom": 2.0,
+     "right": 2.0,
+     "header": 2.0
+    },
+    "numeracao_comeca_em": null,
+    "tem_cabecalho": true
+   }
+  ],
+  "fonte_do_estilo_padrao": "Times New Roman",
+  "tamanho_do_estilo_padrao_pt": 12.0,
+  "entrelinha_do_estilo_padrao": 1.5,
+  "paragrafos_com_entrelinha_1_5": 0,
+  "paragrafos_com_entrelinha_simples": 1459
+ }
+}

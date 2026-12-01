@@ -1,0 +1,120 @@
+{
+ "_tag": "! Alteração de IA - Revisar: relatório do corte do bloco b06a: o que mudou, os números retirados com o motivo, as tabelas e figuras que mudaram de lugar e as dúvidas (revisão final do documento do TCC, 30/11 e 01/12/2026).",
+ "_motivo": "! Motivo: a revisão final do documento do TCC (decisões 198 a 205) cita cada número pelo arquivo de origem; o arquivo foi copiado da pasta de trabalho para o Memorial, sem mudar o conteúdo.",
+ "bloco": "b06a",
+ "o_que_mudou": [
+  "Seção 6 (abertura): passou a dizer como a seção está organizada (uma subseção por fase, cada resultado dito uma vez com a figura e como lê-la, a discussão na 6.9, as limitações na 6.9.3, o quadro das corridas no Apêndice C e as tabelas auxiliares no Apêndice D); saiu a frase sobre os relatórios do Memorial; a frase dos tempos passou a dizer que a Fase 2-A rodou em outra máquina.",
+  "Seção 6.1: as entregas da Fase 1 viraram lista; saíram o detalhe do esquema do banco (colunas da tabela de usuários), o arquivo de exclusões do Git, o ambiente virtual de 67 MB e a frase do que ficou fixado para as fases seguintes (repetia a lista e a seção 5.2); o instalador ficou em três frases (onde a prova passou e o que ficou sem teste), com remissão ao Apêndice F, e o resultado sistema a sistema foi para o fragmento F-instalador-b06a.md; a lista de limitações saiu, e ficou junto dos 7 modos a ressalva de que produzem 6 das 23 causas.",
+  "Seção 6.2: o resumo da Fase 2-A e a metade da antiga 6.3.1 que tratava dela viraram um texto só (pergunta, o que rodou, figura, acerto por modelo, formas de prompt, dificuldade por classe, modos de erro); a frase da meta de 70 a 80% ficou como estava; a composição do banco (6 classes, 3 níveis, 5 casos) passou a remeter à seção 5.3 e a máquina de desenvolvimento, à 5.2; da lista de limitações ficou só a ressalva do intervalo de confiança com 90 casos.",
+  "Seção 6.3: a abertura da Fase 2-B e a metade da antiga 6.3.1 que tratava dela viraram um texto só, sem o título de 3º nível; as condições A0 a A5 viraram lista; o texto diz que a figura usa os 36 casos de avaliação e a tabela, os 90 casos; o hit@3 é explicado na primeira menção; o resultado de cada figura e da tabela é dito uma vez; saíram a data da bateria e a lista de limitações.",
+  "Seção 6.4: a abertura da Fase 3 e a antiga 6.4.1 viraram um texto só, sem o título de 3º nível; o efeito mínimo detectável é explicado uma vez; as seis hipóteses ficaram em lista, ditas em palavras, com o veredito e o número; a regra de escolha e a reamostragem ficaram mais curtas, com remissão às seções 5.4 e 5.7; os tipos de acréscimo à biblioteca passaram a remeter à seção 5.4; saíram as datas, a frase que comparava duas contagens de 23 e a lista de limitações; o tempo de 17,1 s passou a remeter à seção 6.2 (sem biblioteca, na máquina de desenvolvimento).",
+  "Seção 6.5: a abertura da Fase 3-B e a antiga 6.5.1 viraram um texto só, sem o título de 3º nível; a ponte de versão é explicada uma vez; as contagens que vinham na notação b/c passaram a ser ditas em palavras (o conferidor também lê '3/1' como data); a repetição do confronto ficou numa frase, com as corridas 14 e 15 entre parênteses; o 91,7% e o 84,2% da regra de escolha deixaram de ser repetidos aqui (estão na 6.4); na tabela do confronto as linhas perderam o prefixo 'F3 ·'; saíram as datas e a lista de limitações, e ficaram no texto quem escreveu os 36 casos inéditos e que só a diferença entre o doador e o Coder de 3 bilhões tem p abaixo de 0,05; o parágrafo do experimento do recuperador ficou, com a frase longa quebrada.",
+  "Seção 6.6: a lista das três frentes e a antiga 6.6.1 viraram um texto só, sem o título de 3º nível; o colibri ficou em três frases com o veredito e a remissão ao Apêndice G, e a conta foi para o fragmento G-colibri-b06a.md; o atlas ganhou duas frases que dizem o que ele é; entrou o 0,765 do primeiro token do rótulo; na tabela da revisão humana, 'revisados à toa' virou 'revisados sem necessidade'; a especificação da trilha remete à seção 5.5; saíram as datas, a versão do Ollama da corrida 12, as ondas de agentes da pesquisa bibliográfica (nove dos catorze tópicos, com a contagem de afirmações verificadas) e a lista de limitações.",
+  "Datas de dia retiradas do texto visível: 25/11/2026 e 26/11/2026 (execuções do instalador), 07 a 09/09/2026 (Fase 2-B), 13 a 15/09/2026 (bateria da Fase 3), 22/09/2026 (confirmação da escolha), 23/10/2026 (repetição do confronto), 01/10/2026 a 26/10/2026 (Pré-Fase 4), 06/10/2026 (corrida 12) e 'novembro de 2026' (teste do instalador). As durações de máquina ficaram (57h59, 26h58, 13h53).",
+  "No bloco inteiro: nenhuma figura e nenhuma tabela saiu do corpo; todas as figuras mantêm a legenda, a linha 'Fonte:' e os parágrafos 'Como ler' e 'O que a figura mostra', agora curtos; na 6.4, a figura da escolha do modelo passou a vir depois da figura das propostas de edição, na ordem em que o texto conta; as três chamadas de citação continuam (Gonçalves, 2024; Li, Y. et al., 2025; Efron, 1979)."
+ ],
+ "numeros_retirados": [
+  {
+   "numero": "23 de 40",
+   "motivo": "saiu a frase que desfazia a coincidência entre duas contagens de 23 (as 23 edições corretas entre as 63 revisadas e as 23 das 40 mantidas na curadoria), apontada como confusa por dois leitores; a curadoria das 40 edições continua citada na 6.4, e o '23 das 40' continua na seção 5.4",
+   "secao": "6.4.1"
+  },
+  {
+   "numero": "3 de 78",
+   "motivo": "não é número do texto: o conferidor lia 'hit@3 de 78,9%', da lista de limitações da Fase 2-B, como '3 de 78'; o 78,9% continua na seção 6.3",
+   "secao": "6.3.1"
+  },
+  {
+   "numero": "60,0",
+   "motivo": "o número não saiu: o acerto médio da classe runtime continua na seção 6.2, agora escrito com o sinal de % (60,0%), que faltava",
+   "secao": "6.3.1"
+  },
+  {
+   "numero": "18,9",
+   "motivo": "o número não saiu: o acerto médio da classe de tradução continua na seção 6.2, agora escrito com o sinal de % (18,9%), que faltava",
+   "secao": "6.3.1"
+  },
+  {
+   "numero": "80,0",
+   "motivo": "o número não saiu: o hit@3 do qwen2.5:7b com a L0 continua na hipótese H2 da seção 6.4, agora escrito com o sinal de % (80,0%), que faltava",
+   "secao": "6.4.1"
+  },
+  {
+   "numero": "77,8",
+   "motivo": "o número não saiu: o hit@3 do qwen2.5:7b com a L1 continua na hipótese H2 da seção 6.4, agora escrito com o sinal de % (77,8%), que faltava",
+   "secao": "6.4.1"
+  },
+  {
+   "numero": "67",
+   "motivo": "bastidor (o conferidor não rastreia inteiros abaixo de 100): tamanho em MB do ambiente virtual que estava versionado; sem efeito nos resultados",
+   "secao": "6.1"
+  },
+  {
+   "numero": "30",
+   "motivo": "bastidor (não rastreado pelo conferidor): limite de 30 agentes por onda da pesquisa bibliográfica",
+   "secao": "6.6.1"
+  },
+  {
+   "numero": "79",
+   "motivo": "bastidor (não rastreado pelo conferidor): afirmações trazidas pela onda 1 da pesquisa bibliográfica; a verificação das afirmações contra a fonte está dita na seção 5.9",
+   "secao": "6.6.1"
+  },
+  {
+   "numero": "78",
+   "motivo": "bastidor (não rastreado pelo conferidor): afirmações verificadas da onda 1 da pesquisa bibliográfica (o 78 de '47 a 78 s' continua)",
+   "secao": "6.6.1"
+  },
+  {
+   "numero": "64",
+   "motivo": "bastidor (não rastreado pelo conferidor): afirmações da onda 2 da pesquisa bibliográfica, todas verificadas",
+   "secao": "6.6.1"
+  }
+ ],
+ "citacoes_retiradas": [],
+ "figuras_e_tabelas_retiradas": [],
+ "limitacoes_retiradas": [
+  "6.1: Limitações declaradas: o alvo é em parte construído pelo projeto; quatro fixtures (casos de teste fixos) tinham sintomas que o código real não produz, corrigidos antes da Fase 3; e os 7 modos produzem 6 das 23 causas (a Fase 4 acrescentou 14 modos). [no corpo ficou só a parte dos 7 modos, junto do número]",
+  "6.1: O que não foi provado até o fim fica declarado como limitação: no Windows, só o MariaDB portátil foi exercitado, e a instalação do PHP e do Python não [...] [no corpo ficou o que ficou sem teste; a frase inteira está no fragmento do Apêndice F]",
+  "6.1: Provar o instalador até o fim nesses sistemas fica como trabalho futuro (seção 7). [está no fragmento do Apêndice F]",
+  "6.2: Os valores por modelo e por estratégia, os modos de erro e as limitações estão na seção 6.3.1. [remissão que deixou de fazer sentido]",
+  "6.3: A tabela por condição, a recuperação e as limitações estão na seção 6.3.1. [remissão que deixou de fazer sentido]",
+  "6.3.1 (Fase 2-A): Limitações declaradas: uma execução por condição a temperatura 0,1, IC de ±10 pontos percentuais (pp) com 90 casos, 23 rótulos fechados e só Q4_K_M, uma máquina e o português. [no corpo, seção 6.2, ficou a ressalva do IC de cerca de ±10 pp com 90 casos]",
+  "6.3.1 (Fase 2-B): Limitações declaradas: uma execução por condição a temperatura 0,1, recuperação igual para os seis modelos (o hit@3 de 78,9% é constante do experimento), A5 como pior caso construído e só o português. [no corpo, seção 6.3, ficaram as ressalvas de que o recuperador é o mesmo para os seis modelos e de que a A5 é um pior caso construído]",
+  "6.4.1: Limitações declaradas: 36 casos de avaliação, com efeito mínimo detectável de 19,4 pp; os mesmos 36 casos da 2-B, de modo que só casos inéditos fecham a dúvida sobre memorização; um único revisor das edições (primeira passada por IA, aceita pelo grupo como revisão); uma execução por condição; e cada modelo ter lido a biblioteca que escreveu [...] [no corpo, seção 6.4, ficou o efeito mínimo detectável junto do ganho]",
+  "6.5: [...] e o saldo do Coder não se separa do acaso, com esse saldo como limitação declarada. [no corpo ficou o fato: o saldo se reproduz, mas não separa os dois no teste pareado]",
+  "6.5.1: O grupo manteve a escolha do qwen2.5:7b com a L1: o saldo é reproduzível, mas não separa os dois no teste pareado e some quando os 36 oficiais entram; fica como limitação declarada [...] [no corpo ficou o fato, sem o rótulo de limitação]",
+  "6.5.1: Limitações declaradas: um doador e dois leitores da família Qwen2.5, só as versões L1 e L3 e uma corrida por condição; a direção inversa (o qwen2.5:7b lendo a biblioteca de outro modelo) não rodou, e só a diferença do 3B contra o doador com a L1 tem p abaixo de 0,05 (p = 0,002); os 36 inéditos foram escritos por IA e conferidos contra o código. [no corpo, seção 6.5, ficaram o p = 0,002 e quem escreveu os 36 inéditos]",
+  "6.6.1: Limitações declaradas: a conta do colibri usa medidas publicadas por terceiros, com outro modelo; as trilhas das corridas gravadas são remontadas; a sonda tem uma corrida por biblioteca e 46 erros em 216 diagnósticos, com intervalos largos. [a ressalva da conta do colibri está no fragmento do Apêndice G; o intervalo da AUROC continua junto do número]"
+ ],
+ "titulos_mudados": [
+  {
+   "de": "### 6.3.1 Sem documentação e com a biblioteca recuperada: Fases 2-A e 2-B",
+   "para": "(título retirado: a parte da Fase 2-A foi fundida na seção 6.2 e a da Fase 2-B, na seção 6.3)"
+  },
+  {
+   "de": "### 6.4.1 O que o modelo escreve e a escolha do modelo: Fase 3",
+   "para": "(título retirado: texto fundido na seção 6.4)"
+  },
+  {
+   "de": "### 6.5.1 Quem escreve, quem lê e a variação entre corridas: Fase 3-B",
+   "para": "(título retirado: texto fundido na seção 6.5)"
+  },
+  {
+   "de": "### 6.6.1 Disco, atlas e probabilidade do rótulo: Pré-Fase 4",
+   "para": "(título retirado: texto fundido na seção 6.6)"
+  }
+ ],
+ "duvidas": [
+  "Tamanho: o corpo ficou em 4.486 palavras pela conta do conferidor (antes, 5.419; queda de 17%), acima da faixa de 3.600 a 4.100 do pedido. Dessas, 549 são linhas fixas (títulos, as quatro tabelas, as sete figuras e as linhas 'Fonte:'), e a prosa caiu de 4.821 para 3.937 palavras, com a frase média de 34 para 22 palavras. Não cortei mais porque o que sobra é método da fase ou resultado dito uma vez. Se a decisão for encolher mais, as duas peças que podem ir para o Apêndice D sem sumir do documento são a lista das seis hipóteses da Fase 3 com o veredito (299 palavras; no corpo ficaria a frase da contagem dos vereditos, com a remissão) e a tabela do confronto da 6.5 (77 palavras); deixei as duas no corpo pela regra 'na dúvida, a tabela fica'.",
+  "A antiga 6.3.1 tratava das Fases 2-A e 2-B; a parte da 2-A foi para a seção 6.2. O script que junta os blocos troca toda remissão a '6.3.1' por '6.3'; a remissão da seção 4.1.7 (bloco b04: 'o raciocínio em estágios não ajudou [...] (seção 6.3.1)') passa a apontar para a 6.3, mas esse resultado agora está na 6.2.",
+  "O 0,765 (AUROC só pelo primeiro token do rótulo) não estava neste bloco: estava nas seções 5.5 e 6.9. Entrou na 6.6 porque o pedido o lista e porque é ali que o resultado é contado; conferido no relatório da Pré-Fase 4 do Memorial (seção 4.2), sem o intervalo, que o documento não trazia.",
+  "A seção 6.6.1 dizia que 'o 80,6% da L1 inteira na seção 6.5.1 é de outra corrida, a 7'. Pelo relatório da Fase 3-B do Memorial (seção 4), esse 80,6% soma os 36 casos de avaliação da Fase 3 e os 36 inéditos lidos pelo qwen2.5:7b na Fase 3-B, e a corrida 7 é a do qwen2.5-coder:7b nos mesmos inéditos. Escrevi 'é de outra medida, que soma os 36 casos de avaliação da Fase 3 e os 36 inéditos da Fase 3-B', sem o número da corrida. Vale conferir.",
+  "Nenhuma tabela foi para o Apêndice D: as quatro tabelas do bloco carregam o resultado da sua fase (a do confronto entre os dois modelos é um dos quatro assuntos do título da 6.5). Não há fragmento D deste bloco.",
+  "Na tabela do confronto (6.5), as linhas eram 'F3 · L0 · 36 de avaliação' e ficaram 'L0 · 36 de avaliação': o conferidor lê 'F3' como código de etapa interna. O título e o cabeçalho da tabela não mudaram.",
+  "Na tabela da revisão humana (6.6), o cabeçalho 'Acertos revisados à toa' virou 'Acertos revisados sem necessidade' (um leitor apontou o registro coloquial).",
+  "A seção 5.2 (bloco b05a) cita os 15,7 GB como estando 'na seção 6.3' e a 5.9 (bloco b05b) diz que os 36 inéditos da Fase 3-B estão declarados 'na seção 6.5.1': os dois continuam, nas seções 6.3 e 6.5.",
+  "O quadro do Apêndice C (bloco b09) cita as seções 6.5.1 e 6.6.1 na coluna 'Seção' das corridas 7, 12, 13, 14 e 15; passam a ser 6.5 e 6.6, e a troca não é deste bloco.",
+  "A explicação da reamostragem na 6.4 remete à seção 5.7, que descreve o bootstrap para os cenários da Fase 5, e a ponte de versão na 6.5 remete à seção 5.2; se os blocos b05a ou b05b mudarem onde isso é dito, as duas remissões precisam acompanhar.",
+  "A seção 6.1 diz que o instalador passou na prova 'até o nível pedido' e remete à seção 5.2 e ao Apêndice F; os níveis N1 a N4 só são definidos no Apêndice F (fragmento do bloco b05a)."
+ ]
+}

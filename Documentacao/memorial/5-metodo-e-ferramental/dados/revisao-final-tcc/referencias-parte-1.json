@@ -1,0 +1,281 @@
+{
+ "_tag": "! Alteração de IA - Revisar: referências acertadas pela NBR 6023, primeira metade da lista (começo da referência, redação nova, motivo e se foi conferida na origem) (revisão final do documento do TCC, 30/11 e 01/12/2026).",
+ "_motivo": "! Motivo: a revisão final do documento do TCC (decisões 198 a 205) cita cada número pelo arquivo de origem; o arquivo foi copiado da pasta de trabalho para o Memorial, sem mudar o conteúdo.",
+ "correcoes": [
+  {
+   "inicio": "ALIZADEH, K.; MIRZADEH, I.; BELENKO, D.; KHATAMIFARD, K.; CH",
+   "nova": "ALIZADEH, K.; MIRZADEH, S. I.; BELENKO, D.; KHATAMIFARD, K.; CHO, M.; DEL MUNDO, C. C.; RASTEGARI, M.; FARAJTABAR, M. LLM in a flash: efficient large language model inference with limited memory. In: ANNUAL MEETING OF THE ASSOCIATION FOR COMPUTATIONAL LINGUISTICS, 62., 2024, Bangkok. **Proceedings** [...]. Bangkok: Association for Computational Linguistics, 2024. p. 12562-12584. DOI: 10.18653/v1/2024.acl-long.678. Disponível em: https://arxiv.org/abs/2312.11514. Acesso em: 1 out. 2026.",
+   "motivo": "Evento sem negrito e em maiúsculas; Proceedings em negrito; local Bangkok, editora, páginas e DOI conferidos; prenome de Mirzadeh completado; dia sem zero.",
+   "regras": [
+    "N6023-21",
+    "N6023-20",
+    "N6023-13",
+    "N6023-09"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://aclanthology.org/2024.acl-long.678/"
+  },
+  {
+   "inicio": "AMERSHI, S. et al. Guidelines for human-AI interaction. In: ",
+   "nova": "AMERSHI, S.; WELD, D.; VORVOREANU, M.; FOURNEY, A.; NUSHI, B.; COLLISSON, P.; SUH, J.; IQBAL, S.; BENNETT, P.; INKPEN, K.; TEEVAN, J.; KIKIN-GIL, R.; HORVITZ, E. Guidelines for human-AI interaction. In: CONFERENCE ON HUMAN FACTORS IN COMPUTING SYSTEMS (CHI), 2019. **Proceedings** [...]. Disponível em: https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/. Acesso em: 30 nov. 2026.",
+   "motivo": "Treze autores listados no lugar de 'et al.'; evento sem negrito e em maiúsculas; Proceedings em negrito. Local e editora da página não constam: não incluídos.",
+   "regras": [
+    "N6023-08",
+    "N6023-21",
+    "N6023-13"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/"
+  },
+  {
+   "inicio": "BACCHELLI, A.; BIRD, C. Expectations, outcomes, and challeng",
+   "nova": "BACCHELLI, A.; BIRD, C. Expectations, outcomes, and challenges of modern code review. In: INTERNATIONAL CONFERENCE ON SOFTWARE ENGINEERING (ICSE), 35., 2013, São Francisco. **Proceedings** [...]. p. 712-721. DOI: 10.1109/ICSE.2013.6606617. Disponível em: https://2013.icse-conferences.org/content/expectations-outcomes-and-challenges-modern-code-review.html. Acesso em: 7 nov. 2026.",
+   "motivo": "Evento sem negrito e em maiúsculas; Proceedings em negrito. Local e editora de publicação não conferidos: não incluídos.",
+   "regras": [
+    "N6023-21"
+   ],
+   "conferido_na_origem": false,
+   "endereco": ""
+  },
+  {
+   "inicio": "BOPOF. **[Performance]: native Windows 11 (MinGW), i5-12600K",
+   "nova": "BOPOF. **[Performance]: native Windows 11 (MinGW), i5-12600K / 32 GB / WD SN770, 0.08 a 0.14 tok/s**. Issue n. 113, repositório JustVugg/colibri, GitHub, 2026. Disponível em: https://github.com/JustVugg/colibri/issues/113. Acesso em: 1 out. 2026.",
+   "motivo": "Dia de acesso sem zero (mesma data), igual às demais.",
+   "regras": [
+    "N6023-13",
+    "N6023-05"
+   ],
+   "conferido_na_origem": false,
+   "endereco": ""
+  },
+  {
+   "inicio": "BOWYER, S.; AITCHISON, L.; IVANOVA, D. R. Position: Don't Us",
+   "nova": "BOWYER, S.; AITCHISON, L.; IVANOVA, D. R. Position: Don't Use the CLT in LLM Evals With Fewer Than a Few Hundred Datapoints. In: INTERNATIONAL CONFERENCE ON MACHINE LEARNING (ICML), 42., 2025. **Proceedings** [...]. Disponível em: https://arxiv.org/abs/2503.01747. Acesso em: 30 nov. 2026.",
+   "motivo": "Evento sem negrito e em maiúsculas; Proceedings em negrito; autores e 'ICML 2025' conferidos na página do arXiv.",
+   "regras": [
+    "N6023-21",
+    "N6023-13"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://arxiv.org/abs/2503.01747"
+  },
+  {
+   "inicio": "BRODERSEN, K. H.; ONG, C. S.; STEPHAN, K. E.; BUHMANN, J. M.",
+   "nova": "BRODERSEN, K. H.; ONG, C. S.; STEPHAN, K. E.; BUHMANN, J. M. The balanced accuracy and its posterior distribution. In: INTERNATIONAL CONFERENCE ON PATTERN RECOGNITION (ICPR), 20., 2010, Istambul. **Proceedings** [...]. [S. l.]: IEEE Computer Society, 2010. p. 3121-3124. Disponível em: https://doi.org/10.1109/ICPR.2010.764. Acesso em: 11 nov. 2026.",
+   "motivo": "Evento sem negrito e em maiúsculas; Proceedings em negrito; editora IEEE Computer Society conferida; local de publicação não achado, marcado [S. l.].",
+   "regras": [
+    "N6023-21",
+    "N6023-14"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://bibtex.github.io/ICPR-2010-BrodersenOSB.html"
+  },
+  {
+   "inicio": "CHEN, Y.; BENTON, J.; RADHAKRISHNAN, A.; UESATO, J.; DENISON",
+   "nova": "CHEN, Y.; BENTON, J.; RADHAKRISHNAN, A.; UESATO, J.; DENISON, C.; SCHULMAN, J.; SOMANI, A.; HASE, P.; WAGNER, M.; ROGER, F.; MIKULIK, V.; BOWMAN, S. R.; LEIKE, J.; KAPLAN, J.; PEREZ, E. **Reasoning models don't always say what they think**. arXiv preprint arXiv:2505.05410, 2025. Disponível em: https://arxiv.org/abs/2505.05410. Acesso em: 23 out. 2026.",
+   "motivo": "Negrito passa do rótulo 'arXiv preprint' para o título do trabalho.",
+   "regras": [
+    "N6023-04",
+    "N6023-25"
+   ],
+   "conferido_na_origem": false,
+   "endereco": ""
+  },
+  {
+   "inicio": "COHEN, J. **Statistical power analysis for the behavioral sc",
+   "nova": "COHEN, J. **Statistical power analysis for the behavioral sciences**. 2. ed. Hillsdale: Lawrence Erlbaum Associates, 1988.",
+   "motivo": "A 2ª edição de 1988 saiu pela Lawrence Erlbaum em Hillsdale; a Routledge é reedição posterior, com o mesmo ano de direitos.",
+   "regras": [
+    "N6023-16"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://search.worldcat.org/title/17877467"
+  },
+  {
+   "inicio": "COHEN-WANG, B.; SHAH, H.; GEORGIEV, K.; MĄDRY, A. ContextCit",
+   "nova": "COHEN-WANG, B.; SHAH, H.; GEORGIEV, K.; MĄDRY, A. ContextCite: Attributing Model Generation to Context. In: CONFERENCE ON NEURAL INFORMATION PROCESSING SYSTEMS (NEURIPS), 38., 2024, Vancouver. **Proceedings** [...]. arXiv:2409.00729. Disponível em: https://arxiv.org/abs/2409.00729. Acesso em: 23 out. 2026.",
+   "motivo": "Evento sem negrito e em maiúsculas, com número (38ª) e local (Vancouver); 'Advances in...' é o título dos anais, não o do evento.",
+   "regras": [
+    "N6023-21"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://neurips.cc/Conferences/2024"
+  },
+  {
+   "inicio": "COLLOT, S.; FRASER, C.; ZHAO, J.; SHEN, W. F.; WILLI, T.; LE",
+   "nova": "COLLOT, S.; FRASER, C.; ZHAO, J.; SHEN, W. F.; WILLI, T.; LEONTIADIS, I. Balanced Accuracy: The Right Metric for Evaluating LLM Judges, Explained through Youden's J statistic. In: CONFERENCE OF THE EUROPEAN CHAPTER OF THE ASSOCIATION FOR COMPUTATIONAL LINGUISTICS (EACL): INDUSTRY TRACK, 19., 2026, Rabat. **Proceedings** [...]. Rabat: Association for Computational Linguistics, 2026. p. 927-936. Disponível em: https://aclanthology.org/2026.eacl-industry.69/. Acesso em: 30 nov. 2026.",
+   "motivo": "Evento sem negrito, em maiúsculas e com número (19ª); Proceedings em negrito; editora conferida na página da ACL.",
+   "regras": [
+    "N6023-21",
+    "N6023-13"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://aclanthology.org/2026.eacl-industry.69/"
+  },
+  {
+   "inicio": "CORRÊA, N. K.; SEN, A.; FATIMAH, S.; FALK, S.; LANDGRAF, L.;",
+   "nova": "CORRÊA, N. K.; SEN, A.; FATIMAH, S.; FALK, S.; LANDGRAF, L.; KASTNER, J.; FLEK, L. **Tucano 2 Cool: Better Open Source LLMs for Portuguese**. arXiv preprint arXiv:2603.03543, 2026. Disponível em: https://arxiv.org/abs/2603.03543. Acesso em: 30 nov. 2026.",
+   "motivo": "Negrito passa do rótulo 'arXiv preprint' para o título; autores conferidos no arXiv.",
+   "regras": [
+    "N6023-04",
+    "N6023-25"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://arxiv.org/abs/2603.03543"
+  },
+  {
+   "inicio": "CUCONASU, F.; TRAPPOLINI, G.; SICILIANO, F.; FILICE, S.; CAM",
+   "nova": "CUCONASU, F.; TRAPPOLINI, G.; SICILIANO, F.; FILICE, S.; CAMPAGNANO, C.; MAAREK, Y.; TONELLOTTO, N.; SILVESTRI, F. The Power of Noise: Redefining Retrieval for RAG Systems. In: INTERNATIONAL ACM SIGIR CONFERENCE ON RESEARCH AND DEVELOPMENT IN INFORMATION RETRIEVAL (SIGIR), 47., 2024, Washington, DC. **Proceedings** [...]. New York: ACM, 2024. p. 719-729. Disponível em: https://arxiv.org/abs/2401.14887. Acesso em: 11 set. 2026.",
+   "motivo": "Evento sem negrito e em maiúsculas; ano do evento estava faltando; Proceedings em negrito; 'Nova York' padronizado como 'New York' (igual às demais).",
+   "regras": [
+    "N6023-21",
+    "N6023-05"
+   ],
+   "conferido_na_origem": false,
+   "endereco": ""
+  },
+  {
+   "inicio": "CYNTHIA, S. T. et al. **\"Go Home Copilot, You're Drunk\": und",
+   "nova": "CYNTHIA, S. T.; WIDYASARI, R.; ROY, B.; ZHANG, T.; LO, D. **\"Go Home Copilot, You're Drunk\": understanding developer responses to agent-generated code review comments**. arXiv:2607.21997, 2026. Preprint. Disponível em: https://arxiv.org/abs/2607.21997. Acesso em: 30 nov. 2026.",
+   "motivo": "Cinco autores listados no lugar de 'et al.', conferidos no arXiv.",
+   "regras": [
+    "N6023-08",
+    "N6023-13"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://arxiv.org/abs/2607.21997"
+  },
+  {
+   "inicio": "DESHPANDE, D.; GANGAL, V.; MEHTA, H.; KRISHNAN, J.; KANNAPPA",
+   "nova": "DESHPANDE, D.; GANGAL, V.; MEHTA, H.; KRISHNAN, J.; KANNAPPAN, A.; QIAN, R. **TRAIL: Trace Reasoning and Agentic Issue Localization**. arXiv preprint arXiv:2505.08638v3, 2025. Disponível em: https://arxiv.org/abs/2505.08638. Acesso em: 23 out. 2026.",
+   "motivo": "Negrito passa do rótulo 'arXiv preprint' para o título.",
+   "regras": [
+    "N6023-04",
+    "N6023-25"
+   ],
+   "conferido_na_origem": false,
+   "endereco": ""
+  },
+  {
+   "inicio": "DUTTA, A.; KRISHNAN, S.; KWATRA, N.; RAMJEE, R. Accuracy is ",
+   "nova": "DUTTA, A.; KRISHNAN, S.; KWATRA, N.; RAMJEE, R. Accuracy is Not All You Need. In: CONFERENCE ON NEURAL INFORMATION PROCESSING SYSTEMS (NEURIPS), 38., 2024, Vancouver. **Proceedings** [...]. Disponível em: https://arxiv.org/abs/2407.09141. Acesso em: 11 set. 2026.",
+   "motivo": "O 37 é o volume dos anais; a conferência de 2024 foi a 38ª, em Vancouver. Evento sem negrito e em maiúsculas.",
+   "regras": [
+    "N6023-21"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://papers.nips.cc/paper_files/paper/2024/hash/b1f34d7b4a03a3d80be8e72eb430dd81-Abstract-Conference.html; https://neurips.cc/Conferences/2024"
+  },
+  {
+   "inicio": "FARQUHAR, S.; KOSSEN, J.; KUHN, L.; GAL, Y. Detecting halluc",
+   "nova": "FARQUHAR, S.; KOSSEN, J.; KUHN, L.; GAL, Y. Detecting hallucinations in large language models using semantic entropy. **Nature**, v. 630, p. 625-630, 2024. DOI: 10.1038/s41586-024-07421-0. Disponível em: https://doi.org/10.1038/s41586-024-07421-0. Acesso em: 23 out. 2026.",
+   "motivo": "Faltava 'Disponível em:' com o endereço antes da data de acesso.",
+   "regras": [
+    "N6023-12",
+    "N6023-20"
+   ],
+   "conferido_na_origem": false,
+   "endereco": ""
+  },
+  {
+   "inicio": "GLIGORIC, M.; ELOUSSI, L.; MARINOV, D. Practical regression ",
+   "nova": "GLIGORIC, M.; ELOUSSI, L.; MARINOV, D. Practical regression test selection with dynamic file dependencies. In: INTERNATIONAL SYMPOSIUM ON SOFTWARE TESTING AND ANALYSIS (ISSTA), 2015, Baltimore. **Proceedings** [...]. New York: ACM, 2015. p. 211-222. DOI: 10.1145/2771783.2771784. Disponível em: https://users.ece.utexas.edu/~gligoric/papers/abstracts/GligoricETAL15Ekstazi.txt. Acesso em: 7 nov. 2026.",
+   "motivo": "Evento sem negrito e em maiúsculas; Proceedings em negrito; páginas 211-222 acrescentadas (fonte secundária: registro BibTeX do ISSTA 2015).",
+   "regras": [
+    "N6023-21"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://bibtex.github.io/ISSTA-2015-GligoricEM.html"
+  },
+  {
+   "inicio": "GUAN, M. Y. et al. Monitoring monitorability. **arXiv prepri",
+   "nova": "GUAN, M. Y.; WANG, M.; CARROLL, M.; DOU, Z.; WEI, A. Y.; WILLIAMS, M.; ARNAV, B.; HUIZINGA, J.; KIVLICHAN, I.; GLAESE, M.; PACHOCKI, J.; BAKER, B. **Monitoring monitorability**. arXiv preprint arXiv:2512.18311, 2025. Disponível em: https://arxiv.org/abs/2512.18311. Acesso em: 30 nov. 2026.",
+   "motivo": "Doze autores listados no lugar de 'et al.', conferidos no arXiv; negrito passa do rótulo para o título.",
+   "regras": [
+    "N6023-08",
+    "N6023-04",
+    "N6023-25"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://arxiv.org/abs/2512.18311"
+  },
+  {
+   "inicio": "HARRISON, C.; AMENTO, B.; KUZNETSOV, S.; BELL, R. Rethinking",
+   "nova": "HARRISON, C.; AMENTO, B.; KUZNETSOV, S.; BELL, R. Rethinking the progress bar. In: ACM SYMPOSIUM ON USER INTERFACE SOFTWARE AND TECHNOLOGY (UIST), 20., 2007, Newport. **Proceedings** [...]. New York: ACM, 2007. p. 115-118. Disponível em: https://chrisharrison.net/projects/progressbars/ProgBarHarrison.pdf. Acesso em: 7 nov. 2026.",
+   "motivo": "Evento sem negrito e em maiúsculas; Proceedings em negrito.",
+   "regras": [
+    "N6023-21"
+   ],
+   "conferido_na_origem": false,
+   "endereco": ""
+  },
+  {
+   "inicio": "HUANG, J.; CHEN, X.; MISHRA, S.; ZHENG, H. S.; YU, A. W.; SO",
+   "nova": "HUANG, J.; CHEN, X.; MISHRA, S.; ZHENG, H. S.; YU, A. W.; SONG, X.; ZHOU, D. Large Language Models Cannot Self-Correct Reasoning Yet. In: INTERNATIONAL CONFERENCE ON LEARNING REPRESENTATIONS (ICLR), 2024. **Proceedings** [...]. arXiv:2310.01798. Disponível em: https://arxiv.org/abs/2310.01798. Acesso em: 23 out. 2026.",
+   "motivo": "Evento sem negrito e em maiúsculas; Proceedings em negrito. Número e local do evento não conferidos: não incluídos.",
+   "regras": [
+    "N6023-21"
+   ],
+   "conferido_na_origem": false,
+   "endereco": ""
+  },
+  {
+   "inicio": "JACOBS, R. A.; JORDAN, M. I.; NOWLAN, S. J.; HINTON, G. E. A",
+   "nova": "JACOBS, R. A.; JORDAN, M. I.; NOWLAN, S. J.; HINTON, G. E. Adaptive Mixtures of Local Experts. **Neural Computation**, v. 3, n. 1, p. 79-87, 1991. DOI: 10.1162/neco.1991.3.1.79. Disponível em: https://doi.org/10.1162/neco.1991.3.1.79. Acesso em: 1 out. 2026.",
+   "motivo": "Faltava 'Disponível em:' com o endereço; dia de acesso sem zero (mesma data).",
+   "regras": [
+    "N6023-12",
+    "N6023-13",
+    "N6023-20"
+   ],
+   "conferido_na_origem": false,
+   "endereco": ""
+  },
+  {
+   "inicio": "JOSEPH, R. N. Beyond LLM-based test automation: a zero-cost ",
+   "nova": "JOSEPH, R. N. **Beyond LLM-based test automation: a zero-cost self-healing approach using DOM accessibility tree extraction**. arXiv preprint arXiv:2603.20358 [cs.SE], 2026. Disponível em: https://arxiv.org/abs/2603.20358. Acesso em: 30 nov. 2026.",
+   "motivo": "Negrito passa do rótulo para o título; autor único conferido no arXiv.",
+   "regras": [
+    "N6023-04",
+    "N6023-25"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://arxiv.org/abs/2603.20358"
+  },
+  {
+   "inicio": "JÚNIOR, E.; VALEJO, A. D. B.; VALVERDE-REBAZA, J.; NEVES, V.",
+   "nova": "JÚNIOR, E.; VALEJO, A. D. B.; VALVERDE-REBAZA, J.; NEVES, V. de O. GenIA-E2ETest: A Generative AI-Based Approach for End-to-End Test Automation. In: SIMPÓSIO BRASILEIRO DE ENGENHARIA DE SOFTWARE (SBES), 39., 2025, Recife. **Anais** [...]. Porto Alegre: SBC, 2025. p. 282-292. DOI: 10.5753/sbes.2025.9927. Disponível em: https://sol.sbc.org.br/index.php/sbes/article/view/37006. Acesso em: 30 nov. 2026.",
+   "motivo": "Prenome de Neves completado (Vânia de Oliveira); evento sem negrito, com número (39º); Anais, editora, páginas e DOI conferidos na página da SBC.",
+   "regras": [
+    "N6023-21",
+    "N6023-20",
+    "N6023-09",
+    "N6023-13"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://sol.sbc.org.br/index.php/sbes/article/view/37006"
+  },
+  {
+   "inicio": "JUSTVUGG. **colibri: motor de inferência com especialistas t",
+   "nova": "JUSTVUGG. **colibri: motor de inferência com especialistas transmitidos do disco**. Versão 1.12.1, 2026. Disponível em: https://github.com/JustVugg/colibri. Acesso em: 1 out. 2026.",
+   "motivo": "Dia de acesso sem zero (mesma data), igual às demais.",
+   "regras": [
+    "N6023-13",
+    "N6023-05"
+   ],
+   "conferido_na_origem": false,
+   "endereco": ""
+  },
+  {
+   "inicio": "KIM, S. S. Y.; VAUGHAN, J. W.; LIAO, Q. V.; LOMBROZO, T.; RU",
+   "nova": "KIM, S. S. Y.; VAUGHAN, J. W.; LIAO, Q. V.; LOMBROZO, T.; RUSSAKOVSKY, O. Fostering Appropriate Reliance on Large Language Models: The Role of Explanations, Sources, and Inconsistencies. In: CONFERENCE ON HUMAN FACTORS IN COMPUTING SYSTEMS (CHI), 2025, Yokohama. **Proceedings** [...]. New York: ACM, 2025. DOI: 10.1145/3706598.3714020. Disponível em: https://arxiv.org/abs/2502.08554. Acesso em: 30 nov. 2026.",
+   "motivo": "Evento sem negrito; Proceedings em negrito; local do evento passa de New York (cidade da editora) para Yokohama; DOI da versão publicada acrescentado.",
+   "regras": [
+    "N6023-21",
+    "N6023-20"
+   ],
+   "conferido_na_origem": false,
+   "endereco": "https://arxiv.org/abs/2502.08554"
+  }
+ ]
+}

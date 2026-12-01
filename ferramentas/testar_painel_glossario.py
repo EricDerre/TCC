@@ -15,8 +15,11 @@ import painel_glossario as g
 RAIZ = Path(__file__).resolve().parents[1]
 REFS = (RAIZ / "Documentacao" / "memorial" / "2-pesquisa-e-literatura" / "referencias.md").read_text(encoding="utf-8")
 # O método e o sobrenome que a fonte dele precisa trazer: a referência original de cada um, ou a que o documento do TCC cita na seção 5.7.
+# ! Alteração de IA - Revisar: (01/12/2026) o painel de leitores (os modelos de linguagem que deram notas ao documento do TCC na revisão final) entra na lista, com a fonte de Verga et al.
+# ! Motivo: o método entrou no glossário com a aba "revisao" do painel; Verga et al. (2024) é a fonte que o registro da revisão cita para o painel de avaliadores de modelos diferentes.
 FONTE_DO_METODO = {"wilson": "WILSON", "mcnemar": "McNEMAR", "bootstrap": "EFRON", "acuracia-balanceada": "BRODERSEN", "cochran": "COCHRAN", "holm": "HOLM", "g-cohen": "COHEN",
-                   "auroc": "FAWCETT", "bm25": "ROBERTSON", "hit-k": "VOORHEES", "tpr-tnr": "GUAN", "flesch": "FLESCH", "troca-de-rotulo": "DUTTA", "sinais": "DIXON"}
+                   "auroc": "FAWCETT", "bm25": "ROBERTSON", "hit-k": "VOORHEES", "tpr-tnr": "GUAN", "flesch": "FLESCH", "troca-de-rotulo": "DUTTA", "sinais": "DIXON",
+                   "painel-de-leitores": "VERGA"}
 # As entradas do glossário do documento do TCC que o painel também precisa explicar (pelo id do termo aqui).
 DO_GLOSSARIO_DO_TCC = ["acuracia-balanceada", "api", "arvore-de-acessibilidade", "biblioteca", "carimbo", "caso-escrito", "ineditos", "ciclo-de-correcao", "corrida", "contrato",
                        "self-healing", "e2e", "epoca", "llm", "mttr", "ollama", "playwright", "poda", "ponte", "probabilidade-da-resposta", "qa", "quantizacao", "rag",

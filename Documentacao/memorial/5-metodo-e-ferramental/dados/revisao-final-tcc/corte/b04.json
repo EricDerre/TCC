@@ -1,0 +1,79 @@
+{
+ "_tag": "! Alteração de IA - Revisar: relatório do corte do bloco b04: o que mudou, os números retirados com o motivo, as tabelas e figuras que mudaram de lugar e as dúvidas (revisão final do documento do TCC, 30/11 e 01/12/2026).",
+ "_motivo": "! Motivo: a revisão final do documento do TCC (decisões 198 a 205) cita cada número pelo arquivo de origem; o arquivo foi copiado da pasta de trabalho para o Memorial, sem mudar o conteúdo.",
+ "bloco": "b04",
+ "o_que_mudou": [
+  "4: abertura enxuta, sem a menção às afirmações conferidas antes de entrar no Memorial.",
+  "4.1: entrou frase de abertura; 4.1.1 a 4.1.14 ficaram com o mesmo número e título, com o conceito, a literatura e o papel no trabalho em frases curtas; as 18 frases de 60 palavras ou mais foram quebradas.",
+  "4.1.3: Biswas (2026) passou a ser dito estudo de caso do próprio autor, que não trata de diagnóstico de contrato; a frase não atribui mais ganho medido à interceptação de rede.",
+  "4.1.4: os três parágrafos sobre tokens e posição no contexto foram condensados (todos os números da literatura ficaram); Joseph (2026) sem revisão por pares e a diferença para o Prune4Web (o modelo escreve o programa de poda) ficaram; 'época' virou 'rodada de casos'.",
+  "4.1.6: 'base de conhecimento' passou a 'biblioteca', com 'verbete' definido na primeira menção.",
+  "4.1.7, 4.1.8, 4.1.10: o raciocínio em estágios e a adesão à documentação errada (93% a 96%) viraram remissão à seção 6.3; a frase final da 4.1.8 passou a dizer o que se espera da remoção de um verbete errado.",
+  "4.1.9: a AUROC de 0,78 da sonda, a metade dos erros confiante e os 14 de 46 erros pegos nos 10% de menor probabilidade viraram remissão à seção 6.6; a definição da AUROC (Fawcett) e a ressalva de que ela não é calibração (Brier, erro de calibração esperado) ficaram.",
+  "4.1.11: lista de campos do relatório de defeitos condensada; parágrafo da legibilidade e da espera encurtado, com todas as citações.",
+  "4.1.14: os dois parágrafos sobre o desenho do experimento viraram um; a frase de limitação da generalização foi trocada pela remissão à seção 6.9.3.",
+  "4.2: entrou frase de abertura; 4.2.1 enxuta; 4.2.2, 4.2.3 e 4.2.4 viraram a 4.2.2 'Ferramentas e abordagens avaliadas e descartadas', com poucas frases por ferramenta; o detalhe do colibri, do Brainiac, do codebase-memory-mcp e a tabela das opções da Pré-Fase 4 foram para o fragmento do Apêndice G (para-apendice/G-descartadas-b04.md); o codebase-memory-mcp passou a ser dito avaliado no assistente de programação, não no agente (decisões 49 e 62 em decisoes.md)."
+ ],
+ "numeros_retirados": [
+  {
+   "numero": "93%",
+   "motivo": "repetido na seção 6: adesão à documentação errada no pior cenário da Fase 2-B, dita na seção 6.3 como 93,3% e 95,6%; na 4.1.8 e na 4.1.10 ficou remissão à seção 6.3",
+   "secao": "4.1.8 e 4.1.10"
+  },
+  {
+   "numero": "96%",
+   "motivo": "repetido na seção 6: mesmo resultado acima (95,6% na seção 6.3)",
+   "secao": "4.1.8 e 4.1.10"
+  },
+  {
+   "numero": "0,78",
+   "motivo": "repetido na seção 6: AUROC da sonda de confiança, dita na seção 6.6 (0,783 com intervalo); ficou remissão à seção 6.6",
+   "secao": "4.1.9"
+  },
+  {
+   "numero": "14 de 46",
+   "motivo": "repetido na seção 6: erros pegos ao revisar os 10% de menor probabilidade, na tabela da seção 6.6",
+   "secao": "4.1.9"
+  },
+  {
+   "numero": "10%",
+   "motivo": "repetido na seção 6: parcela revisada na mesma conta, na seção 6.6",
+   "secao": "4.1.9"
+  }
+ ],
+ "citacoes_retiradas": [
+  {
+   "autor": "COMPLEMENTARMENTE",
+   "ano": "2026",
+   "motivo": "falso positivo do conferidor: na versão anterior, 'Complementarmente, Joseph (2026)' era lido como chamada; Joseph (2026) continua citado na 4.1.4 e na 4.2.1"
+  }
+ ],
+ "figuras_e_tabelas_retiradas": [
+  "Tabela: Opções avaliadas na Pré-Fase 4 e o veredito do projeto, foi para o Apêndice G (para-apendice/G-descartadas-b04.md), com GBNF e Shapley explicados na linha e a linha Fonte sem a numeração interna do levantamento"
+ ],
+ "limitacoes_retiradas": [
+  "e três pessoas não sustentam generalização para analistas de teste (seção 6.9) (4.1.14; ficou a remissão à seção 6.9.3)",
+  "Como a conclusão usa medidas de terceiros, sem revisão por pares, ela entra como limitação. (antiga 4.2.2; a ressalva foi junto com os números do colibri para o Apêndice G)"
+ ],
+ "titulos_mudados": [
+  {
+   "de": "### 4.2.2 Modelos grandes lendo os pesos do disco: o repositório colibri",
+   "para": "### 4.2.2 Ferramentas e abordagens avaliadas e descartadas"
+  },
+  {
+   "de": "### 4.2.3 Segundo cérebro local e grafos do código (Brainiac e codebase-memory)",
+   "para": "### 4.2.2 Ferramentas e abordagens avaliadas e descartadas"
+  },
+  {
+   "de": "### 4.2.4 O que a literatura descartou para este projeto",
+   "para": "### 4.2.2 Ferramentas e abordagens avaliadas e descartadas"
+  }
+ ],
+ "duvidas": [
+  "4.1.4: os 2,6 a 2,8 caracteres por token (e 3,19 do phi4-mini) dos ensaios preliminares do projeto não estão na seção 6; ficaram na Fundamentação com o comentário de fonte. Um leitor sugeriu levá-los à seção 5.5 ou ao Apêndice D.",
+  "4.1.10: os números da Fase 3 citados como motivo dos filtros (retificações com 4 corretas, 3 parciais e 15 erradas; 41% das edições revisadas, 12 de 29, erradas; validador com 30 regras de rejeição) não foram achados nas seções 6.x com esses valores (a 6.4 dá outra contagem, 23, 17 e 23 de 63); ficaram onde estavam, com o comentário de fonte.",
+  "4.1.8 e 4.1.9: as estimativas do projeto de 141 a 234 s por caso para a remoção de verbetes e de 8 a 13 minutos por caso para a entropia semântica não estão na seção 6; ficaram com o comentário de fonte.",
+  "4.1.3: a redação conferida diz que Biswas (2026) é estudo de caso do próprio autor; a versão anterior dizia 'de uma única empresa'. Segui o pedido.",
+  "O corpo ficou em 4.819 palavras, acima da faixa de 4.000 a 4.500; para descer mais seria preciso tirar números da literatura ou citações, o que as orientações não pedem."
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "_tag": "! Alteração de IA - Revisar: relatório do corte do bloco b05a: o que mudou, os números retirados com o motivo, as tabelas e figuras que mudaram de lugar e as dúvidas (revisão final do documento do TCC, 30/11 e 01/12/2026).",
+ "_motivo": "! Motivo: a revisão final do documento do TCC (decisões 198 a 205) cita cada número pelo arquivo de origem; o arquivo foi copiado da pasta de trabalho para o Memorial, sem mudar o conteúdo.",
+ "bloco": "b05a",
+ "o_que_mudou": [
+  "5 (abertura): a frase de 64 palavras com as nove subseções ficou curta, com o tipo de pesquisa e o que a seção descreve.",
+  "5.1: o parágrafo das fases virou uma lista, uma ou duas frases por fase, sem datas, códigos de etapa (P0 a P8, Q0 a Q8), regras numeradas (R1 a R8, L1 a L15) nem números de corrida; a definição do MTTR ficou letra por letra.",
+  "5.1: a tabela das fases trocou a coluna Estado pela coluna Período (mês e ano) e ganhou o título novo; o que a coluna Estado dizia de resultado saiu, porque está na seção 6.",
+  "5.2: máquinas, runtime e versões passaram a uma tabela curta (Ambiente de medição), dita uma vez; a ponte de versão foi explicada; o instalador ficou em três frases com remissão ao Apêndice F.",
+  "5.3: os conjuntos de casos passaram a uma tabela com a conta (90, 36, 72, 36, 108); a conferência dos 36 inéditos da Fase 4 foi quebrada em frases, sem números de corrida.",
+  "5.4: frases longas quebradas; a rubrica diz em frases separadas o que é sorteado, quem aplica e quem confere; a curadoria (23 das 40) ficou porque a seção 6.4 remete a ela.",
+  "5.5: o fluxo de um caso virou lista de passos, os três ajustes viraram lista curta, os valores de AUROC saíram com remissão à seção 6.6, o 'fio' foi explicado e a trilha ficou em frases curtas.",
+  "5.6: o experimento da cura foi quebrado em frases curtas; a cura continua 'feita por código, sem o modelo'."
+ ],
+ "numeros_retirados": [
+  {
+   "numero": "0,78",
+   "motivo": "resultado da sonda de confiança; está na seção 6.6 (b06a) e na 6.9 (b06c); a 5.5 remete à seção 6.6",
+   "secao": "5.5"
+  },
+  {
+   "numero": "0,765",
+   "motivo": "resultado da sonda de confiança; está na seção 6.9 (b06c); a 5.5 remete à seção 6.6",
+   "secao": "5.5"
+  },
+  {
+   "numero": "15,7 GB",
+   "motivo": "continua na tabela Ambiente de medição; só saiu a remissão à seção 6.3.1, que deixa de existir",
+   "secao": "5.2"
+  },
+  {
+   "numero": "06/11/2026, 18/11/2026, 24/11/2026, 25/11/2026, 26/11/2026 e os intervalos de datas da tabela",
+   "motivo": "datas de dia (decisão 199); o período em mês e ano ficou na coluna Período",
+   "secao": "5.1 e 5.5"
+  },
+  {
+   "numero": "corridas 16 a 24, 18d, 18e, 24, 25, 26, 27 e 28b",
+   "motivo": "bastidor: números de corrida na Metodologia; estão no Apêndice C e na seção 6",
+   "secao": "5.1 e 5.3"
+  },
+  {
+   "numero": "corridas 14 e 15",
+   "motivo": "bastidor: número de corrida na coluna Estado da tabela das fases",
+   "secao": "5.1"
+  },
+  {
+   "numero": "P0 a P8, Q0 a Q8, L1 a L15",
+   "motivo": "bastidor: códigos de etapa e regras numeradas da Fase 5 (estas vão para o Apêndice E pelo bloco das métricas)",
+   "secao": "5.1"
+  },
+  {
+   "numero": "qwen2.5:7b com a cópia L1 (coluna Estado)",
+   "motivo": "resultado da escolha do modelo; está na seção 6.4",
+   "secao": "5.1"
+  },
+  {
+   "numero": "N1 a N4",
+   "motivo": "detalhe do instalador; foi para o fragmento F-instalador-b05a.md",
+   "secao": "5.2"
+  }
+ ],
+ "citacoes_retiradas": [],
+ "figuras_e_tabelas_retiradas": [
+  "Tabela: Fases do trabalho, o que cada uma mede e o estado em 26/11/2026: continua no corpo com o título 'Tabela: Fases do trabalho, o que cada uma mede e o período' e a coluna Período no lugar de Estado (pedido do bloco)"
+ ],
+ "limitacoes_retiradas": [
+  "por haver um só revisor, o resultado é reportado como proporção, sem medida de concordância (5.4)"
+ ],
+ "titulos_mudados": [],
+ "duvidas": [
+  "Na seção 5.5 mantive o trace como 'não usado na Fase 4 nem na Fase 5' e tirei a frase de que ele foi gravado com as aplicações-alvo numa corrida curta, por ser resultado da seção 6.7.6 (fica a remissão).",
+  "Entraram duas tabelas novas (Ambiente de medição, na 5.2, e Conjuntos de casos e como se somam, na 5.3), só com o que o texto já trazia; o montador da lista de tabelas deve contá-las.",
+  "O corpo ficou com 3562 palavras, acima da faixa de 3.000 a 3.400; cerca de 170 vêm das duas tabelas novas. Não cortei mais para não tirar método (os 13 filtros, as perguntas da avaliação da trilha, as estratégias da cura).",
+  "A frase 'sem medida de concordância' da rubrica (5.4) saiu como limitação para a lista da 6.9.3; o b06c deve confirmar que ela está no inventário."
+ ]
+}

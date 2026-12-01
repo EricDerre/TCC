@@ -1,0 +1,29 @@
+{
+ "_tag": "! Alteração de IA - Revisar: relatório do corte do bloco b09: o que mudou, os números retirados com o motivo, as tabelas e figuras que mudaram de lugar e as dúvidas (revisão final do documento do TCC, 30/11 e 01/12/2026).",
+ "_motivo": "! Motivo: a revisão final do documento do TCC (decisões 198 a 205) cita cada número pelo arquivo de origem; o arquivo foi copiado da pasta de trabalho para o Memorial, sem mudar o conteúdo.",
+ "bloco": "b09",
+ "o_que_mudou": [
+  "Glossário: as mesmas entradas, na mesma ordem alfabética; saíram a data de dia e o nome do executável da entrada do hub; o MTTR e a trilha de raciocínio aberta passaram às definições aprovadas pelo autor; a corrida deixou de depender do roadmap e remete ao Apêndice C, com o harness explicado; a probabilidade do rótulo diz que o agente lê a do primeiro token e que a sonda mediu também a conjunta; o fio do ciclo de correção foi dito em palavras; a frase do caso ao vivo foi quebrada.",
+  "Apêndice A: igual, sem marcação nova.",
+  "Apêndice B: o mapa não mudou; saiu só a data de dia da linha do hub e da seleção pelo Git.",
+  "Apêndice C: a coluna de data ficou; na coluna Seção, 6.5.1, 6.6.1 e 6.8.1 passaram a 6.5, 6.6 e 6.8; o texto de abertura diz que o quadro traz só as corridas que o documento lê.",
+  "Apêndice D: entraram, agrupadas por fase e cada uma depois de uma frase com o que traz e a que seção serve, a tabela da tela contra o caso escrito rodada a rodada, o tamanho do prompt, o complemento do ensaio, o experimento de prompt e a geração das propostas da corrida 27 (fragmento D-rodadas-de-ajuste-b06b), e as tentativas de cada integrante, a comparação sem a sessão de cada integrante (com a ressalva do Task Success), o tempo só com as medidas que tiveram Task Success e a conferência a frio (fragmento D-fase5-b06c); a frase repetida sobre a conta exploratória passou a remeter ao Apêndice E.",
+  "Apêndice E (novo): protocolo da linha de base manual e quadro das regras L1 a L15, com o que entrou depois de fixadas (fragmentos E-protocolo-b05b e E-regras-b05b).",
+  "Apêndice F (novo): instalador (os três fragmentos juntados num texto, com a lista do que falta provar), hub de revisão (os dois fragmentos juntados, com as duas capturas de tela), coletânea de erros sorteados e seleção de cenários pelo Git (os dois fragmentos, com a tabela); saíram as frases ditas duas vezes (máquinas do GitHub não limpas, corridas do botão como uso do produto, marcas da hora de cada etapa que não mudam o diagnóstico) e parte das cores do Como ler da vista Início.",
+  "Apêndice G (novo): tabela das opções da Pré-Fase 4, o colibri com a conta dita uma vez só (os números dos dois fragmentos juntos), o Brainiac e o codebase-memory-mcp."
+ ],
+ "numeros_retirados": [],
+ "citacoes_retiradas": [],
+ "figuras_e_tabelas_retiradas": [
+  "Tabela: A corrida curta de 25/11/2026, cenário a cenário (uma execução de cada; os tempos não valem como medida): continua no Apêndice D, com o título novo \"A corrida curta da seleção pelo Git, cenário a cenário (uma execução de cada; os tempos não valem como medida)\"."
+ ],
+ "limitacoes_retiradas": [],
+ "titulos_mudados": [],
+ "duvidas": [
+  "Glossário: os leitores pediram trocar o termo em inglês de \"Poda (DOM pruning)\", porque a poda é feita na árvore de acessibilidade; ficou como estava, porque o pedido mandou manter as entradas e \"DOM pruning\" é o nome da técnica na literatura.",
+  "Glossário: os leitores pediram tirar API, DOM, LLM e QA (já na lista de siglas) e acrescentar verbete, harness, fixture, célula e sonda; nenhuma entrada foi tirada nem acrescentada, como o pedido manda; harness e fio ficaram explicados dentro das entradas que os usam.",
+  "Apêndice C: o motivo exato de faltarem as corridas 1 a 6 e 8 a 11 não está no bloco; o texto diz só que o quadro traz as corridas que o documento lê.",
+  "Apêndice F: no Como ler da vista Início saíram as cores do agente e do modelo e o endereço nos cartões, para o parágrafo ficar curto; se a figura precisar dessa legenda de cor, volta.",
+  "Apêndice G: a conta do colibri diz que o GLM-5.2 levaria 12,7 minutos no ritmo de 0,08 tok/s; o \"cerca de 13 minutos\" do fragmento da Fundamentação é o mesmo número arredondado e saiu."
+ ]
+}

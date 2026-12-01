@@ -1,0 +1,363 @@
+{
+ "_tag": "! Alteração de IA - Revisar: referências acertadas pela NBR 6023, segunda metade da lista (começo da referência, redação nova, motivo e se foi conferida na origem) (revisão final do documento do TCC, 30/11 e 01/12/2026).",
+ "_motivo": "! Motivo: a revisão final do documento do TCC (decisões 198 a 205) cita cada número pelo arquivo de origem; o arquivo foi copiado da pasta de trabalho para o Memorial, sem mudar o conteúdo.",
+ "correcoes": [
+  {
+   "inicio": "KULIGOWSKI, A. **Chat History and Embedding Truncation Happe",
+   "nova": "KULIGOWSKI, A. **Chat history and embedding truncation happens silently with no user-visible indication**. Issue n. 14259, repositório ollama/ollama, GitHub, fev. 2026. Disponível em: https://github.com/ollama/ollama/issues/14259. Acesso em: 30 nov. 2026.",
+   "motivo": "Título transcrito como está na origem (só a primeira palavra em maiúscula); data de acesso renovada porque a fonte foi aberta hoje.",
+   "regras": [
+    "N6023-26",
+    "N6023-13"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://api.github.com/repos/ollama/ollama/issues/14259"
+  },
+  {
+   "inicio": "LEAL, S. E. et al. NILC-Metrix: assessing the complexity of ",
+   "nova": "LEAL, S. E.; DURAN, M. S.; SCARTON, C. E.; HARTMANN, N. S.; ALUÍSIO, S. M. NILC-Metrix: assessing the complexity of written and spoken language in Brazilian Portuguese. **Language Resources and Evaluation**, v. 58, n. 1, p. 73-110, 2024. DOI: 10.1007/s10579-023-09693-w. Disponível em: https://arxiv.org/abs/2201.03445. Acesso em: 7 nov. 2026.",
+   "motivo": "Passam a constar os cinco autores, n. 1, p. 73-110 e o ano do volume (2024), conforme o registro Crossref do DOI.",
+   "regras": [
+    "N6023-08",
+    "N6023-19",
+    "N6023-20"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://api.crossref.org/works/10.1007/s10579-023-09693-w"
+  },
+  {
+   "inicio": "LEE, H. Practical Limits of Autonomous Test Repair: A Multi-",
+   "nova": "LEE, H. **Practical Limits of Autonomous Test Repair: A Multi-Agent Case Study with LLM-Driven Discovery and Self-Correction**. arXiv preprint arXiv:2605.01471, 2026. DOI: 10.48550/arXiv.2605.01471. Disponível em: https://arxiv.org/abs/2605.01471. Acesso em: 30 nov. 2026.",
+   "motivo": "Negrito passa para o título do trabalho; autor, título, identificador e ano conferidos na página do arXiv aberta hoje.",
+   "regras": [
+    "N6023-04",
+    "N6023-25"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://arxiv.org/abs/2605.01471"
+  },
+  {
+   "inicio": "LI, H.; APPLEBY, G.; ALPERIN, K.; GOMEZ, S. R.; SUH, A. The ",
+   "nova": "LI, H.; APPLEBY, G.; ALPERIN, K.; GOMEZ, S. R.; SUH, A. **The Role of Visualization in LLM-Assisted Knowledge Graph Systems: Effects on User Trust, Exploration, and Workflows**. arXiv preprint arXiv:2505.21512, 2025. Disponível em: https://arxiv.org/abs/2505.21512. Acesso em: 30 nov. 2026.",
+   "motivo": "Negrito passa para o título; autores e título conferidos na página do arXiv aberta hoje.",
+   "regras": [
+    "N6023-04",
+    "N6023-25"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://arxiv.org/abs/2505.21512"
+  },
+  {
+   "inicio": "LI, Y. et al. Investigating Context-Faithfulness in Large La",
+   "nova": "LI, Y.; ZHOU, K.; QIAO, Q.; NGUYEN, B.; WANG, Q.; LI, Q. Investigating Context Faithfulness in Large Language Models: The Roles of Memory Strength and Evidence Style. In: FINDINGS OF THE ASSOCIATION FOR COMPUTATIONAL LINGUISTICS: ACL 2025, 2025, Viena. **Anais** [...]. Viena: Association for Computational Linguistics, 2025. p. 4789-4807. DOI: 10.18653/v1/2025.findings-acl.247. Disponível em: https://arxiv.org/abs/2409.10955. Acesso em: 30 nov. 2026.",
+   "motivo": "Veículo, autores, local, editora, páginas e DOI conforme o registro Crossref; modelo de Anais aplicado; data de acesso renovada (arXiv aberto hoje).",
+   "regras": [
+    "N6023-21",
+    "N6023-08",
+    "N6023-13",
+    "N6023-20"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://api.crossref.org/works/10.18653/v1/2025.findings-acl.247 e https://arxiv.org/abs/2409.10955"
+  },
+  {
+   "inicio": "MADSEN, A.; CHANDAR, S.; REDDY, S. Are self-explanations fro",
+   "nova": "MADSEN, A.; CHANDAR, S.; REDDY, S. Are self-explanations from large language models faithful? In: FINDINGS OF THE ASSOCIATION FOR COMPUTATIONAL LINGUISTICS: ACL 2024, 2024, Bangkok. **Anais** [...]. Bangkok: Association for Computational Linguistics, 2024. p. 295-337. DOI: 10.18653/v1/2024.findings-acl.19. Disponível em: https://arxiv.org/abs/2401.07927. Acesso em: 23 out. 2026.",
+   "motivo": "Modelo de Anais aplicado; Bangkok, editora, páginas 295-337 e DOI conforme o registro Crossref.",
+   "regras": [
+    "N6023-21",
+    "N6023-20"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://api.crossref.org/works?query.bibliographic=Are+self-explanations+from+large+language+models+faithful"
+  },
+  {
+   "inicio": "MEMON, A. et al. Taming Google-scale continuous testing. In:",
+   "nova": "MEMON, A.; GAO, Z.; NGUYEN, B.; DHANDA, S.; NICKELL, E.; SIEMBORSKI, R.; MICCO, J. Taming Google-scale continuous testing. In: INTERNATIONAL CONFERENCE ON SOFTWARE ENGINEERING: SOFTWARE ENGINEERING IN PRACTICE TRACK (ICSE-SEIP), 39., 2017, Buenos Aires. **Anais** [...]. Piscataway: IEEE, 2017. p. 233-242. DOI: 10.1109/ICSE-SEIP.2017.16. Disponível em: https://huang.isis.vanderbilt.edu/cs4278/readings/googletest.pdf. Acesso em: 7 nov. 2026.",
+   "motivo": "Os sete autores constam (registro Crossref do DOI); modelo de Anais aplicado, com o nome do evento sem negrito.",
+   "regras": [
+    "N6023-08",
+    "N6023-21"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://api.crossref.org/works?query.bibliographic=Taming+Google-scale+continuous+testing"
+  },
+  {
+   "inicio": "MYERS, B. A. Using percent-done progress indicators to enhan",
+   "nova": "MYERS, B. A. Using percent-done progress indicators to enhance user interfaces. In: GRAPHICS INTERFACE '85, 1985, Montréal. **Anais** [...]. [S. l.: s. n.], 1985. p. 167-170. DOI: 10.20380/GI1985.24. Disponível em: https://graphicsinterface.org/wp-content/uploads/2015/03/gi1985-24.pdf. Acesso em: 7 nov. 2026.",
+   "motivo": "Modelo de Anais aplicado; editora ausente indicada como [S. l.: s. n.] (não conferida na origem).",
+   "regras": [
+    "N6023-21",
+    "N6023-14"
+   ],
+   "conferido_na_origem": false,
+   "endereco": ""
+  },
+  {
+   "inicio": "PARCALABESCU, L.; FRANK, A. On measuring faithfulness or sel",
+   "nova": "PARCALABESCU, L.; FRANK, A. On measuring faithfulness or self-consistency of natural language explanations. In: ANNUAL MEETING OF THE ASSOCIATION FOR COMPUTATIONAL LINGUISTICS, 62., 2024, Bangkok. **Anais** [...]. Bangkok: Association for Computational Linguistics, 2024. p. 6048-6089. DOI: 10.18653/v1/2024.acl-long.329. Disponível em: https://arxiv.org/abs/2311.07466. Acesso em: 23 out. 2026.",
+   "motivo": "Modelo de Anais aplicado; Bangkok, editora, páginas 6048-6089 e DOI conforme o registro Crossref.",
+   "regras": [
+    "N6023-21",
+    "N6023-34",
+    "N6023-20"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://api.crossref.org/works?query.bibliographic=On+measuring+faithfulness+or+self-consistency+of+natural+language+explanations"
+  },
+  {
+   "inicio": "PROSKURINA, I.; BRUN, L.; METZLER, G.; VELCIN, J. When quant",
+   "nova": "PROSKURINA, I.; BRUN, L.; METZLER, G.; VELCIN, J. When quantization affects confidence of large language models? In: FINDINGS OF THE ASSOCIATION FOR COMPUTATIONAL LINGUISTICS: NAACL 2024, 2024, Cidade do México. **Anais** [...]. Cidade do México: Association for Computational Linguistics, 2024. p. 1918-1928. DOI: 10.18653/v1/2024.findings-naacl.124. Disponível em: https://arxiv.org/abs/2405.00632. Acesso em: 23 out. 2026.",
+   "motivo": "Modelo de Anais aplicado; local, editora, páginas 1918-1928 e DOI conforme o registro Crossref.",
+   "regras": [
+    "N6023-21",
+    "N6023-20"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://api.crossref.org/works?query.bibliographic=When+quantization+affects+confidence+of+large+language+models"
+  },
+  {
+   "inicio": "RASCHKA, S. **Model Evaluation, Model Selection, and Algorit",
+   "nova": "RASCHKA, S. **Model Evaluation, Model Selection, and Algorithm Selection in Machine Learning**. arXiv preprint arXiv:1811.12808, 2018. Disponível em: https://arxiv.org/abs/1811.12808. Acesso em: 11 set. 2026.",
+   "motivo": "Pontuação e forma do preprint iguais às demais entradas do arXiv; título já estava em negrito.",
+   "regras": [
+    "N6023-05",
+    "N6023-25"
+   ],
+   "conferido_na_origem": false,
+   "endereco": ""
+  },
+  {
+   "inicio": "SCLAR, M.; CHOI, Y.; TSVETKOV, Y.; SUHR, A. Quantifying Lang",
+   "nova": "SCLAR, M.; CHOI, Y.; TSVETKOV, Y.; SUHR, A. Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design or: How I Learned to Start Worrying about Prompt Formatting. In: INTERNATIONAL CONFERENCE ON LEARNING REPRESENTATIONS (ICLR), 12., 2024, Viena. **Anais** [...]. [S. l.: s. n.], 2024. Disponível em: https://arxiv.org/abs/2310.11324. Acesso em: 11 set. 2026.",
+   "motivo": "Modelo de Anais aplicado; local e editora ausentes indicados como [S. l.: s. n.] (não conferidos na origem).",
+   "regras": [
+    "N6023-21",
+    "N6023-14"
+   ],
+   "conferido_na_origem": false,
+   "endereco": ""
+  },
+  {
+   "inicio": "SHAZEER, N.; MIRHOSEINI, A.; MAZIARZ, K.; DAVIS, A.; LE, Q.;",
+   "nova": "SHAZEER, N.; MIRHOSEINI, A.; MAZIARZ, K.; DAVIS, A.; LE, Q.; HINTON, G.; DEAN, J. Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer. In: INTERNATIONAL CONFERENCE ON LEARNING REPRESENTATIONS (ICLR), 5., 2017, Toulon. **Anais** [...]. [S. l.: s. n.], 2017. Disponível em: https://arxiv.org/abs/1701.06538. Acesso em: 1 out. 2026.",
+   "motivo": "Modelo de Anais aplicado; 5.ª edição e Toulon vêm do conhecimento do revisor, não conferidos na origem; zero da data tirado.",
+   "regras": [
+    "N6023-21",
+    "N6023-13"
+   ],
+   "conferido_na_origem": false,
+   "endereco": ""
+  },
+  {
+   "inicio": "SHI, X.; LI, Z.; CHEN, A. R. Enhancing LLM-based Fault Local",
+   "nova": "SHI, X.; LI, Z.; CHEN, A. R. **Enhancing LLM-based Fault Localization with a Functionality-Aware Retrieval-Augmented Generation Framework**. arXiv preprint arXiv:2509.20552, 2025. Disponível em: https://arxiv.org/abs/2509.20552. Acesso em: 30 nov. 2026.",
+   "motivo": "Identificador arXiv 2509.20552 localizado pelo título e pelos três autores; acrescentados endereço e acesso; título em negrito.",
+   "regras": [
+    "N6023-12",
+    "N6023-13",
+    "N6023-04",
+    "N6023-25"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://export.arxiv.org/api/query (busca pelo título)"
+  },
+  {
+   "inicio": "SOUZA, R.; GUEROUDJI, A.; DEWITT, S.; ROSENDO, D.; GHOSAL, T",
+   "nova": "SOUZA, R.; GUEROUDJI, A.; DEWITT, S.; ROSENDO, D.; GHOSAL, T.; ROSS, R.; BALAPRAKASH, P.; FERREIRA DA SILVA, R. PROV-AGENT: Unified Provenance for Tracking AI Agent Interactions in Agentic Workflows. In: IEEE INTERNATIONAL CONFERENCE ON ESCIENCE, 21., 2025, Chicago. **Anais** [...]. [S. l.]: IEEE, 2025. p. 467-473. DOI: 10.1109/escience65000.2025.00093. Disponível em: https://arxiv.org/abs/2508.02866. Acesso em: 23 out. 2026.",
+   "motivo": "Modelo de Anais aplicado; páginas 467-473, editora IEEE e DOI conforme o registro Crossref; o identificador do arXiv já está no endereço.",
+   "regras": [
+    "N6023-21",
+    "N6023-20"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://api.crossref.org/works?query.bibliographic=PROV-AGENT"
+  },
+  {
+   "inicio": "SPRAGUE, Z.; YIN, F.; RODRIGUEZ, J. D.; JIANG, D.; WADHWA, M",
+   "nova": "SPRAGUE, Z.; YIN, F.; RODRIGUEZ, J. D.; JIANG, D.; WADHWA, M.; SINGHAL, P.; ZHAO, X.; YE, X.; MAHOWALD, K.; DURRETT, G. To CoT or not to CoT? Chain-of-thought helps mainly on math and symbolic reasoning. In: INTERNATIONAL CONFERENCE ON LEARNING REPRESENTATIONS (ICLR), 13., 2025, Singapura. **Anais** [...]. [S. l.: s. n.], 2025. Disponível em: https://arxiv.org/abs/2409.12183. Acesso em: 23 out. 2026.",
+   "motivo": "Modelo de Anais aplicado; 13.ª edição e Singapura vêm do conhecimento do revisor, não conferidos na origem.",
+   "regras": [
+    "N6023-21",
+    "N6023-14"
+   ],
+   "conferido_na_origem": false,
+   "endereco": ""
+  },
+  {
+   "inicio": "STEYVERS, M.; TEJEDA, H.; KUMAR, A.; BELEM, C.; KARNY, S.; H",
+   "nova": "STEYVERS, M.; TEJEDA, H.; KUMAR, A.; BELEM, C.; KARNY, S.; HU, X.; MAYER, L.; SMYTH, P. What large language models know and what people think they know. **Nature Machine Intelligence**, v. 7, n. 2, p. 221-231, 2025. DOI: 10.1038/s42256-024-00976-7. Disponível em: https://arxiv.org/abs/2401.13835. Acesso em: 30 nov. 2026.",
+   "motivo": "Acrescentados v. 7, n. 2, p. 221-231 (registro Crossref do DOI); autores conferidos no arXiv aberto hoje.",
+   "regras": [
+    "N6023-19",
+    "N6023-20"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://arxiv.org/abs/2401.13835"
+  },
+  {
+   "inicio": "STOCCO, A.; YANDRAPALLY, R.; MESBAH, A. Visual web test repa",
+   "nova": "STOCCO, A.; YANDRAPALLY, R.; MESBAH, A. Visual web test repair. In: ACM JOINT EUROPEAN SOFTWARE ENGINEERING CONFERENCE AND SYMPOSIUM ON THE FOUNDATIONS OF SOFTWARE ENGINEERING (ESEC/FSE), 26., 2018, Lake Buena Vista. **Anais** [...]. New York: ACM, 2018. p. 503-514. DOI: 10.1145/3236024.3236063. Disponível em: https://dl.acm.org/doi/10.1145/3236024.3236063. Acesso em: 11 set. 2026.",
+   "motivo": "Modelo de Anais aplicado; nome e 26.ª edição do evento e Lake Buena Vista conforme o registro Crossref.",
+   "regras": [
+    "N6023-21"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://api.crossref.org/works?query.bibliographic=Visual+web+test+repair"
+  },
+  {
+   "inicio": "SUZGUN, M.; YUKSEKGONUL, M.; BIANCHI, F.; JURAFSKY, D.; ZOU,",
+   "nova": "SUZGUN, M.; YUKSEKGONUL, M.; BIANCHI, F.; JURAFSKY, D.; ZOU, J. **Dynamic Cheatsheet: Test-Time Learning with Adaptive Memory**. arXiv preprint arXiv:2504.07952, 2025. Disponível em: https://arxiv.org/abs/2504.07952. Acesso em: 11 set. 2026.",
+   "motivo": "Negrito passa para o título; autores e título conferidos na busca do arXiv.",
+   "regras": [
+    "N6023-04",
+    "N6023-25"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://export.arxiv.org/api/query (busca pelo título)"
+  },
+  {
+   "inicio": "TURPIN, M.; MICHAEL, J.; PEREZ, E.; BOWMAN, S. R. Language m",
+   "nova": "TURPIN, M.; MICHAEL, J.; PEREZ, E.; BOWMAN, S. R. Language models don't always say what they think: unfaithful explanations in chain-of-thought prompting. In: CONFERENCE ON NEURAL INFORMATION PROCESSING SYSTEMS (NeurIPS), 37., 2023, Nova Orleans. **Anais** [...]. [S. l.: s. n.], 2023. v. 36, p. 74952-74965. DOI: 10.52202/075280-3275. Disponível em: https://arxiv.org/abs/2305.04388. Acesso em: 23 out. 2026.",
+   "motivo": "Modelo de Anais aplicado; v. 36, páginas e DOI conferidos na página dos Anais do NeurIPS 2023; 37.ª edição e Nova Orleans não conferidos.",
+   "regras": [
+    "N6023-21",
+    "N6023-20"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://papers.nips.cc/paper_files/paper/2023/hash/ed3fea9033a80fea1376299fa7863f4a-Abstract-Conference.html"
+  },
+  {
+   "inicio": "VASCONCELOS, H.; JÖRKE, M.; GRUNDE-MCLAUGHLIN, M.; GERSTENBE",
+   "nova": "VASCONCELOS, H.; JÖRKE, M.; GRUNDE-MCLAUGHLIN, M.; GERSTENBERG, T.; BERNSTEIN, M. S.; KRISHNA, R. Explanations Can Reduce Overreliance on AI Systems During Decision-Making. **Proceedings of the ACM on Human-Computer Interaction**, v. 7, n. CSCW1, p. 1-38, 2023. DOI: 10.1145/3579605. Disponível em: https://arxiv.org/abs/2212.06823. Acesso em: 23 out. 2026.",
+   "motivo": "Acrescentados n. CSCW1 e p. 1-38 conforme o registro Crossref do DOI.",
+   "regras": [
+    "N6023-19"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://api.crossref.org/works/10.1145/3579605"
+  },
+  {
+   "inicio": "VOGEL, M.; MEYER-ESCHENBACH, F.; KOHLER, S.; GRÜNEWALD, E.; ",
+   "nova": "VOGEL, M.; MEYER-ESCHENBACH, F.; KOHLER, S.; GRÜNEWALD, E.; BALZER, F. **Codebase-Memory: Tree-Sitter-Based Knowledge Graphs for LLM Code Exploration via MCP**. arXiv preprint arXiv:2603.27277, 2026. Disponível em: https://arxiv.org/abs/2603.27277. Acesso em: 30 nov. 2026.",
+   "motivo": "Negrito passa para o título; autores e título conferidos na página do arXiv aberta hoje.",
+   "regras": [
+    "N6023-04",
+    "N6023-25"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://arxiv.org/abs/2603.27277"
+  },
+  {
+   "inicio": "WALLAT, J.; HEUSS, M.; DE RIJKE, M.; ANAND, A. Correctness i",
+   "nova": "WALLAT, J.; HEUSS, M.; DE RIJKE, M.; ANAND, A. **Correctness is not faithfulness in RAG attributions**. arXiv preprint arXiv:2412.18004, 2024. Disponível em: https://arxiv.org/abs/2412.18004. Acesso em: 23 out. 2026.",
+   "motivo": "Negrito passa para o título.",
+   "regras": [
+    "N6023-04",
+    "N6023-25"
+   ],
+   "conferido_na_origem": false,
+   "endereco": ""
+  },
+  {
+   "inicio": "WANG, G.; XIE, Y.; JIANG, Y.; MANDLEKAR, A.; XIAO, C.; ZHU, ",
+   "nova": "WANG, G.; XIE, Y.; JIANG, Y.; MANDLEKAR, A.; XIAO, C.; ZHU, Y.; FAN, L.; ANANDKUMAR, A. **Voyager: An Open-Ended Embodied Agent with Large Language Models**. arXiv preprint arXiv:2305.16291, 2023. DOI: 10.48550/arXiv.2305.16291. Disponível em: https://arxiv.org/abs/2305.16291. Acesso em: 11 set. 2026.",
+   "motivo": "Negrito passa para o título.",
+   "regras": [
+    "N6023-04",
+    "N6023-25"
+   ],
+   "conferido_na_origem": false,
+   "endereco": ""
+  },
+  {
+   "inicio": "WANG, X.; MA, B.; HU, C.; WEBER-GENZEL, L.; RÖTTGER, P.; KRE",
+   "nova": "WANG, X.; MA, B.; HU, C.; WEBER-GENZEL, L.; RÖTTGER, P.; KREUTER, F.; HOVY, D.; PLANK, B. \"My answer is C\": first-token probabilities do not match text answers in instruction-tuned language models. In: FINDINGS OF THE ASSOCIATION FOR COMPUTATIONAL LINGUISTICS: ACL 2024, 2024, Bangkok. **Anais** [...]. Bangkok: Association for Computational Linguistics, 2024. p. 7407-7416. DOI: 10.18653/v1/2024.findings-acl.441. Disponível em: https://arxiv.org/abs/2402.14499. Acesso em: 23 out. 2026.",
+   "motivo": "Modelo de Anais aplicado; local, editora, páginas 7407-7416 e DOI conforme o registro Crossref.",
+   "regras": [
+    "N6023-21",
+    "N6023-20"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://api.crossref.org/works?query.bibliographic=My+answer+is+C+first-token+probabilities"
+  },
+  {
+   "inicio": "WU, K.; WU, E.; ZOU, J. ClashEval: Quantifying the Tug-of-Wa",
+   "nova": "WU, K.; WU, E.; ZOU, J. ClashEval: Quantifying the Tug-of-War Between an LLM's Internal Prior and External Evidence. In: CONFERENCE ON NEURAL INFORMATION PROCESSING SYSTEMS (NeurIPS), 38., 2024, Vancouver. **Anais** [...]. Datasets and Benchmarks Track. [S. l.: s. n.], 2024. Disponível em: https://arxiv.org/abs/2404.10198. Acesso em: 11 set. 2026.",
+   "motivo": "Modelo de Anais aplicado e edição corrigida para 38.; Vancouver e a numeração vêm do conhecimento do revisor, não conferidos na origem.",
+   "regras": [
+    "N6023-21"
+   ],
+   "conferido_na_origem": false,
+   "endereco": ""
+  },
+  {
+   "inicio": "XIONG, Z.; LIN, Y.; XIE, W.; HE, P.; LIU, Z.; TANG, J.; LAKK",
+   "nova": "XIONG, Z.; LIN, Y.; XIE, W.; HE, P.; LIU, Z.; TANG, J.; LAKKARAJU, H.; XIANG, Z. **How Memory Management Impacts LLM Agents: An Empirical Study of Experience-Following Behavior**. arXiv preprint arXiv:2505.16067v2, 2025. Disponível em: https://arxiv.org/abs/2505.16067. Acesso em: 23 out. 2026.",
+   "motivo": "Negrito passa para o título.",
+   "regras": [
+    "N6023-04",
+    "N6023-25"
+   ],
+   "conferido_na_origem": false,
+   "endereco": ""
+  },
+  {
+   "inicio": "ZHANG, G.; JIANG, W.; WANG, X.; BEHR, A.; ZHAO, K.; FRIEDMAN",
+   "nova": "ZHANG, G.; JIANG, W.; WANG, X.; BEHR, A.; ZHAO, K.; FRIEDMAN, J.; CHU, X.; ANOUN, A. **Adaptive Memory Admission Control for LLM Agents**. arXiv preprint arXiv:2603.04549, 2026. Disponível em: https://arxiv.org/abs/2603.04549. Acesso em: 30 nov. 2026.",
+   "motivo": "Negrito passa para o título; autores e título conferidos na página do arXiv aberta hoje.",
+   "regras": [
+    "N6023-04",
+    "N6023-25"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://arxiv.org/abs/2603.04549"
+  },
+  {
+   "inicio": "ZHANG, J. et al. Prune4Web: DOM Tree Pruning Programming for",
+   "nova": "ZHANG, J.; CHEN, K.; LU, Z.; ZHOU, E.; YU, Q.; ZHANG, J. Prune4Web: DOM Tree Pruning Programming for Web Agent. In: AAAI CONFERENCE ON ARTIFICIAL INTELLIGENCE, 40., 2026, Singapura. **Anais** [...]. [S. l.]: AAAI, 2026. v. 40, n. 41, p. 34710-34718. DOI: 10.1609/aaai.v40i41.40772. Disponível em: https://arxiv.org/abs/2511.21398. Acesso em: 30 nov. 2026.",
+   "motivo": "Seis autores, v. 40, n. 41, p. 34710-34718 e DOI conforme o registro Crossref; endereço do arXiv aberto hoje; 40.ª edição e Singapura não conferidas.",
+   "regras": [
+    "N6023-08",
+    "N6023-21",
+    "N6023-12",
+    "N6023-13",
+    "N6023-20"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://arxiv.org/abs/2511.21398"
+  },
+  {
+   "inicio": "ZHANG, Q.; HU, C.; UPASANI, S.; MA, B.; HONG, F.; KAMANURU, ",
+   "nova": "ZHANG, Q.; HU, C.; UPASANI, S.; MA, B.; HONG, F.; KAMANURU, V.; RAINTON, J.; WU, C.; JI, M.; LI, H.; THAKKER, U.; ZOU, J.; OLUKOTUN, K. **Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models**. arXiv preprint arXiv:2510.04618, 2025. Disponível em: https://arxiv.org/abs/2510.04618. Acesso em: 11 set. 2026.",
+   "motivo": "Negrito passa para o título; data reduzida ao ano, como nos demais preprints.",
+   "regras": [
+    "N6023-04",
+    "N6023-05",
+    "N6023-25"
+   ],
+   "conferido_na_origem": false,
+   "endereco": ""
+  },
+  {
+   "inicio": "ZHAO, A.; HUANG, D.; XU, Q.; LIN, M.; LIU, Y.-J.; HUANG, G. ",
+   "nova": "ZHAO, A.; HUANG, D.; XU, Q.; LIN, M.; LIU, Y.-J.; HUANG, G. ExpeL: LLM Agents Are Experiential Learners. In: AAAI CONFERENCE ON ARTIFICIAL INTELLIGENCE, 38., 2024, Vancouver. **Anais** [...]. [S. l.]: AAAI, 2024. v. 38, n. 17, p. 19632-19642. DOI: 10.1609/aaai.v38i17.29936. Disponível em: https://arxiv.org/abs/2308.10144. Acesso em: 11 set. 2026.",
+   "motivo": "Modelo de Anais aplicado; v. 38, n. 17 e páginas conferidos no registro Crossref; Vancouver não conferida.",
+   "regras": [
+    "N6023-21"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://api.crossref.org/works/10.1609/aaai.v38i17.29936"
+  },
+  {
+   "inicio": "ZOU, W.; GENG, R.; WANG, B.; JIA, J. PoisonedRAG: Knowledge ",
+   "nova": "ZOU, W.; GENG, R.; WANG, B.; JIA, J. PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models. In: USENIX SECURITY SYMPOSIUM, 34., 2025, Seattle. **Anais** [...]. [S. l.]: USENIX Association, 2025. p. 3827-3844. Disponível em: https://www.usenix.org/conference/usenixsecurity25/presentation/zou-poisonedrag. Acesso em: 11 set. 2026.",
+   "motivo": "Modelo de Anais aplicado; 34.ª edição e páginas 3827-3844 conferidas na página do USENIX; Seattle e editora não conferidos.",
+   "regras": [
+    "N6023-21"
+   ],
+   "conferido_na_origem": true,
+   "endereco": "https://www.usenix.org/conference/usenixsecurity25/presentation/zou-poisonedrag"
+  }
+ ]
+}

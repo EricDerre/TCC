@@ -1,0 +1,528 @@
+{
+ "_tag": "! Alteração de IA - Revisar: correções conferidas contra as fontes, seções 6 e 7 e apêndices (trecho atual, trecho novo, motivo e fonte de cada uma) (revisão final do documento do TCC, 30/11 e 01/12/2026).",
+ "_motivo": "! Motivo: a revisão final do documento do TCC (decisões 198 a 205) cita cada número pelo arquivo de origem; o arquivo foi copiado da pasta de trabalho para o Memorial, sem mudar o conteúdo.",
+ "correcoes": [
+  {
+   "id": "A028",
+   "veredito": "real",
+   "linha": 642,
+   "atual": "o site legado cedido (CobaiaFront, em PHP; GONÇALVES, 2024), mantido intocado;",
+   "novo": "o site legado cedido (CobaiaFront, em PHP; GONÇALVES, 2024), mantido como veio, salvo o item de menu da aba que lê a API e a variante de quebra da Fase 4, desligada por padrão;",
+   "motivo": "A seção 5.3 diz que o site recebeu duas alterações; a 6.1 dizia intocado.",
+   "fonte": "README.md e Programacao/CobaiaFront/ORIGEM.md (histórico do Git); mesma ressalva já escrita na seção 5.3 do documento"
+  },
+  {
+   "id": "A029",
+   "veredito": "real",
+   "linha": 654,
+   "atual": "e ficaram sem teste um Windows recém-instalado, o Windows 10 e um Linux instalado fora do WSL.",
+   "novo": "e ficaram sem teste um Windows recém-instalado, o Windows 10 e um Linux de mesa em máquina virtual.",
+   "motivo": "O Ubuntu 24.04 do GitHub Actions é Linux fora do WSL e passou até o N4; o que não rodou foi o Ubuntu de mesa em máquina virtual.",
+   "fonte": "relatorio-instalador-maquina-limpa.md, bloco tb_inst_limites (CI-UBU provado até o fim) e README.md, trabalho futuro"
+  },
+  {
+   "id": "A029",
+   "veredito": "real",
+   "linha": 1586,
+   "atual": "e um Windows recém-instalado, o Windows 10 e um Linux fora do WSL não foram testados (seção 6.1)",
+   "novo": "e um Windows recém-instalado, o Windows 10 e um Linux de mesa em máquina virtual não foram testados (seção 6.1)",
+   "motivo": "Mesma correção da seção 6.1, na lista de limitações da Conclusão.",
+   "fonte": "relatorio-instalador-maquina-limpa.md, bloco tb_inst_limites"
+  },
+  {
+   "id": "A030",
+   "veredito": "procede",
+   "linha": 668,
+   "atual": "No prompt linear, só o granite4.2:8b chegou perto da meta de 70–80%, com 67,8%",
+   "novo": "No prompt linear, só o granite4.2:8b chegou perto da meta de 70–80% de acerto que o grupo se pôs para o diagnóstico (um alvo do projeto), com 67,8%",
+   "motivo": "A meta aparece sem origem; dizer que é alvo do projeto, sem fingir que vem da literatura. Origem e data exatas o Eric precisa confirmar.",
+   "fonte": "plano da Fase 2-B (meta de 70–80%) e fase-2a-relatorio-por-modelo.md §2 e §9; origem anterior não registrada"
+  },
+  {
+   "id": "A031",
+   "veredito": "aparente",
+   "linha": 682,
+   "atual": "o qwen2.5-coder:3b vai de 19,4% a 69,4% nesses 36 casos",
+   "novo": "o qwen2.5-coder:3b vai de 19,4% a 69,4% nesses 36 casos (nos 90 casos da tabela da seção 6.3.1, vai de 23,3% a 63,3%)",
+   "motivo": "Duas bases certas: 36 casos de avaliação e 90 casos; faltava dizer a base de cada uma.",
+   "fonte": "comparacao_fases.json, por_modelo.qwen2.5-coder:3b, nos_36_avaliacao e nos_90 (2B_A0 e 2B_A2)"
+  },
+  {
+   "id": "A032",
+   "veredito": "procede",
+   "linha": 402,
+   "atual": "As medições valem para a máquina-alvo, um notebook corporativo",
+   "novo": "As medições valem para a máquina-alvo, exceto as da Fase 2-A, que rodaram na máquina de desenvolvimento (processador AMD Ryzen 7 5800H, também só em CPU); a máquina-alvo é um notebook corporativo",
+   "motivo": "O Ryzen só aparece na 6.3.1; a 5.2 deve dizer as duas máquinas e qual fase rodou em qual.",
+   "fonte": "roadmap.md §1 (Fase 2-A, máquina de desenvolvimento Ryzen) e fase-2a-relatorio-por-modelo.md §1"
+  },
+  {
+   "id": "A033",
+   "veredito": "aparente",
+   "linha": 766,
+   "atual": "contra 66,8 s e 13h53 do qwen2.5:7b)",
+   "novo": "contra 66,8 s e 13h53 do qwen2.5:7b; os tempos são medianas por diagnóstico com a biblioteca no prompt, na Fase 3, e por isso maiores que os 17,1 s da seção 6.3, medidos sem biblioteca)",
+   "motivo": "66,8 s e 17,1 s são do mesmo modelo em condições diferentes (com e sem biblioteca no prompt); o texto não dizia a base.",
+   "fonte": "fase-3-relatorio-por-modelo.md §9 (tabela de custo, linha qwen2.5:7b, diagnóstico com L0) e fase-2b-relatorio-por-modelo.md (A0)"
+  },
+  {
+   "id": "A033",
+   "veredito": "aparente",
+   "linha": 271,
+   "atual": "pois 41% das edições aceitas estavam erradas apesar do validador",
+   "novo": "pois 41% das edições aceitas do modelo escolhido que foram revisadas (12 de 29) estavam erradas apesar do validador",
+   "motivo": "O 41% é do qwen2.5:7b (12 de 29); nas 63 edições revisadas dos modelos juntos, 23 erradas dão 36,5%. Faltava a base.",
+   "fonte": "fase-3-relatorio-por-modelo.md §7 (12 das 29, 41,4%, no vencedor; 23 erradas das 63)"
+  },
+  {
+   "id": "A034",
+   "veredito": "procede",
+   "linha": 809,
+   "atual": "e o grupo manteve o qwen2.5:7b como modelo do agente, com esse saldo como limitação declarada",
+   "novo": "e o grupo manteve o qwen2.5:7b como modelo do agente, porque a regra de escolha fixada antes dos testes, a acurácia balanceada nos 36 casos de avaliação, o põe à frente e o saldo do Coder não se separa do acaso, com esse saldo como limitação declarada",
+   "motivo": "A seção já diz o saldo e o limite; faltava dizer que a escolha vale pela regra prévia da seção 5.4.",
+   "fonte": "decisoes.md decisão 73 (regra pré-registrada decide pela acurácia balanceada nos 36 oficiais) e fase-3b-relatorio.md §4.3"
+  },
+  {
+   "id": "A036",
+   "veredito": "aparente",
+   "linha": 878,
+   "atual": "(80,6% contra 81,9% nos 72 casos)",
+   "novo": "(80,6% contra 81,9% nos 72 casos, os dois medidos na mesma corrida; o 80,6% da L1 inteira na seção 6.5.1 é de outra corrida, a 7)",
+   "motivo": "80,6% aparece nas duas seções com sentidos diferentes: cópia curada aqui (corrida 12) e L1 inteira lá (corrida 7).",
+   "fonte": "pre-fase-4-relatorio.md §4.2, bloco tb_conf_acerto (L1 81,9%; L1 curada 80,6%) e fase-3b-relatorio.md §4"
+  },
+  {
+   "id": "A037",
+   "veredito": "aparente",
+   "linha": 880,
+   "atual": "A parte B da pesquisa rodou em nove tópicos e duas ondas de agentes",
+   "novo": "A parte B da pesquisa, que reúne nove dos catorze tópicos da fase, rodou em duas ondas de agentes",
+   "motivo": "Os nove tópicos são só os da parte B; os catorze da seção 4.2.4 são o total da Pré-Fase 4.",
+   "fonte": "pre-fase-4-relatorio.md §4.3 (nove tópicos em duas ondas) e decisoes.md decisão 76 (numeração vai a 14 tópicos)"
+  },
+  {
+   "id": "A038",
+   "veredito": "aparente",
+   "linha": 938,
+   "atual": "a regra fecha, no limite exato. Até a corrida 18c a conta somava os dois lados: foram 9 casos na corrida 18b e 7 na 18c, e seriam 8 na 18d, sempre acima do limite, e por isso a regra tinha ficado como limitação declarada; a leitura que olha só o que a tela perde foi fixada antes da corrida 18d, sem conhecer o resultado dela",
+   "novo": "a regra, lida pelos casos que a tela perde, fecha no limite exato; lida como antes, pela soma dos dois lados, não fecha em nenhuma das três corridas. Até a corrida 18c a conta somava os dois lados: foram 9 casos na corrida 18b e 7 na 18c, e seriam 8 na 18d, sempre acima do limite, e por isso a regra tinha ficado como limitação declarada; a leitura que olha só o que a tela perde foi fixada depois da corrida 18c e antes da 18d, sem conhecer o resultado dela, e é uma revisão da regra declarada aqui, não a regra original",
+   "motivo": "O texto já conta a soma e a revisão, mas a frase de abertura dava a regra como fechada sem dizer por qual leitura.",
+   "fonte": "roadmap.md §2.16 e §2.19; decisoes.md decisões 82, 97 e 98 (soma 9, 7 e 8; leitura c até 3 fixada antes da 18d)"
+  },
+  {
+   "id": "A038",
+   "veredito": "aparente",
+   "linha": 1256,
+   "atual": "Cumprida no limite exato na 18d; até a 18c, não cumprida",
+   "novo": "Cumprida no limite exato na 18d, pela leitura revista; pela soma dos dois lados, a conta até a 18c, não cumprida em nenhuma corrida (na 18d, soma 8)",
+   "motivo": "A tabela das regras dizia cumprida sem ligar o veredito à leitura revista.",
+   "fonte": "roadmap.md §2.16 e §2.19; fase-4-relatorio.md §10 (regra R2)"
+  },
+  {
+   "id": "A038",
+   "veredito": "procede",
+   "linha": 55,
+   "atual": "o diagnóstico lido da tela acertou 32 de 37 casos, contra 30 dos mesmos casos lidos do arquivo",
+   "novo": "o diagnóstico lido da tela acertou 32 de 37 casos, contra 30 dos mesmos casos lidos do arquivo (a busca foi ajustada olhando esses 37 casos; em 25 casos inéditos, que ela nunca tinha visto, a tela acertou 22 e o arquivo, 18)",
+   "motivo": "O resumo dava o 32 de 37 sem dizer que a busca foi escrita sobre esses casos; a conferência nos inéditos é 22 de 25 contra 18.",
+   "fonte": "roadmap.md §2.19 e §2.21; decisoes.md decisão 97; fase-4-relatorio.md (corrida 18e)"
+  },
+  {
+   "id": "A038",
+   "veredito": "procede",
+   "linha": 67,
+   "atual": "diagnosis read from the screen got 32 of 37 cases right, against 30 of the same cases read from a file;",
+   "novo": "diagnosis read from the screen got 32 of 37 cases right, against 30 of the same cases read from a file (the search was tuned on these 37 cases; on 25 unseen cases the screen got 22 right and the file, 18);",
+   "motivo": "Mesmo ajuste do resumo, no abstract.",
+   "fonte": "roadmap.md §2.19 e §2.21"
+  },
+  {
+   "id": "A039",
+   "veredito": "aparente",
+   "linha": 55,
+   "atual": "um analista de QA de fora do projeto avaliou 30 de 36 diagnósticos como o gabarito lendo esses relatórios",
+   "novo": "um analista de QA de fora do projeto tomou a decisão apropriada (aceitar o diagnóstico certo, recusar o errado) em 30 de 36 relatórios lendo esses relatórios",
+   "motivo": "O resumo dizia avaliou como o gabarito; o corpo diz decisão apropriada em 30 de 36. Mesma medida, termo único.",
+   "fonte": "leitura_revisao_v3.md, tabela tb_f4_revisao_v3_resumo (30 de 36 apropriadas)"
+  },
+  {
+   "id": "A039",
+   "veredito": "aparente",
+   "linha": 67,
+   "atual": "a QA analyst from outside the project rated 30 of 36 diagnoses in agreement with the answer key while reading these reports",
+   "novo": "a QA analyst from outside the project made the appropriate decision (accepting a correct diagnosis, rejecting a wrong one) in 30 of 36 reports while reading them",
+   "motivo": "Mesmo ajuste, no abstract.",
+   "fonte": "leitura_revisao_v3.md, tabela tb_f4_revisao_v3_resumo"
+  },
+  {
+   "id": "A040",
+   "veredito": "aparente",
+   "linha": 1038,
+   "atual": "Com os 20 casos dessas duas corridas, a lista do hub passa a 190 casos, o número que as capturas a seguir mostram.",
+   "novo": "Com os 20 diagnósticos dessas duas corridas, a lista do hub passa a 190 entradas, uma por diagnóstico, o número que as capturas a seguir mostram.",
+   "motivo": "O hub conta cada diagnóstico como uma entrada da lista: 170 diagnósticos de 83 casos distintos, mais 20; o texto usava casos para as duas coisas.",
+   "fonte": "hub.json, total (casos 170, casos_distintos 83) e botao_do_hub.json"
+  },
+  {
+   "id": "A040",
+   "veredito": "procede",
+   "linha": 1038,
+   "atual": "e ao botão que roda os dez cenários (seção 5.8).",
+   "novo": "e ao botão que roda os dez cenários ou erros sorteados de uma coletânea de 64 cartas (seção 5.8).",
+   "motivo": "Desde 27/11/2026 o botão também roda a coletânea; o documento não a cita.",
+   "fonte": "README.md, 'Erros sorteados, para quem quer ver o agente sem roteiro'"
+  },
+  {
+   "id": "A041",
+   "veredito": "aparente",
+   "linha": 1076,
+   "atual": "A lista traz 190 casos de 6 corridas: os 170 das quatro corridas de medida e os 20 das duas corridas lançadas pelo botão",
+   "novo": "A lista traz 190 entradas, uma por diagnóstico, de 6 corridas: os 170 das quatro corridas de medida (de 83 casos distintos) e os 20 das duas corridas lançadas pelo botão",
+   "motivo": "Termo único: entrada igual a diagnóstico; os 83 casos distintos ficam ditos ao lado dos 170.",
+   "fonte": "hub.json, total e corridas; botao_do_hub.json"
+  },
+  {
+   "id": "A042",
+   "veredito": "aparente",
+   "linha": 1161,
+   "atual": "o rótulo foi o mesmo em 28 de 37. No fixture, que serve de controle, a causa não mudou em nenhum dos 37 casos; na tela mudou em 7",
+   "novo": "o rótulo foi o mesmo na tela e no fixture em 28 de 37. Da corrida 18c para a 18d, no fixture, que serve de controle, a causa não mudou em nenhum dos 37 casos; na tela mudou em 7",
+   "motivo": "Os dois números têm bases diferentes: 28 de 37 compara tela com fixture na mesma corrida; 7 compara a tela da 18c com a da 18d.",
+   "fonte": "tela_v4.md e fase-4-relatorio.md §6 (o fixture é o controle: da 18c para a 18d a causa mudou em 0 no fixture e em 7 na tela)"
+  },
+  {
+   "id": "A045",
+   "veredito": "real",
+   "linha": 1282,
+   "atual": "o relógio marcou 70,0 s, porque a carga do modelo na primeira chamada, de 8,5 s, não entra na estimativa",
+   "novo": "o relógio marcou 70,0 s: 8,5 s de carga do modelo na primeira chamada, que a estimativa não inclui, e mais 2,1 s que o Ollama não registra",
+   "motivo": "59,4 s medidos mais 8,5 s de carga dão 67,9 s; os 2,1 s que faltam até 70,0 s estavam sem explicação.",
+   "fonte": "fumaca_progresso.json, medidas[0].medido (total_s 67,948; carga_s 8,478; decorrido_s 70,037)"
+  },
+  {
+   "id": "A046",
+   "veredito": "aparente",
+   "linha": 1324,
+   "atual": "e o que a rodada completa da corrida 28b mostra dos cenários que ela deixaria de fora.",
+   "novo": "e o que a rodada completa da corrida 28b mostra dos cenários que ela deixaria de fora. O veredito \"roda tudo\" vem de arquivo fora do mapa; \"seleção parcial\" é a escolha pelo mapa, e no par de 03/11/2026 o mapa alcançou os dez cenários, de modo que a seleção coincidiu com a rodada completa.",
+   "motivo": "O veredito vem de o arquivo estar no mapa, não de quantos cenários saem; faltava dizer isso ao lado da tabela.",
+   "fonte": "impacto_git.py, função veredito, e conferencia_git.json (par 4f3b3e26 e 633ebb27)"
+  },
+  {
+   "id": "A048",
+   "veredito": "aparente",
+   "linha": 1363,
+   "atual": "a leitura afirma que o agente reparou mais rápido que as pessoas",
+   "novo": "a leitura afirma que o agente reparou mais rápido que as pessoas nos quatro cenários de localizador e diagnosticou mais rápido nos seis de contrato, onde nada é consertado",
+   "motivo": "O relógio de contrato vai até o diagnóstico entregue; a frase de resultado dizia reparou nos dez.",
+   "fonte": "seção 5.7 e Glossário (MTTR no contrato vai da detecção ao diagnóstico conferido); medicao.json, tempo.por_tipo"
+  },
+  {
+   "id": "A048",
+   "veredito": "aparente",
+   "linha": 55,
+   "atual": "o agente reparou mais rápido que três integrantes do grupo nos dez, com tempo médio de reparo de 66,3 s",
+   "novo": "o agente reparou (nos quatro cenários de localizador) ou diagnosticou (nos seis de contrato) mais rápido que três integrantes do grupo nos dez, com tempo médio de reparo de 66,3 s",
+   "motivo": "Mesmo ajuste no resumo.",
+   "fonte": "medicao.json, tempo.por_tipo"
+  },
+  {
+   "id": "A048",
+   "veredito": "aparente",
+   "linha": 1568,
+   "atual": "nos dez cenários medidos o agente reparou mais rápido que as pessoas, com MTTR médio de 66,3 s",
+   "novo": "nos dez cenários medidos o agente reparou, nos quatro de localizador, ou diagnosticou, nos seis de contrato, mais rápido que as pessoas, com MTTR médio de 66,3 s",
+   "motivo": "Mesmo ajuste na Conclusão.",
+   "fonte": "medicao.json, tempo.por_tipo"
+  },
+  {
+   "id": "A049",
+   "veredito": "real",
+   "linha": 1369,
+   "atual": "No tempo nada muda, e o agente continua mais rápido nos 10 cenários.",
+   "novo": "No tempo o veredito não muda: o agente continua mais rápido nos 10 cenários, com diferença média de 109,3 a 179,7 s conforme a sessão retirada.",
+   "motivo": "Nada muda é falso: a diferença média vai de 109,3 a 179,7 s na tabela; o que não muda é o veredito.",
+   "fonte": "medicao.json, sem_um_integrante (diferenca_media_s 171,09; 179,69; 109,3)"
+  },
+  {
+   "id": "A050",
+   "veredito": "procede",
+   "linha": 1371,
+   "atual": "Nos dez cenários medidos ela se confirmou, com o agente na frente em todos e pela regra fixada antes da medida.",
+   "novo": "Nos dez cenários medidos ela se confirmou, com o agente na frente em todos e pela regra fixada antes da medida, dentro do alcance que a seção 6.9 declara: três estudantes do grupo, dez cenários escolhidos pelo grupo e falhas armadas.",
+   "motivo": "A confirmação precisa vir com o limite na mesma frase.",
+   "fonte": "seção 6.9 do documento (limitações da medida da Fase 5)"
+  },
+  {
+   "id": "A050",
+   "veredito": "real",
+   "linha": 174,
+   "atual": "com fuzzing de mutação de API reservado a fases posteriores como complemento.",
+   "novo": "com fuzzing de mutação de API reservado a fases posteriores como complemento, e comparar o tempo de reparo e o sucesso da tarefa do agente com os de pessoas fazendo à mão os mesmos cenários (linha de base manual).",
+   "motivo": "O quinto objetivo não falava em pessoas, mas a Conclusão e a 6.9 o dão por cumprido pela comparação com a linha de base manual.",
+   "fonte": "seções 6.8 e 7 do documento (quinto objetivo cumprido na Fase 5); fase-5-relatorio.md"
+  },
+  {
+   "id": "A052",
+   "veredito": "aparente",
+   "linha": 1455,
+   "atual": "Acerto nos 36 casos: de 19,4% a 69,4% no qwen2.5-coder:3b e de 66,7% a 77,8% no qwen2.5:7b",
+   "novo": "Acerto nos 36 casos de avaliação: de 19,4% a 69,4% no qwen2.5-coder:3b e de 66,7% a 77,8% no qwen2.5:7b (nos 90 casos da seção 6.3.1: de 23,3% a 63,3% e de 57,8% a 70,0%)",
+   "motivo": "A linha usa os 36 casos de avaliação; a tabela da 6.3.1 usa os 90. Os 66,7% são do qwen2.5:7b nos 36.",
+   "fonte": "comparacao_fases.json, por_modelo, nos_36_avaliacao e nos_90 (2B_A0 e 2B_A2)"
+  },
+  {
+   "id": "A053",
+   "veredito": "aparente",
+   "linha": 1464,
+   "atual": "Mediana de 0,639 s só em código e de 67,6 s com o diagnóstico no meio",
+   "novo": "Mediana de 0,639 s nas 160 execuções de cura só em código e de 67,6 s nos quatro cenários de localizador com o diagnóstico no meio",
+   "motivo": "Os dois números vêm de conjuntos diferentes; a célula passa a dizer qual é cada um.",
+   "fonte": "fase-4-relatorio.md §8 (tb_f4_cenarios_por_tipo, localizador, mediana 67,6) e §6 (corrida 19, mediana 0,639)"
+  },
+  {
+   "id": "A054",
+   "veredito": "aparente",
+   "linha": 1480,
+   "atual": "chegou, lendo a biblioteca original, a 75,0% de acerto (intervalo de confiança de 95% de 58,9 a 86,2) e 79,6% de acurácia balanceada nos 36 casos de avaliação na ponte de versão 0.34.4",
+   "novo": "acertou 31 dos 36 casos de avaliação (86,1%) com a biblioteca de produção, na corrida 22, e 25 dos 36 casos inéditos (69,4%), na corrida 24; lendo só a biblioteca original, na repetição de controle em outra versão do runtime (ponte de versão 0.34.4), chegou a 75,0% de acerto (intervalo de confiança de 95% de 58,9 a 86,2) e 79,6% de acurácia balanceada nos 36 casos de avaliação",
+   "motivo": "O 75,0% é a ponte de versão com a biblioteca original, não o agente entregue; a resposta passa a trazer os números do agente em produção.",
+   "fonte": "fase-4-relatorio.md §7 (corrida 22: 31 de 36; corrida 24: 25 de 36) e roadmap.md §2.3 (ponte 0.34.4)"
+  },
+  {
+   "id": "A054",
+   "veredito": "aparente",
+   "linha": 186,
+   "atual": "e o diagnóstico de causa raiz com o modelo escolhido, lendo a biblioteca original, alcançou 75,0% de acerto nos 36 casos de avaliação numa repetição de controle em outra versão do runtime (ponte de versão 0.34.4)",
+   "novo": "e o diagnóstico de causa raiz com o modelo escolhido alcançou 31 de 36 casos de avaliação (86,1%) e 25 de 36 casos inéditos (69,4%) com a biblioteca de produção, e 75,0% nos 36 casos de avaliação lendo a biblioteca original, numa repetição de controle em outra versão do runtime (ponte de versão 0.34.4)",
+   "motivo": "Mesma troca na Justificativa: o número do agente entregue vem primeiro; a ponte fica como controle.",
+   "fonte": "fase-4-relatorio.md §7; roadmap.md §2.3"
+  },
+  {
+   "id": "A056",
+   "veredito": "aparente",
+   "linha": 1486,
+   "atual": "o carimbo de conflito do relatório por caso, que acende",
+   "novo": "o carimbo de conflito do relatório por caso, a mesma divergência da seção 6.7.3, que acende",
+   "motivo": "O carimbo e a divergência da tabela da 6.7.3 são o mesmo sinal; faltava ligar os dois nomes.",
+   "fonte": "decisoes.md decisão 88; fase-4-relatorio.md §9.1 (bloco tb_f4_trilha_sinais)"
+  },
+  {
+   "id": "A058",
+   "veredito": "procede",
+   "linha": 1500,
+   "atual": "curou todas as quebras armadas (seção 6.7)",
+   "novo": "curou todas as quebras armadas (seção 6.7), ordem de grandeza que a literatura relata para a cura sem modelo (Joseph, 2026: 31 de 31 testes, em menos de 1 s; Stocco, Yandrapally e Mesbah, 2018: 81% das quebras no reparo visual), com a ressalva de que aqui as quebras são armadas pelo grupo",
+   "motivo": "A literatura de 4.2.1 só entrava na primeira parte da pergunta; a cura e o MTTR ficavam sem comparação.",
+   "fonte": "seção 4.2.1 do documento (Joseph, 2026; Stocco et al., 2018), já nas Referências"
+  },
+  {
+   "id": "A059",
+   "veredito": "procede",
+   "linha": 1528,
+   "atual": "- a falha é armada, não ocorrida, dos dois lados, e os dez cenários foram escolhidos pelo grupo: os seis de contrato estão numa página só, e quatro deles no mesmo campo",
+   "novo": "- a falha é armada, não ocorrida, dos dois lados, e os dez cenários foram escolhidos pelo grupo: os seis de contrato estão numa página só, e quatro deles no mesmo campo\n- o agente foi ensaiado nesses mesmos dez cenários antes da medida (corridas 21 a 21d, seção 6.7.1), e a cura do login foi consertada depois da primeira; cada pessoa fez cada cenário uma vez, depois de um treino sem cronômetro em outros exercícios",
+   "motivo": "A medida do agente vem de cenários em que ele já tinha sido ensaiado e consertado; a ameaça não estava na lista.",
+   "fonte": "roadmap.md §2.13 e §2.14 (corridas 21 e 21b) e seção 5.7 do documento (treino fora dos dez cenários)"
+  },
+  {
+   "id": "A060",
+   "veredito": "aparente",
+   "linha": 311,
+   "atual": "os três participantes são estudantes do próprio grupo, que construiu as aplicações-alvo, e três pessoas",
+   "novo": "os três participantes são estudantes do próprio grupo, que construiu as aplicações-alvo, embora nenhum dos três conheça o código delas (seção 6.9), e três pessoas",
+   "motivo": "O grupo fez as aplicações, mas os três que entram na leitura não leram o código; as duas coisas estão certas.",
+   "fonte": "seção 5.7 e seção 6.9 do documento (perfil dos participantes)"
+  },
+  {
+   "id": "A062",
+   "veredito": "procede",
+   "linha": 1568,
+   "atual": "a cura resolveu as 160 quebras armadas sem modelo e os 4 cenários",
+   "novo": "a cura resolveu as 160 execuções de 16 quebras armadas sem modelo, porque a cura é feita em código e o modelo entra só no diagnóstico da causa, e os 4 cenários",
+   "motivo": "A cura ficou em código e o modelo diagnostica; a Conclusão deve dizer isso e que são 160 execuções de 16 quebras.",
+   "fonte": "fase-4-relatorio.md §6 (corrida 19) e conclusão do documento (modelo diagnostica antes de curar)"
+  },
+  {
+   "id": "A062",
+   "veredito": "aparente",
+   "linha": 1568,
+   "atual": "o quarto (interceptação, cura e diagnóstico ao vivo) está cumprido:",
+   "novo": "o quarto (interceptação, cura e diagnóstico ao vivo) está cumprido, com as ressalvas da seção 6.9 (quebras armadas pelo grupo e uma repetição do ensaio dos dez cenários por corrida):",
+   "motivo": "A 6.9 chama a terceira parte da pergunta de resposta parcial; a Conclusão dizia cumprido sem ressalva.",
+   "fonte": "seção 6.9 do documento; fase-4-relatorio.md §8"
+  },
+  {
+   "id": "A063",
+   "veredito": "procede",
+   "linha": 1576,
+   "atual": "As contribuições são de método e de artefato.",
+   "novo": "Em resposta à pergunta de pesquisa da seção 1.2, nas três partes: um modelo pequeno, quantizado e em CPU acerta a causa raiz com frequência útil, com limites (o qwen2.5:7b com a biblioteca de produção acertou 31 de 36 casos de avaliação e 25 de 36 casos inéditos); o agente sabe só em parte quando não sabe, porque a probabilidade do rótulo serve de triagem e não de barreira (na sonda, 23 dos 46 erros tinham probabilidade acima de 0,85); e a cura e o diagnóstico ao vivo funcionam na tela, com resposta parcial, porque a cura foi medida em quebras armadas pelo grupo (seção 6.9).\n\nAs contribuições são de método e de artefato.",
+   "motivo": "A Conclusão não responde às três partes da pergunta; a resposta estava só na 6.9.",
+   "fonte": "fase-4-relatorio.md §7 (corridas 22 e 24); pre-fase-4-relatorio.md §4.2 (23 dos 46 erros com probabilidade acima de 0,85)"
+  },
+  {
+   "id": "A063",
+   "veredito": "procede",
+   "linha": 1576,
+   "atual": "e regras de leitura pré-registradas para cada corrida.",
+   "novo": "e regras de leitura fixadas antes de cada corrida, com duas exceções declaradas na seção 6.7.1: a regra R1 rodou mais larga que o texto do plano, e a regra R2 passou a ser lida de outro modo depois da corrida 18c e antes da 18d.",
+   "motivo": "A contribuição dizia pré-registradas sem as duas exceções que o próprio texto declara.",
+   "fonte": "decisoes.md decisões 82, 97 e 98; roadmap.md §2.16 e §2.19"
+  },
+  {
+   "id": "A063",
+   "veredito": "procede",
+   "linha": 1576,
+   "atual": "De artefato: o repositório público com as duas aplicações-alvo",
+   "novo": "De artefato: o repositório público (github.com/EricDerre/TCC, sob licença MIT) com as duas aplicações-alvo",
+   "motivo": "O endereço só aparecia no Apêndice B; a licença MIT só na Justificativa.",
+   "fonte": "README.md (endereço do repositório e seção Licença)"
+  },
+  {
+   "id": "A064",
+   "veredito": "procede",
+   "linha": 1586,
+   "atual": "e nos quatro cenários de localizador da Fase 5 levou de 39,0 a 65,4 s em média.",
+   "novo": "e nos quatro cenários de localizador da Fase 5 levou 56,4 s em média, de 39,0 a 65,4 s conforme o cenário (seção 6.8.1 e Apêndice D).",
+   "motivo": "O 39,0 a 65,4 só estava no Apêndice D; a média de 56,4 s está na tabela da 6.8.1.",
+   "fonte": "fase-5-relatorio.md §4 (agente, localizador 56,4; por cenário 39,0 e 65,4)"
+  },
+  {
+   "id": "A064",
+   "veredito": "procede",
+   "linha": 1586,
+   "atual": "e várias diferenças não se separam do acaso.",
+   "novo": "e várias diferenças não se separam do acaso; a regra R2, que compara a tela ao caso escrito, só fechou na corrida 18d, no limite exato e pela leitura revista depois da 18c.",
+   "motivo": "A regra R2 revista não estava entre as limitações principais da Conclusão.",
+   "fonte": "decisoes.md decisões 82, 97 e 98; roadmap.md §2.16 e §2.19"
+  },
+  {
+   "id": "A064",
+   "veredito": "procede",
+   "linha": 1586,
+   "atual": "e o veredito do sucesso da tarefa depende da sessão de um deles.",
+   "novo": "e o veredito do sucesso da tarefa depende da sessão de um deles, a de quem já tinha lido a lista dos cenários e não fez o treino de seletor.",
+   "motivo": "A sessão fora do protocolo estava só na 6.9.",
+   "fonte": "seção 6.9 do documento; manual.json, por_integrante"
+  },
+  {
+   "id": "A038",
+   "veredito": "aparente",
+   "linha": 1568,
+   "atual": "com a regra que compara os dois lados cumprida no limite exato",
+   "novo": "com a regra que compara os dois lados cumprida no limite exato apenas pela leitura revista depois da corrida 18c (pela soma dos dois lados, a conta anterior, não foi cumprida em nenhuma corrida)",
+   "motivo": "A Conclusão dava a regra como cumprida sem dizer que a leitura mudou.",
+   "fonte": "roadmap.md §2.16 e §2.19; decisoes.md decisão 98"
+  },
+  {
+   "id": "A067",
+   "veredito": "procede",
+   "linha": 584,
+   "atual": "as corridas que valem como medida neste trabalho continuam sendo lançadas à parte, pela linha de comando, nas condições de cada fase",
+   "novo": "as corridas que valem como medida neste trabalho continuam sendo lançadas à parte, pela linha de comando, nas condições de cada fase. O mesmo botão oferece também erros sorteados de uma coletânea de 64 cartas, com 58 erros já provados nas corridas (42 de contrato da API e 16 quebras de localizador do site) e 6 cartas sem erro, em que o certo é não acusar nada: o sorteio parte de um número dito por quem assiste e é gravado antes de o primeiro erro ser ligado, e a rodada também é uso do produto, e não medida",
+   "motivo": "A coletânea que o hub oferece à banca não aparece no documento; uma frase na 5.8 evita surpresa na defesa.",
+   "fonte": "README.md, 'Erros sorteados, para quem quer ver o agente sem roteiro'"
+  },
+  {
+   "id": "A044",
+   "veredito": "procede",
+   "linha": 1278,
+   "atual": "Na curadoria, o analista de QA aprovou 13 como estavam e reescreveu 26",
+   "novo": "Na curadoria, o analista de QA aprovou 13 como estavam e reescreveu 26; em seguida o agente de apoio fez 77 trocas em 26 dessas leituras, onde havia fato errado ou formato quebrado, e com elas as 39 passam nos filtros (como o analista as salvou, passariam 26). Os relatórios citam só o título e o caminho da leitura, de modo que a curadoria não muda o que o analista leu nos 36 relatórios",
+   "motivo": "O agente de IA mexeu na curadoria (77 trocas em 26 leituras) e isso não estava declarado; a 5.9 também não o listava.",
+   "fonte": "roadmap.md §4.8 (curadoria das leituras) e decisoes.md decisão 115"
+  },
+  {
+   "id": "E07",
+   "veredito": "procede",
+   "linha": 618,
+   "atual": "Ele também tomou parte em três pontos da avaliação",
+   "novo": "Ele também tomou parte em cinco pontos da avaliação",
+   "motivo": "A 5.9 listava três participações do agente de apoio; há duas outras em algo que foi medido.",
+   "fonte": "decisoes.md decisões 53 e 115; seção 5.4 do documento"
+  },
+  {
+   "id": "E07",
+   "veredito": "procede",
+   "linha": 618,
+   "atual": "(seção 6.7.2); e escreveu o parecer prévio sobre os relatórios da corrida 22, a leitura da trilha contra os erros reais (seção 6.7.3).",
+   "novo": "(seção 6.7.2); escreveu o parecer prévio sobre os relatórios da corrida 22, a leitura da trilha contra os erros reais (seção 6.7.3); deu a primeira passada nos vereditos das edições da biblioteca da Fase 3, ratificada por um revisor do grupo (seção 5.4); e fez 77 trocas, de fato errado ou formato quebrado, em 26 das 39 leituras curadas pelo analista de QA (seção 6.7.5).",
+   "motivo": "As duas participações novas: primeira passada da revisão das edições (já dita na 5.4) e consertos da curadoria (dito só agora na 6.7.5).",
+   "fonte": "decisoes.md decisões 53 e 115; roadmap.md §4.8"
+  },
+  {
+   "id": "A066",
+   "veredito": "aparente",
+   "linha": 460,
+   "atual": "separa acertos de erros com área sob a curva ROC (AUROC) de 0,78",
+   "novo": "separa acertos de erros com área sob a curva ROC (AUROC) de 0,78, e de 0,765 só pelo primeiro token do rótulo, que é o que a Fase 4 lê",
+   "motivo": "Duas medidas certas: a conjunta (0,783) e a do primeiro token (0,765); o agente lê o primeiro token.",
+   "fonte": "pre-fase-4-relatorio.md §4.2, tb_conf_resumo (conjunta 0,783; primeiro token 0,765)"
+  },
+  {
+   "id": "A066",
+   "veredito": "aparente",
+   "linha": 1482,
+   "atual": "separa acertos de erros com AUROC de 0,78 na sonda de confiança",
+   "novo": "separa acertos de erros com AUROC de 0,78 na sonda de confiança (0,765 só pelo primeiro token do rótulo, que é o que o selo da Fase 4 lê)",
+   "motivo": "Mesmo ajuste na Discussão.",
+   "fonte": "pre-fase-4-relatorio.md §4.2, tb_conf_resumo"
+  },
+  {
+   "id": "E01",
+   "veredito": "procede",
+   "linha": 55,
+   "atual": "a cura de seletor resolveu as 160 quebras de localizador armadas",
+   "novo": "a cura de seletor resolveu as 160 execuções de 16 quebras de localizador armadas (quatro roteiros, quatro modos, duas formas de armar e cinco repetições)",
+   "motivo": "São 160 execuções de 16 quebras distintas: 4 roteiros x 4 modos = 16; x 2 formas x 5 repetições = 160.",
+   "fonte": "fase-4-relatorio.md §6 (corrida 19: 160 execuções; 16 de 16 células)"
+  },
+  {
+   "id": "E01",
+   "veredito": "procede",
+   "linha": 67,
+   "atual": "locator healing resolved all 160 armed locator breakages",
+   "novo": "locator healing resolved all 160 runs of 16 armed locator breakages (four scripts, four modes, two ways of arming, five repetitions)",
+   "motivo": "Mesmo ajuste no abstract.",
+   "fonte": "fase-4-relatorio.md §6"
+  },
+  {
+   "id": "E01",
+   "veredito": "procede",
+   "linha": 186,
+   "atual": "a cura de seletor curou todas as 160 quebras de localizador armadas na corrida 19",
+   "novo": "a cura de seletor curou todas as 160 execuções de 16 quebras de localizador armadas na corrida 19",
+   "motivo": "Mesmo ajuste na Justificativa (seção 3).",
+   "fonte": "fase-4-relatorio.md §6"
+  },
+  {
+   "id": "E01",
+   "veredito": "procede",
+   "linha": 952,
+   "atual": "A cura de seletor, só em código, curou as 160 quebras armadas na corrida 19",
+   "novo": "A cura de seletor, só em código, curou as 160 execuções de 16 quebras armadas na corrida 19",
+   "motivo": "Mesmo ajuste na seção 6.7.",
+   "fonte": "fase-4-relatorio.md §6"
+  },
+  {
+   "id": "E01",
+   "veredito": "procede",
+   "linha": 1257,
+   "atual": "| 160 de 160 sem modelo; 4 de 4 com o modelo no meio |",
+   "novo": "| 160 de 160 execuções (16 quebras) sem modelo; 4 de 4 com o modelo no meio |",
+   "motivo": "Mesmo ajuste na tabela das regras.",
+   "fonte": "fase-4-relatorio.md §10 (regra R3)"
+  },
+  {
+   "id": "E04",
+   "veredito": "procede",
+   "linha": 842,
+   "atual": "Limitações declaradas: um doador e dois leitores da família Qwen2.5",
+   "novo": "Na mesma fase, o recuperador foi comparado, sem modelo, com o embedding denso e com a busca híbrida, nos 90 casos com a biblioteca original: o verbete certo ficou entre os três primeiros em 80,0% dos casos com o BM25 e os sinais em código, 35,6% com o embedding (11,1% com o texto corrido do caso) e 60,0% com o híbrido; nos 36 inéditos, 69,4% contra 44,4% e 55,6%. A busca híbrida, adotada antes pela literatura, saiu do desenho, e ficou o BM25 com sinais em código; a classe de tradução segue a mais fraca nos três métodos.\n\nLimitações declaradas: um doador e dois leitores da família Qwen2.5",
+   "motivo": "O documento só diz que a busca híbrida foi descartada; o experimento e os números não aparecem em nenhum lugar.",
+   "fonte": "roadmap.md §2.2 (recuperador, corrida 9) e achados-dos-modelos.md §4.39"
+  }
+ ]
+}

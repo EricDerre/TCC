@@ -61,7 +61,12 @@ ENTRADA = RAIZ / "Documentacao" / "TCC - ABNT 14724 - V1.md"
 MOLDE = RAIZ / "Documentacao" / "memorial" / "4-projeto-de-pesquisa-abnt" / "Template_TCC_ABNT.docx"
 FONTE = '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>'
 LARGURA_TEXTO = 9071  # A4 (11906) menos as margens de 3 cm (1701) e 2 cm (1134), em twips
-PAGINA = '<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1701" w:right="1134" w:bottom="1134" w:left="1701" w:header="720" w:footer="720" w:gutter="0"/>'
+# ! Alteração de IA - Revisar: (30/11/2026) a distância do cabeçalho passa de 720 para 1134 twips (de 1,27 cm para 2 cm), e a
+# frase da fonte de figura e de tabela sem fonte declarada vira uma constante, "elaborado pelos próprios autores".
+# ! Motivo: a NBR 14724 de 2024 pede o número da página a 2 cm da borda superior (seção 5.3) e a fonte da ilustração do
+# próprio autor dita como tal (seções 5.8 e 5.9); a medida no PDF da versão 7 deu o número a 1,22 cm do topo (decisão 201).
+PAGINA = '<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1701" w:right="1134" w:bottom="1134" w:left="1701" w:header="1134" w:footer="720" w:gutter="0"/>'
+FONTE_PROPRIA = "Fonte: elaborado pelos próprios autores."
 PRE_TEXTUAIS = {"DEDICATÓRIA", "AGRADECIMENTOS", "RESUMO", "ABSTRACT", "LISTA DE FIGURAS", "LISTA DE TABELAS",
                 "LISTA DE ABREVIATURAS E SIGLAS", "SUMÁRIO"}
 POS_TEXTUAIS_PREFIXOS = ("REFERÊNCIAS", "GLOSSÁRIO", "APÊNDICE", "ANEXO")
@@ -433,7 +438,7 @@ def corpo_da_secao(sec: Secao, doc: Documento, entrada: Path, *, referencias: bo
             legenda = run("Tabela ", sz=24) + campo_simples("SEQ Tabela \\* ARABIC", str(numero)) + run(f" – {titulo}", sz=24)
             xml += par(legenda, jc="center", before=240, after=120, keep_next=True)
             xml += tabela(corpo)
-            xml += par(runs_inline(fonte or "Fonte: elaborado pelos autores.", sz=20), jc="left", before=60, after=240, line=240)
+            xml += par(runs_inline(fonte or FONTE_PROPRIA, sz=20), jc="left", before=60, after=240, line=240)
         elif tipo == "figura":
             _, legenda, caminho, fonte = bloco
             arquivo = (entrada.parent / caminho).resolve()
@@ -446,7 +451,7 @@ def corpo_da_secao(sec: Secao, doc: Documento, entrada: Path, *, referencias: bo
             titulo = run("Figura ", sz=24) + campo_simples("SEQ Figura \\* ARABIC", str(numero)) + run(f" – {legenda}", sz=24)
             xml += par(titulo, jc="center", before=240, after=120, keep_next=True)
             xml += par(desenho(fig), jc="center", after=120, line=240, keep_next=True)
-            xml += par(runs_inline(fonte or "Fonte: elaborado pelos autores.", sz=20), jc="left", before=60, after=240, line=240)
+            xml += par(runs_inline(fonte or FONTE_PROPRIA, sz=20), jc="left", before=60, after=240, line=240)
     return xml
 
 

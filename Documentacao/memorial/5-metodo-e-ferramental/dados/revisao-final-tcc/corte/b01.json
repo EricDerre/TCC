@@ -1,0 +1,84 @@
+{
+ "_tag": "! Alteração de IA - Revisar: relatório do corte do bloco b01: o que mudou, os números retirados com o motivo, as tabelas e figuras que mudaram de lugar e as dúvidas (revisão final do documento do TCC, 30/11 e 01/12/2026).",
+ "_motivo": "! Motivo: a revisão final do documento do TCC (decisões 198 a 205) cita cada número pelo arquivo de origem; o arquivo foi copiado da pasta de trabalho para o Memorial, sem mudar o conteúdo.",
+ "bloco": "b01",
+ "o_que_mudou": [
+  "Seção 1: entrou uma frase de abertura antes da 1.1.",
+  "Seção 1.1: a delimitação foi dividida em três parágrafos curtos (escopo, as duas famílias de falha, o que fica com o desenvolvedor), em registro impessoal; os parágrafos de contexto ficaram quase iguais, com todas as chamadas de citação.",
+  "Seção 1.2: a pergunta de pesquisa ficou letra por letra, como frase própria depois da frase de chamada; as três partes viraram uma lista, com as fases entre parênteses e remissão à seção 5.1.",
+  "Seção 1.3: reescrita para a estrutura nova (6.9 com a 6.9.3 de limitações, sete apêndices A a G), em frases curtas; saiu a menção ao Memorial e aos relatórios gerados por script.",
+  "Seção 2: entrou uma frase de abertura; objetivo geral e objetivos específicos sem mudança.",
+  "Seção 3: frases quebradas; a lista de resultados virou remissão às seções 6.7 e 6.8; os tempos da Fase 5 saíram do parágrafo dos ODS; a explicação de copiloto ficou numa frase, remetendo à 1.1."
+ ],
+ "numeros_retirados": [
+  {
+   "numero": "160",
+   "motivo": "repetido na seção 6 (cura de seletor, 160 execuções de 16 quebras, seção 6.7); a Justificativa não é lugar de resultado",
+   "secao": "3"
+  },
+  {
+   "numero": "16",
+   "motivo": "repetido na seção 6 (as 16 quebras de localizador, seção 6.7)",
+   "secao": "3"
+  },
+  {
+   "numero": "19",
+   "motivo": "número de corrida; repetido na seção 6 e no Apêndice C",
+   "secao": "3"
+  },
+  {
+   "numero": "0,639",
+   "motivo": "repetido na seção 6 (tempo de reparo mediano da cura, seção 6.7)",
+   "secao": "3"
+  },
+  {
+   "numero": "31 de 36",
+   "motivo": "repetido na seção 6 (diagnóstico com a biblioteca de produção, seção 6.7)",
+   "secao": "3"
+  },
+  {
+   "numero": "86,1%",
+   "motivo": "repetido na seção 6 (seção 6.7)",
+   "secao": "3"
+  },
+  {
+   "numero": "25 de 36",
+   "motivo": "repetido na seção 6 (casos inéditos, seção 6.7)",
+   "secao": "3"
+  },
+  {
+   "numero": "69,4%",
+   "motivo": "repetido na seção 6 (seção 6.7)",
+   "secao": "3"
+  },
+  {
+   "numero": "75,0%",
+   "motivo": "repetido na seção 6 (biblioteca original na ponte de versão do runtime, seção 6.7)",
+   "secao": "3"
+  },
+  {
+   "numero": "36",
+   "motivo": "repetido na seção 6 (os 36 casos de avaliação)",
+   "secao": "3"
+  },
+  {
+   "numero": "66,3",
+   "motivo": "repetido na seção 6 (tempo de reparo do agente na Fase 5, seção 6.8); no parágrafo dos ODS ficou só que o agente reparou mais rápido",
+   "secao": "3"
+  },
+  {
+   "numero": "219,7",
+   "motivo": "repetido na seção 6 (tempo de reparo das pessoas na Fase 5, seção 6.8)",
+   "secao": "3"
+  }
+ ],
+ "citacoes_retiradas": [],
+ "figuras_e_tabelas_retiradas": [],
+ "limitacoes_retiradas": [],
+ "titulos_mudados": [],
+ "duvidas": [
+  "Na seção 1.1, a página solta \"(p. 10)\" depois de \"oito aplicações web\" ficou como estava, porque as orientações pedem não mudar a forma das chamadas; um leitor sugeriu juntá-la à chamada.",
+  "Os leitores apontaram que o segundo objetivo específico fixa a família Qwen2.5 e cita o fuzzing de mutação de forma desatualizada; não foi mexido, porque os objetivos ficam letra por letra.",
+  "Na seção 1.2, \"na tela de verdade\" passou a \"na tela real\" (apontado como coloquial); a redação fixa exigida, a partir de \"com o tempo de reparo medido\", ficou letra por letra."
+ ]
+}

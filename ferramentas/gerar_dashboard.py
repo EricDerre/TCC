@@ -1301,6 +1301,31 @@ def contexto_instalador() -> dict:
     return {"instalador_matriz": ler_json_ou_nada(MATRIZ_DO_INSTALADOR)}
 
 
+# ! Alteração de IA - Revisar: (01/12/2026) o contexto da aba "revisao", lido por painel_topicos.secao_revisao_final: as medidas da versão 7 e da versão 8 do documento do TCC
+# (`medidas-v7.json` e `medidas-v8.json`, gravados por `ferramentas/revisao_final_tcc.py`), as notas dos leitores (`painel-consolidado.json`) e o limiar da frase longa, lido do
+# texto do medidor (o valor padrão de `--frase-longa`), e não importando o módulo, como as constantes da Fase 5.
+# ! Motivo: a revisão final (decisões 198 a 207) só existia no registro em Markdown e nos JSON da pasta dela, e a regra do projeto pede uma aba para toda análise nova. Os arquivos de
+# medidas não guardam o limiar com que foram medidos; sem ler o medidor, o cartão "Frases de 40 palavras ou mais" teria o número digitado à mão. O arquivo que falta ou que está pela
+# metade vira None, e a aba mostra o aviso, em vez de derrubar a geração do painel inteiro.
+REVISAO_FINAL = MEMORIAL / "5-metodo-e-ferramental" / "dados" / "revisao-final-tcc"
+MEDIDOR_DA_REVISAO = RAIZ / "ferramentas" / "revisao_final_tcc.py"
+
+
+def limiar_da_frase_longa(texto: str) -> int | None:
+    """O valor padrão de `--frase-longa` no texto do medidor, ou None quando a linha do argparse não é achada."""
+    m = re.search(r'add_argument\(\s*"--frase-longa"[^)]*?\bdefault\s*=\s*(\d+)', texto)
+    return int(m.group(1)) if m else None
+
+
+def contexto_revisao_final() -> dict:
+    try:
+        medidor = MEDIDOR_DA_REVISAO.read_text(encoding="utf-8")
+    except OSError:
+        medidor = ""
+    return {"revisao_v7": ler_json_ou_nada(REVISAO_FINAL / "medidas-v7.json"), "revisao_v8": ler_json_ou_nada(REVISAO_FINAL / "medidas-v8.json"),
+            "revisao_leitores": ler_json_ou_nada(REVISAO_FINAL / "painel-consolidado.json"), "revisao_frase_longa": limiar_da_frase_longa(medidor)}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--saida", default=str(SAIDA_PADRAO))
@@ -1347,6 +1372,9 @@ def main() -> None:
         # ! Alteração de IA - Revisar: (26/11/2026, fechamento da frente do instalador) o contexto da aba "instalador": o `matriz.json` da prova do instalador.
         # ! Motivo: a aba nova lê esse arquivo; o teste das abas usa esta mesma função.
         **contexto_instalador(),
+        # ! Alteração de IA - Revisar: (01/12/2026) o contexto da aba "revisao": as medidas das versões 7 e 8 do documento do TCC, as notas dos leitores e o limiar da frase longa.
+        # ! Motivo: a aba nova lê esses arquivos; o teste das abas usa esta mesma função.
+        **contexto_revisao_final(),
     }
     dados["topicos"], topicos_html = tp.montar(ctx)
     # ! Alteração de IA - Revisar: (05/11/2026) a página montada passa por painel_leituras.aplicar: "Como ler" em cada gráfico e dados em "Mais informações".

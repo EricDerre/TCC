@@ -119,6 +119,17 @@ TERMOS: list[dict] = [
      "explicacao": "A fórmula original foi feita para o inglês. Para o português existe uma adaptação, com outros pesos.",
      "no_projeto": "O projeto usa a fórmula adaptada ao português, com os pesos do NILC-Metrix, e só como alarme: um texto abaixo do corte acende um aviso, mas não é aprovado nem reprovado por esse número.",
      "fontes": ["ref:FLESCH, Rudolph.", "ref:MARTINS, Teresa B. F.", "ref:LEAL, Sidney Evaldo"]},
+    # ! Alteração de IA - Revisar: (01/12/2026) método novo: o painel de leitores, os modelos de linguagem que deram notas ao documento do TCC na revisão final, com as fontes do registro da revisão.
+    # ! Motivo: a aba "revisao" do painel mostra as notas desses leitores, e a regra do painel pede todo método no glossário com o resumo, o que o projeto faz de diferente e a fonte. Os
+    # padrões são só os da revisão ("painel de leitores", "leitor sem contexto", "leitores com contexto"): a palavra "leitor" sozinha aparece em outras abas com outro sentido.
+    {"id": "painel-de-leitores", "termo": "Painel de leitores", "grupo": "metodo", "padroes": [r"painel de leitores", r"leitor(?:es)? (?:sem|com) contexto"],
+     "curto": "Vários modelos de linguagem leem o mesmo texto, cada um sozinho, e dão notas por critérios fixos; um script junta as notas.",
+     "explicacao": "Um avaliador só tende a favorecer o próprio estilo, e o modelo que ajudou a escrever um texto tende a preferir esse texto. Um painel de modelos diferentes, com as notas "
+                   "dadas em separado e juntadas depois, concorda mais com a avaliação de pessoas do que um juiz único.",
+     "no_projeto": "Na revisão final do documento do TCC, os leitores leram a versão 7 bloco a bloco, uns sem o contexto do projeto e outros com ele, e deram notas pela rubrica (propósito, "
+                   "conteúdo e evidência, coesão e coerência, concisão, clareza e convenções). Todos são da mesma família do agente que ajudou a escrever o texto, o que a literatura "
+                   "desaconselha, e a concordância entre eles não foi calculada por kappa nem por alfa de Krippendorff.",
+     "fontes": ["ref:VERGA, Pat", "ref:ZHENG, Lianmin", "ref:PANICKSSERY, Arjun"]},
     {"id": "percentil", "termo": "Percentil 95", "grupo": "metodo", "padroes": [r"percentil 95"],
      "curto": "O valor abaixo do qual ficam 95% das medidas.",
      "explicacao": "Serve de corte: o que passa dele está entre os 5% mais extremos.",

@@ -15,6 +15,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
+# ! Alteração de IA - Revisar: (01/12/2026) importa o Counter, usado no teste da aba "revisao" para contar as datas que sobraram nos parágrafos da versão 8.
+# ! Motivo: o teste confere o texto do cartão das datas contra o campo `datas.lista` de `medidas-v8.json`, contado aqui, e não pelo código da aba.
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -58,6 +61,9 @@ def _ctx() -> dict:
         # ! Alteração de IA - Revisar: (26/11/2026, fechamento da frente do instalador) o contexto de teste passa a levar também o `matriz.json` do instalador, como o `gerar_dashboard.py` leva.
         # ! Motivo: a regra do projeto pede uma aba para toda análise nova, e a matriz de testes do instalador só existia no relatório em Markdown; sem esta linha, o teste de montagem do painel não veria a aba nova.
         **gd.contexto_instalador(),
+        # ! Alteração de IA - Revisar: (01/12/2026) o contexto de teste passa a levar também as medidas e as notas da revisão final do documento do TCC, como o `gerar_dashboard.py` leva.
+        # ! Motivo: a aba nova "revisao" lê os dois arquivos de medidas (versão 7 e versão 8) e o painel consolidado dos leitores; sem esta linha, o teste de montagem do painel não veria a aba.
+        **gd.contexto_revisao_final(),
     }
 
 
@@ -2286,6 +2292,224 @@ class TestesDaAbaDoInstalador(unittest.TestCase):
         pagina = g.anotar("<main>" + tp.secao_instalador(self.matriz)[1] + "</main>", "")
         marcados = {m[0] for m in re.findall(r'<span class="termo" tabindex="0" data-termo="([^"]+)">([^<]*)</span>', pagina)}
         self.assertEqual({"celula-instalador", "niveis-da-prova"} - marcados, set(), "os dois termos novos são marcados na primeira vez em que a aba os usa")
+        self.assertIn("Termos e métodos desta aba", pagina)
+
+
+# ! Alteração de IA - Revisar: (01/12/2026) testes da aba "revisao" (a revisão final do documento do TCC): o lugar dela no NAV, os cartões, a resposta e os dois gráficos conferidos
+# contra `medidas-v7.json`, `medidas-v8.json` e `painel-consolidado.json` lidos aqui, de forma independente do código da aba; medidas de mentira para provar que nenhum número está
+# digitado; o aviso quando falta um arquivo; o texto sem travessão, seta e nome; os nomes dos critérios e da escala de notas iguais aos da rubrica entregue aos leitores; e o método
+# novo no glossário. O limiar da frase longa é lido aqui da assinatura de `revisao_final_tcc.medir`, e não da linha do argparse que o painel lê, para as duas fontes se conferirem.
+# ! Motivo: a revisão final (decisões 198 a 207) só existia no registro em Markdown e nos JSON da pasta dela, e a regra do projeto pede uma aba para toda análise nova. Os testes
+# foram escritos antes da aba e falhavam sem ela.
+REVISAO_FINAL = gd.MEMORIAL / "5-metodo-e-ferramental" / "dados" / "revisao-final-tcc"
+TITULO_DA_REVISAO = "A revisão final deixou o documento mais curto e mais direto?"
+_CARTOES = re.compile(r"<div class='kpi'><span>([^<]*)</span><b[^>]*>([^<]*)</b>")
+
+
+def _milhar(n: int) -> str:
+    return f"{n:,}".replace(",", ".")
+
+
+def _decimal(v: float, casas: int = 1) -> str:
+    return f"{v:.{casas}f}".replace(".", ",")
+
+
+def _medidas_de_teste(blocos: dict, total: tuple, paginas: int | None = None, partes: dict | None = None, datas_em_paragrafo: tuple = ()) -> dict:
+    """Medidas de mentira no formato de `revisao_final_tcc.py`. Cada bloco: (nome, palavras de texto, palavras por frase, frases, frases longas); o total das seções 1 a 7
+    no mesmo formato, sem o nome; o PDF (páginas e página de cada parte) e o padrão de cada data achada em parágrafo."""
+    def medida(palavras, por_frase, frases, longas):
+        return {"palavras_no_texto": palavras, "palavras_por_frase_media": por_frase, "frases": frases, "frases_longas": longas,
+                "frases_longas_pct": round(100 * longas / frases, 1) if frases else 0.0}
+    m = {"blocos": {b: v[0] for b, v in blocos.items()}, "medidas_por_bloco": {b: medida(*v[1:]) for b, v in blocos.items()}, "total": medida(*total),
+         "datas": {"por_tipo_de_linha": {"paragrafo": len(datas_em_paragrafo)},
+                   "lista": [{"linha": i, "bloco": "01", "secao": "1", "tipo": "paragrafo", "padrao": p, "texto": "x", "contexto": "x"} for i, p in enumerate(datas_em_paragrafo)]}}
+    if paginas is not None:
+        m["formato_pdf"] = {"paginas": paginas, "pagina_de_cada_parte": partes or {}}
+    return m
+
+
+class TestesDaAbaDaRevisaoFinal(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import inspect
+        import revisao_final_tcc as rf
+        cls.v7 = json.loads((REVISAO_FINAL / "medidas-v7.json").read_text(encoding="utf-8"))
+        cls.v8 = json.loads((REVISAO_FINAL / "medidas-v8.json").read_text(encoding="utf-8"))
+        cls.leitores = json.loads((REVISAO_FINAL / "painel-consolidado.json").read_text(encoding="utf-8"))
+        cls.limiar = inspect.signature(rf.medir).parameters["frase_longa"].default
+
+    def _aba(self, v7="real", v8="real", leitores="real", limiar="real"):
+        return tp.secao_revisao_final(self.v7 if v7 == "real" else v7, self.v8 if v8 == "real" else v8,
+                                      self.leitores if leitores == "real" else leitores, self.limiar if limiar == "real" else limiar)
+
+    @staticmethod
+    def _paginas_do_texto(m: dict) -> int:
+        partes = m["formato_pdf"]["pagina_de_cada_parte"]
+        return partes["REFERÊNCIAS"] - partes["1 INTRODUÇÃO"]
+
+    def teste_aba_no_grupo_da_pesquisa_e_documentacao_com_os_graficos_registrados(self):
+        grupo = dict(tp.NAV)["Pesquisa e documentação"]
+        self.assertEqual([sid for sid, _, _ in grupo], ["pesquisa", "ferramental", "revisao"])
+        self.assertEqual(grupo[-1][1], "Revisão final do TCC")
+        self.assertEqual(tp.DESENHAR_TOPICOS["revisao"], ["revisaoPalavras", "revisaoFrase"])
+        for f in ("revisaoPalavras", "revisaoFrase", "revisaoBarras"):
+            self.assertIn(f"function {f}(", tp.JS_TOPICOS, f)
+        for g_id in ("g-revisao-palavras", "g-revisao-frase"):
+            self.assertIn(g_id, pl.COMO_LER_GRAFICO)
+            self.assertNotRegex(pl.COMO_LER_GRAFICO[g_id], "[—→↔]")
+        self.assertEqual(pf.abas_fora_de_lugar(tp.NAV), [])
+        # as cores das séries vêm só da paleta validada (tokens --s1 a --s8), uma para cada versão
+        self.assertTrue(set(tp.CORES_DA_REVISAO.values()) <= {f"--s{i}" for i in range(1, 9)}, tp.CORES_DA_REVISAO)
+        self.assertEqual(len(set(tp.CORES_DA_REVISAO.values())), 2, "as duas versões precisam de cores diferentes")
+        trecho = tp.JS_TOPICOS[tp.JS_TOPICOS.index("function revisaoBarras("):]
+        trecho = trecho[:trecho.index("\n}\n")]
+        self.assertNotRegex(trecho, r"#[0-9a-fA-F]{6}\b|rgb\(", "cor escrita no script, fora da paleta")
+        # ! Alteração de IA - Revisar: (01/12/2026) o gráfico da aba é desenhado de novo quando as fontes da página terminam de carregar.
+        # ! Motivo: aberto direto no endereço da aba (#revisao), o Chart.js mediu os rótulos com a fonte de reserva (eixo de 154 px) e os desenhou com a IBM Plex Sans, que
+        # chega depois (o rótulo "abertura e seções 6.1 a 6.6" ocupa 146 px), e a primeira letra saiu cortada na borda do gráfico.
+        self.assertIn("document.fonts.ready", trecho, "sem esperar as fontes, o rótulo mais longo sai cortado quando a aba é aberta pelo endereço")
+
+    def teste_contexto_le_os_tres_arquivos_e_o_limiar_do_medidor(self):
+        self.assertEqual(gd.contexto_revisao_final(), {"revisao_v7": self.v7, "revisao_v8": self.v8, "revisao_leitores": self.leitores, "revisao_frase_longa": self.limiar})
+        self.assertEqual(gd.limiar_da_frase_longa('    ap.add_argument("--frase-longa", type=int, default=33)\n'), 33)
+        self.assertIsNone(gd.limiar_da_frase_longa(""), "sem a linha do argparse o limiar fica sem número, e não com um número inventado")
+
+    def teste_cartoes_e_resposta_batem_com_os_json(self):
+        d, h = self._aba()
+        t7, t8 = self.v7["total"], self.v8["total"]
+        self.assertIn('<section id="revisao" hidden>', h)
+        self.assertIn(f"<h1>{TITULO_DA_REVISAO}</h1>", h)
+        esperados = [f"{_milhar(t7['palavras_no_texto'])} para {_milhar(t8['palavras_no_texto'])}",
+                     f"{_decimal(t7['palavras_por_frase_media'])} para {_decimal(t8['palavras_por_frase_media'])}",
+                     f"{_milhar(t7['frases_longas'])} para {_milhar(t8['frases_longas'])}",
+                     f"{self._paginas_do_texto(self.v7)} para {self._paginas_do_texto(self.v8)}",
+                     f"{self.v7['formato_pdf']['paginas']} para {self.v8['formato_pdf']['paginas']}",
+                     f"{self.v7['datas']['por_tipo_de_linha']['paragrafo']} para {self.v8['datas']['por_tipo_de_linha']['paragrafo']}"]
+        cartoes = _CARTOES.findall(h)
+        self.assertEqual([b for _, b in cartoes], esperados)
+        self.assertIn(f"Frases de {self.limiar} palavras ou mais", [t for t, _ in cartoes])
+        # o que sobrou de data nos parágrafos da versão 8, contado do campo `lista` pelo padrão de cada uma
+        sobra = Counter(x["padrao"] for x in self.v8["datas"]["lista"] if x["tipo"] == "paragrafo")
+        for padrao, n in sobra.items():
+            self.assertIn(f"{n} de {padrao}", h, padrao)
+        lead = re.findall(r'<p class="lead">(.*?)</p>', h, re.S)
+        self.assertEqual(len(lead), 1, "a resposta é uma frase só, em um parágrafo")
+        comeco = {2: "Sim", 1: "Em parte", 0: "Não"}[(t8["palavras_no_texto"] < t7["palavras_no_texto"]) + (t8["palavras_por_frase_media"] < t7["palavras_por_frase_media"])]
+        self.assertTrue(lead[0].startswith(comeco + ":"), lead[0])
+        for numero in (esperados[0].split(" para ") + esperados[1].split(" para ") + esperados[4].split(" para ")):
+            self.assertIn(numero, lead[0], numero)
+
+    def teste_graficos_trazem_cada_bloco_com_texto_nas_duas_versoes(self):
+        d, h = self._aba()
+        for g_id in ("g-revisao-palavras", "g-revisao-frase"):
+            self.assertIn(f'<canvas id="{g_id}">', h)
+        mb7, mb8 = self.v7["medidas_por_bloco"], self.v8["medidas_por_bloco"]
+        com_texto = [b for b in self.v8["blocos"] if mb7[b]["palavras_no_texto"] or mb8[b]["palavras_no_texto"]]
+        self.assertEqual([x["id"] for x in d["blocos"]], com_texto)
+        self.assertLess(len(com_texto), len(self.v8["blocos"]), "o bloco sem palavras de texto nas duas versões (as referências) fica fora do gráfico")
+        for x in d["blocos"]:
+            b = x["id"]
+            self.assertEqual(x["nome"], self.v8["blocos"][b])
+            self.assertEqual(x["rotulo"], re.sub(r"\s*\(.*\)$", "", x["nome"]).split(": "), "o rótulo é o nome sem o parêntese do fim, partido no dois-pontos")
+            self.assertEqual(x["v7"], {"palavras": mb7[b]["palavras_no_texto"], "por_frase": mb7[b]["palavras_por_frase_media"]}, b)
+            self.assertEqual(x["v8"], {"palavras": mb8[b]["palavras_no_texto"], "por_frase": mb8[b]["palavras_por_frase_media"]}, b)
+        self.assertEqual(d["versoes"], ["v7", "v8"])
+        self.assertEqual(d["nomes"], {"v7": "versão 7", "v8": "versão 8"})
+        self.assertEqual(d["cores"], tp.CORES_DA_REVISAO)
+        json.dumps(d, ensure_ascii=False)
+
+    def teste_notas_por_bloco_e_criterio_e_a_menor_media_lidas_do_consolidado(self):
+        _, h = self._aba()
+        notas, n = self.leitores["notas"], len(self.leitores["leitores"])
+        for b, crit in notas.items():
+            for c, v in crit.items():
+                fim = "" if v["n"] == n else f"; {v['n']} leitores"
+                celula = f"{_decimal(v['todos'], 2)} ({_decimal(v['sem_contexto'], 2)} / {_decimal(v['com_contexto'], 2)}; {v['amplitude']}{fim})"
+                self.assertIn(celula, h, (b, c))
+        medias = {c: sum(notas[b][c]["todos"] for b in notas) / len(notas) for c in tp.CRITERIOS_DOS_LEITORES}
+        menor = min(medias, key=medias.get)
+        self.assertIn(f"{tp.CRITERIOS_DOS_LEITORES[menor]} ({menor}), com {_decimal(medias[menor], 2)}", h)
+        self.assertIn(f"{self.leitores['celulas_com_amplitude_ate_1']} de {self.leitores['celulas_com_dois_ou_mais_leitores']} células", h)
+
+    def teste_nenhum_numero_e_digitado_medidas_de_mentira_mudam_tudo(self):
+        v7 = _medidas_de_teste({"00": ("Pré (capa)", 100, 30.0, 4, 1), "01": ("1 Um", 1000, 40.0, 25, 10), "08": ("Referências", 0, 0, 0, 0),
+                                "09": ("Glossário: e apêndices", 50, 20.0, 3, 0)}, (1000, 40.0, 25, 10), 50, {"1 UM": 5, "REFERÊNCIAS": 40, "APÊNDICE A – x": 45},
+                               ("dd/mm/aaaa",) * 7)
+        v8 = _medidas_de_teste({"00": ("Pré (capa)", 90, 20.0, 5, 0), "01": ("1 Um", 900, 30.0, 30, 2), "08": ("Referências", 0, 0, 0, 0),
+                                "09": ("Glossário: e apêndices", 400, 18.0, 22, 1)}, (900, 30.0, 30, 2), 52, {"1 UM": 5, "REFERÊNCIAS": 35, "APÊNDICE A – x": 41},
+                               ("hora ou duração",) * 2)
+        leitores = {"leitores": ["contexto-alfa", "contexto-beta", "frio-alfa"], "celulas_com_dois_ou_mais_leitores": 2, "celulas_com_amplitude_ate_1": 2,
+                    "notas": {"01": {"C1": {"sem_contexto": 2, "com_contexto": 3, "todos": 2.67, "amplitude": 1, "n": 3},
+                                     "C4": {"sem_contexto": 1, "com_contexto": 1.5, "todos": 1.33, "amplitude": 1, "n": 2}}}}
+        d, h = tp.secao_revisao_final(v7, v8, leitores, 30)
+        self.assertEqual([b for _, b in _CARTOES.findall(h)], ["1.000 para 900", "40,0 para 30,0", "10 para 2", "35 para 30", "50 para 52", "7 para 2"])
+        self.assertIn("Frases de 30 palavras ou mais", h)
+        self.assertEqual([x["id"] for x in d["blocos"]], ["00", "01", "09"])
+        self.assertEqual(d["blocos"][0]["rotulo"], ["Pré"])
+        self.assertEqual(d["blocos"][2]["rotulo"], ["Glossário", "e apêndices"])
+        self.assertIn("10,0% a menos", h)
+        self.assertIn("6 para 12", h, "as páginas dos apêndices vão da página do primeiro apêndice até o fim")
+        self.assertIn("de 50 para 400", h, "o bloco que mais cresceu")
+        self.assertIn("2 de hora ou duração", h)
+        self.assertIn("Beta", h, "o modelo que tem o leitor com contexto e não tem o sem contexto")
+        self.assertIn("1 leitor sem contexto e 2 com contexto", h)
+        self.assertIn("2 de 2 células", h)
+        self.assertIn("concisão (C4), com 1,33", h)
+        self.assertIn("1,33 (1,00 / 1,50; 1; 2 leitores)", h, "a célula com menos leitores que o painel diz quantos deram nota")
+        for real in ("35.528", "28.611", "Sonnet", "Haiku", "142 para 144"):
+            self.assertNotIn(real, h, real)
+
+    def teste_sem_um_dos_arquivos_de_medidas_a_aba_sai_com_aviso(self):
+        for v7, v8 in ((None, "real"), ("real", None), ({}, "real"), ("real", {"blocos": {}})):
+            d, h = self._aba(v7=v7, v8=v8)
+            self.assertEqual(d, {})
+            self.assertIn('<section id="revisao" hidden>', h)
+            self.assertIn(f"<h1>{TITULO_DA_REVISAO}</h1>", h)
+            for trecho in ("medidas-v7.json", "medidas-v8.json", "revisao_final_tcc.py"):
+                self.assertIn(trecho, h, "o aviso diz que arquivos faltam e de onde eles saem")
+            self.assertNotIn("<canvas", h)
+
+    def teste_sem_as_notas_dos_leitores_a_aba_mostra_as_medidas_e_avisa(self):
+        d, h = self._aba(leitores=None)
+        self.assertTrue(d["blocos"])
+        self.assertIn('<canvas id="g-revisao-palavras">', h)
+        self.assertIn("painel-consolidado.json", h)
+        self.assertNotIn("<th>C4 concisão</th>", h)
+        _, h = self._aba(limiar=None)
+        self.assertIn("<span>Frases longas</span>", h, "sem o limiar lido do medidor, o cartão não inventa o número")
+
+    def teste_texto_sem_travessao_seta_nome_ou_voce_e_com_os_limites_do_metodo(self):
+        _, h = self._aba()
+        sem_marcas = re.sub(r"<!--.*?-->", "", h, flags=re.S)
+        self.assertNotRegex(sem_marcas, "[—→↔]")
+        self.assertNotRegex(sem_marcas, r"\bEric\b|\b[Vv]ocês?\b|Leandro|Pedro|Guilherme")
+        for trecho in ("modelos de linguagem", "barrado", "Sonnet", "versão 7", "versão 8", "kappa", "Krippendorff", "apêndices", "decisão 198",
+                       "revisao-final-do-tcc.md", "painel-consolidado.json", "medidas-v7.json", "medidas-v8.json", "revisao_final_tcc.py"):
+            self.assertIn(trecho, sem_marcas, trecho)
+        notas = sem_marcas[sem_marcas.index("<summary>As notas dos leitores"):]
+        notas = notas[:notas.index("</details>")]
+        self.assertEqual(notas.count("<tr><td>"), len(self.leitores["notas"]) + 1, "uma linha por bloco e a das médias")
+        medidas = sem_marcas[sem_marcas.index("<summary>As medidas de cada bloco"):]
+        medidas = medidas[:medidas.index("</details>")]
+        self.assertEqual(medidas.count("<tr><td>"), len(self.v8["blocos"]) + 1, "uma linha por bloco e a do total das seções 1 a 7")
+
+    def teste_nomes_dos_criterios_e_da_escala_acompanham_a_rubrica(self):
+        # os nomes dos critérios e dos níveis são a única coisa da aba que não vem dos três arquivos; eles têm de bater com a rubrica entregue aos leitores
+        texto = (REVISAO_FINAL / "rubrica-dos-leitores.md").read_text(encoding="utf-8")
+        criterios = {c: nome.lower() for c, nome in re.findall(r"^- \*\*(C\d) ([^.*]+)\.\*\*", texto, re.M)}
+        self.assertEqual(criterios, tp.CRITERIOS_DOS_LEITORES)
+        niveis = texto[texto.index("Níveis:"):].split("\n")[0]
+        self.assertEqual({int(n): nome for n, nome in re.findall(r"\*\*(\d)\*\* (\w+)", niveis)}, tp.ESCALA_DOS_LEITORES)
+        self.assertEqual(set(tp.CRITERIOS_DOS_LEITORES), {c for crit in self.leitores["notas"].values() for c in crit})
+
+    def teste_metodo_novo_no_glossario_e_marcado_na_aba(self):
+        import painel_glossario as g
+        por_id = {t["id"]: t for t in g.TERMOS}
+        self.assertIn("painel-de-leitores", por_id)
+        self.assertEqual(por_id["painel-de-leitores"]["grupo"], "metodo")
+        pagina = g.anotar("<main>" + self._aba()[1] + "</main>", "")
+        marcados = set(re.findall(r'<span class="termo" tabindex="0" data-termo="([^"]+)">', pagina))
+        self.assertIn("painel-de-leitores", marcados, "o método é marcado na primeira vez em que a aba o usa")
         self.assertIn("Termos e métodos desta aba", pagina)
 
 

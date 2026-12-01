@@ -1,0 +1,89 @@
+{
+ "_tag": "! Alteração de IA - Revisar: relatório do corte do bloco b00: o que mudou, os números retirados com o motivo, as tabelas e figuras que mudaram de lugar e as dúvidas (revisão final do documento do TCC, 30/11 e 01/12/2026).",
+ "_motivo": "! Motivo: a revisão final do documento do TCC (decisões 198 a 205) cita cada número pelo arquivo de origem; o arquivo foi copiado da pasta de trabalho para o Memorial, sem mudar o conteúdo.",
+ "bloco": "b00",
+ "o_que_mudou": [
+  "RESUMO: reescrito num parágrafo de 479 palavras (antes 553), em frases curtas (a maior com 38 palavras), na ordem problema, objetivo, método, resultados e conclusão com o limite.",
+  "RESUMO: saíram os números secundários (diferença média por cenário, intervalo de 95%, valor-p do teste dos sinais, conta dos 25 casos inéditos na tela) e o detalhe do arranjo das 160 execuções e do Playwright.",
+  "RESUMO: deriva de contrato, modelo quantizado, biblioteca de documentação e hub passaram a ser explicados em poucas palavras na primeira menção; 'atrás de validação em código' virou 'cada edição conferida em código'; 'barreira' virou 'barreira automática'.",
+  "ABSTRACT: reescrito como versão fiel do resumo novo (466 palavras, antes 501), com o limite da biblioteca nos casos inéditos, que faltava.",
+  "Dados, Agradecimentos e Lista de abreviaturas e siglas copiados sem mudança; marcações antigas do resumo e do abstract substituídas pela marcação da versão 8."
+ ],
+ "numeros_retirados": [
+  {
+   "numero": "153,4",
+   "motivo": "número secundário: repetido na seção 6",
+   "secao": "RESUMO"
+  },
+  {
+   "numero": "109,0",
+   "motivo": "número secundário (intervalo de 95%): repetido na seção 6",
+   "secao": "RESUMO"
+  },
+  {
+   "numero": "196,1",
+   "motivo": "número secundário (intervalo de 95%): repetido na seção 6",
+   "secao": "RESUMO"
+  },
+  {
+   "numero": "95%",
+   "motivo": "número secundário (nível do intervalo): repetido na seção 6",
+   "secao": "RESUMO"
+  },
+  {
+   "numero": "0,0020",
+   "motivo": "número secundário (valor-p do teste dos sinais): repetido na seção 6",
+   "secao": "RESUMO"
+  },
+  {
+   "numero": "25",
+   "motivo": "número secundário (casos inéditos na tela): repetido na seção 6",
+   "secao": "RESUMO"
+  },
+  {
+   "numero": "22",
+   "motivo": "número secundário (acertos da tela nos 25 inéditos): repetido na seção 6",
+   "secao": "RESUMO"
+  },
+  {
+   "numero": "18",
+   "motivo": "número secundário (acertos do arquivo nos 25 inéditos): repetido na seção 6",
+   "secao": "RESUMO"
+  },
+  {
+   "numero": "153.4",
+   "motivo": "abstract acompanha o resumo: repetido na seção 6",
+   "secao": "ABSTRACT"
+  },
+  {
+   "numero": "109.0",
+   "motivo": "abstract acompanha o resumo: repetido na seção 6",
+   "secao": "ABSTRACT"
+  },
+  {
+   "numero": "196.1",
+   "motivo": "abstract acompanha o resumo: repetido na seção 6",
+   "secao": "ABSTRACT"
+  },
+  {
+   "numero": "0.0020",
+   "motivo": "abstract acompanha o resumo: repetido na seção 6",
+   "secao": "ABSTRACT"
+  },
+  {
+   "numero": "0.002",
+   "motivo": "mesmo valor-p (0,0020 / 0.0020) na forma normalizada pelo conferidor: repetido na seção 6",
+   "secao": "RESUMO e ABSTRACT"
+  }
+ ],
+ "citacoes_retiradas": [],
+ "figuras_e_tabelas_retiradas": [],
+ "limitacoes_retiradas": [],
+ "titulos_mudados": [],
+ "duvidas": [
+  "'lidos do arquivo' virou 'lidos de um arquivo gravado' (o caso gravado em arquivo, a fixture); conferir se a banca entende sem a palavra fixture.",
+  "'estudantes no começo da prática' virou 'estudantes iniciantes' para caber no limite; um leitor apontou que a seção 4.1.14 diz que os participantes são do grupo que construiu as aplicações: não mexi nesse ponto.",
+  "A frase 'O código e os registros de cada medida são públicos' ficou (sem 'e a documentação'); um leitor pediu conferir se o repositório está mesmo público.",
+  "O campo 'Orientador: Orientador: ...' e 'Versão: 7' nos Dados ficaram como estavam, pela ordem de não mexer nesse bloco."
+ ]
+}

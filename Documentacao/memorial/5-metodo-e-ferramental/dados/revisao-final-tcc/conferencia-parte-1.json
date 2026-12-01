@@ -1,0 +1,222 @@
+{
+ "_tag": "! Alteração de IA - Revisar: correções conferidas contra as fontes, seções 1 a 5 (trecho atual, trecho novo, motivo e fonte de cada uma) (revisão final do documento do TCC, 30/11 e 01/12/2026).",
+ "_motivo": "! Motivo: a revisão final do documento do TCC (decisões 198 a 205) cita cada número pelo arquivo de origem; o arquivo foi copiado da pasta de trabalho para o Memorial, sem mudar o conteúdo.",
+ "correcoes": [
+  {
+   "id": "A001",
+   "veredito": "procede",
+   "linha": 55,
+   "atual": "levou à escolha do qwen2.5:7b com a biblioteca que ele mesmo escreveu",
+   "novo": "levou à escolha do qwen2.5:7b com a biblioteca que ele mesmo escreveu, sem que o ganho dessa biblioteca se repetisse nos casos inéditos",
+   "motivo": "O resumo não diz o limite que a seção 6.5.1 declara: o ganho da biblioteca escrita pelo modelo não se repetiu nos casos inéditos. O resumo tem 471 palavras; cabe.",
+   "fonte": "fase-3b-relatorio.md §4 (32 certos nos casos de avaliação, 26 nos inéditos, 27 da biblioteca original)"
+  },
+  {
+   "id": "A002",
+   "veredito": "procede",
+   "linha": 150,
+   "atual": "e das limitações de infraestrutura corporativa, levanta-se",
+   "novo": "e das limitações de infraestrutura corporativa (máquinas sem GPU e dados da aplicação que não podem ser enviados a um serviço externo, como a seção 3 justifica), levanta-se",
+   "motivo": "A seção 1.2 cita limitações que só a seção 3 explica; a remissão diz o que são e onde estão justificadas, sem mexer na pergunta.",
+   "fonte": "Seção 3 do próprio documento (justificativa de viabilidade)"
+  },
+  {
+   "id": "A004",
+   "veredito": "aparente",
+   "linha": 480,
+   "atual": "A cura de seletor trata a quebra de localizador, a primeira família de falha da seção 1.1.",
+   "novo": "A cura de seletor trata a quebra de localizador, a primeira família de falha da seção 1.1; ela é feita por código, sem o modelo, e o modelo só entra quando o agente completo faz um diagnóstico antes de curar.",
+   "motivo": "O objetivo diz que o LLM faz o self-healing, mas a cura é código, como só o resumo e a Conclusão dizem. O objetivo fica; o método diz.",
+   "fonte": "roadmap.md §2.11 (160 quebras curadas sem modelo); Conclusão do documento (quarto objetivo)"
+  },
+  {
+   "id": "A007",
+   "veredito": "procede",
+   "linha": 178,
+   "atual": "perdem-se horas cruzando",
+   "novo": "perde-se tempo cruzando",
+   "motivo": "Nenhuma fonte do projeto mede horas de depuração; a quantidade fica sem apoio. Atenuar para tempo.",
+   "fonte": ""
+  },
+  {
+   "id": "A008a",
+   "veredito": "aparente",
+   "linha": 186,
+   "atual": "alcançou 75,0% de acerto nos 36 casos de avaliação numa repetição de controle em outra versão do runtime",
+   "novo": "alcançou 75,0% de acerto nos 36 casos de avaliação lidos em texto, numa repetição de controle em outra versão do runtime; essa medida não é a do resumo, que trata dos casos lidos da tela e do arquivo",
+   "motivo": "75,0% é o acerto em texto nos 36 casos de avaliação; o resumo traz 32 de 37 na tela e 30 de 36 do analista. A frase diz a base.",
+   "fonte": "roadmap.md §2.3 (tabela da ponte de versão 0.34.4, linha qwen2.5:7b: 75,0%)"
+  },
+  {
+   "id": "A008b",
+   "veredito": "procede",
+   "linha": 186,
+   "atual": "A maior parte das equipes não dispõe de GPU nem pode enviar dados da aplicação a um serviço externo; se o agente só funcionasse com uma GPU em nuvem",
+   "novo": "Este trabalho parte da premissa de que muitas equipes não dispõem de GPU ou não podem enviar dados da aplicação a um serviço externo, premissa que o grupo não mediu; se o agente só funcionasse com uma GPU em nuvem",
+   "motivo": "Generalização sem fonte nas Referências; vira premissa declarada do trabalho.",
+   "fonte": ""
+  },
+  {
+   "id": "A008c",
+   "veredito": "aparente",
+   "linha": 186,
+   "atual": "Os resultados até a Fase 4 sustentam a aposta:",
+   "novo": "Os resultados da Fase 4, resumidos a seguir, sustentam a aposta; a comparação com pessoas, da Fase 5, está na seção 6.8:",
+   "motivo": "A frase é verdadeira, mas lê-se como texto anterior à Fase 5, que o parágrafo seguinte (ODS 8) já usa. Passa a dizer onde está a Fase 5.",
+   "fonte": "Seções 6.8 e 7 do documento"
+  },
+  {
+   "id": "A010",
+   "veredito": "procede",
+   "linha": 202,
+   "atual": "Para mitigar esse problema, o conceito de autocura (*self-healing*) emergiu na interseção entre engenharia de software e inteligência artificial.",
+   "novo": "Para mitigar esse problema, o conceito de autocura (*self-healing*) emergiu na interseção entre engenharia de software e inteligência artificial; o reparo automático de testes web, que corrige os testes quebrados sem esforço manual, já era estudado antes dos modelos de linguagem (STOCCO; YANDRAPALLY; MESBAH, 2018).",
+   "motivo": "A 4.1.1 define a autocura sem citação; Stocco et al. já estão nas Referências e na 4.2.1.",
+   "fonte": "Seção 4.2.1 e Referências do documento (STOCCO; YANDRAPALLY; MESBAH, 2018)"
+  },
+  {
+   "id": "A011a",
+   "veredito": "real",
+   "linha": 218,
+   "atual": "A implementação do Playwright Healer Agent (BISWAS, 2026) sustenta o diferencial arquitetural deste trabalho, ao indicar que a interceptação do tráfego de rede aliada à IA reduz os falsos positivos do diagnóstico.",
+   "novo": "O Playwright Healer Agent, agente de reparo da ferramenta Playwright, foi descrito em um estudo de caso de uma única empresa (BISWAS, 2026); segundo o resumo do estudo, seu efeito não pôde ser isolado de outras melhorias de estabilidade feitas no mesmo período, e não há medida que atribua o ganho à interceptação do tráfego de rede, de modo que a fonte motiva, mas não comprova, o diferencial arquitetural deste trabalho.",
+   "motivo": "O fichamento não achou nenhum número nem a frase de falsos positivos em Biswas (lido só por resumo); a 4.2.1 diz que o healer não tem medida de eficácia publicada.",
+   "fonte": "memorial/2-pesquisa-e-literatura/fichamento-referencias-projeto.md, ficha 1 (Resultados e Avaliação crítica); seção 4.2.1 do documento"
+  },
+  {
+   "id": "A011b",
+   "veredito": "procede",
+   "linha": 218,
+   "atual": "compõem a base metodológica que atesta a eficácia dos LLMs na interpretação de intenções textuais e tradução para comandos automatizados de interação com elementos de interface.",
+   "novo": "indicam que os LLMs conseguem interpretar intenções textuais e traduzi-las em comandos automatizados de interação com elementos de interface: o GenIA-E2ETest, avaliado em duas aplicações web, teve 82% de precisão de execução e 85% de recall de execução, uma amostra pequena.",
+   "motivo": "\"Atesta a eficácia\" promete mais que um artigo avaliado em duas aplicações; a frase passa a dar o que ele mediu.",
+   "fonte": "fichamento-referencias-projeto.md, ficha 4 (GenIA-E2ETest: 82% de precisão e 85% de recall de execução, duas aplicações web)"
+  },
+  {
+   "id": "A012",
+   "veredito": "procede",
+   "linha": 232,
+   "atual": "é discutida em texto técnico da InstaTunnel (2026), que caracteriza",
+   "novo": "é discutida em texto técnico da InstaTunnel (2026), publicado em blog corporativo e sem revisão por pares; o problema de fundo, as mudanças incompatíveis em APIs que afetam os sistemas consumidores, também foi descrito em entrevistas com profissionais de 11 empresas (LERCHER et al., 2024). O texto da InstaTunnel caracteriza",
+   "motivo": "O conceito de deriva de contrato se apoia só em texto de blog; Lercher et al. (2024) já estão na 1.1 e nas Referências.",
+   "fonte": "fichamento-referencias-projeto.md, ficha 5 (tipo: blog corporativo, sem revisão por pares); seção 1.1 do documento (Lercher et al., 11 empresas)"
+  },
+  {
+   "id": "A013",
+   "veredito": "aparente",
+   "linha": 236,
+   "atual": "preservando a delimitação de escopo da seção 1.2",
+   "novo": "preservando a restrição da questão de pesquisa (seção 1.2), de não acoplar o agente à lógica interna do servidor",
+   "motivo": "A restrição de não acoplar à lógica do servidor está escrita na pergunta da 1.2, e não na delimitação da 1.1; a remissão passa a dizer qual.",
+   "fonte": "Seção 1.2 do documento (questão de pesquisa)"
+  },
+  {
+   "id": "A014a",
+   "veredito": "procede",
+   "linha": 247,
+   "atual": "o raciocínio em estágios não ajudou modelos de 1,5 a 8B nas medições do projeto",
+   "novo": "o raciocínio em estágios não ajudou modelos de 1,5 a 8B nas medições do projeto (seção 6.3.1)",
+   "motivo": "A medição existe na seção 6.3.1 (540 pares, de 1,5B a 8B); falta só a remissão.",
+   "fonte": "Seção 6.3.1 do documento (levantamento-2026-10-01-pre-fase-4.md §6.14.6 para a literatura)"
+  },
+  {
+   "id": "A014b",
+   "veredito": "aparente",
+   "linha": 247,
+   "atual": "O raciocínio aberto é o registro bruto de tudo o que o agente fez em cada diagnóstico, do qual se gera um relatório para humanos.",
+   "novo": "O raciocínio aberto, neste trabalho, é o registro bruto de tudo o que o agente fez em cada diagnóstico, montado por código e não escrito pelo modelo, e dele se gera um relatório para humanos.",
+   "motivo": "O título fala do texto do modelo, mas ele responde em quatro linhas; a abertura diz que a trilha é montada por código. Cobre A015.",
+   "fonte": "Seções 4.1.8 e 5.5 do documento (a trilha é um arquivo gravado por código; o modelo dá as quatro linhas)"
+  },
+  {
+   "id": "A016",
+   "veredito": "procede",
+   "linha": 371,
+   "atual": "cada uma ligada a um objetivo específico da seção 2.2",
+   "novo": "a maioria ligada a um objetivo específico da seção 2.2 (a Fase 3-B, a Pré-Fase 4 e a Pós-Fase 4 não têm objetivo próprio e completam as fases vizinhas)",
+   "motivo": "O parágrafo não liga a 3-B, a Pré-Fase 4 e a Pós-Fase 4 a objetivo algum; a frase passa a dizer isso. O quinto objetivo segue em A006.",
+   "fonte": "Seção 5.1 do documento (tabela das fases)"
+  },
+  {
+   "id": "A017",
+   "veredito": "real",
+   "linha": 379,
+   "atual": "o estado em 25/11/2026",
+   "novo": "o estado em 26/11/2026",
+   "motivo": "A tabela traz a Pós-Fase 4 concluída em 26/11/2026; o título dava 25/11. Vale também para A027.",
+   "fonte": "roadmap.md §1 (estado por fase); decisoes.md, decisão 179 (fechamento em 26/11/2026)"
+  },
+  {
+   "id": "A018",
+   "veredito": "real",
+   "linha": 406,
+   "atual": "Cada sistema é uma célula de teste: a máquina nasce limpa, o instalador roda primeiro como estava, para a falha ficar gravada, e só depois o conserto é escrito, com o teste antes do código",
+   "novo": "Cada sistema é uma célula de teste. No Linux pelo WSL a máquina nasce limpa; no Windows e no macOS do GitHub Actions ela já traz Python, PHP ou o gerenciador de pacotes e não é limpa (seção 6.1); na máquina do projeto só a prova rodou. Onde o instalador roda, ele roda primeiro como estava, para a falha ficar gravada, e só depois o conserto é escrito, com o teste antes do código",
+   "motivo": "Nem toda célula nasce limpa: CI-WIN, CI-UBU e macOS não são limpos, e na máquina-alvo só a prova rodou, como a seção 6.1 já diz.",
+   "fonte": "relatorio-instalador-maquina-limpa.md §3 (tabela: coluna \"Como a máquina nasce\"); seção 6.1 do documento"
+  },
+  {
+   "id": "A019a",
+   "veredito": "aparente",
+   "linha": 436,
+   "atual": "A Fase 4 criou outros 36 inéditos, para o conjunto chegar a 108 casos.",
+   "novo": "A Fase 4 criou outros 36 inéditos, escritos pelo agente de apoio de inteligência artificial a partir da leitura do código das aplicações-alvo, para o conjunto de avaliação chegar a 108 casos (os 72 de antes e estes 36).",
+   "motivo": "108 é só o conjunto de avaliação (36 + 36 + 36), não o banco de 90 mais os inéditos; a frase diz a base e quem escreveu os casos.",
+   "fonte": "fase-4-relatorio.md §7.1 (inéditos escritos por um agente que só leu o código das aplicações-alvo)"
+  },
+  {
+   "id": "A019b",
+   "veredito": "procede",
+   "linha": 436,
+   "atual": "que leu um a um os 10 apontados por uma pré-análise (uma triagem feita antes da leitura) e passou os olhos nos outros 26, sem mudar nenhum",
+   "novo": "que leu um a um os 10 apontados por uma pré-análise (uma triagem feita antes da leitura pelo assistente de inteligência artificial do projeto, que já tinha visto os resultados da corrida 18e) e passou os olhos nos outros 26, numa lista de uma linha por caso, sem mudar nenhum; três casos ficaram com uma tensão aceita entre o gabarito ou o sintoma e o que a aplicação-alvo produz",
+   "motivo": "A triagem foi da IA, com os resultados da 18e vistos, e três gabaritos ficaram com tensão aceita; a frase não dizia nenhuma das duas coisas.",
+   "fonte": "fase-4-relatorio.md, limitações (conferência dos inéditos): 10 lidos um a um, 26 olhados em lista de uma linha, três tensões aceitas"
+  },
+  {
+   "id": "A021",
+   "veredito": "aparente",
+   "linha": 460,
+   "atual": "a Pré-Fase 4 mediu que a probabilidade conjunta dos tokens do rótulo separa acertos de erros com área sob a curva ROC (AUROC) de 0,78",
+   "novo": "a Pré-Fase 4 mediu que a probabilidade conjunta dos tokens do rótulo separa acertos de erros com área sob a curva ROC (AUROC) de 0,78, e a do primeiro token sozinho, que é a que o agente lê, com 0,765",
+   "motivo": "São duas medidas: a conjunta deu 0,783 e o primeiro token, 0,765. A frase só dava a primeira, logo depois de dizer que o agente lê o primeiro token.",
+   "fonte": "pre-fase-4-relatorio.md §4.2 (tabela da corrida 12, todas as versões: 0,783 conjunta; 0,765 primeiro token)"
+  },
+  {
+   "id": "A022",
+   "veredito": "aparente",
+   "linha": 311,
+   "atual": "os três participantes são estudantes do próprio grupo, que construiu as aplicações-alvo, e três pessoas",
+   "novo": "os três participantes são estudantes do próprio grupo, que construiu as aplicações-alvo, embora nenhum dos três conheça o código delas (seção 5.7), e três pessoas",
+   "motivo": "O grupo construiu as aplicações, mas nenhum dos três participantes conhece o código, pelo perfil. As duas frases valem; a base de cada uma não estava dita. Cobre também A001.",
+   "fonte": "fase-5-relatorio.md §2.4 (perfil: \"Nenhum dos três conhece o código das cobaias\")"
+  },
+  {
+   "id": "A024",
+   "veredito": "procede",
+   "linha": 584,
+   "atual": "as corridas que valem como medida neste trabalho continuam sendo lançadas à parte, pela linha de comando, nas condições de cada fase",
+   "novo": "as corridas que valem como medida neste trabalho continuam sendo lançadas à parte, pela linha de comando, nas condições de cada fase. O hub traz ainda a coletânea de erros para a banca: 64 cartas, sendo 58 erros que já foram provados em corrida (42 de contrato da API e 16 quebras de localizador do front) e 6 páginas sem erro, em que o certo é o agente não acusar nada; as cartas saem de uma pilha embaralhada pelo número que a banca disser, o erro sorteado fica escondido até o agente responder, e essas corridas também são uso do produto, e não medida",
+   "motivo": "O documento não cita a coletânea que a banca vai sortear. Texto só descreve o que o código faz; a corrida com o modelo ainda não rodou.",
+   "fonte": "decisoes.md, decisões 193 a 197 (58 erros, 42 + 16, 6 cartas sem erro, pilha, revelação, uso do produto)"
+  },
+  {
+   "id": "A025",
+   "veredito": "real",
+   "linha": 612,
+   "atual": "no repositório público do projeto: as decisões numeradas (190 até 27/11/2026",
+   "novo": "no repositório público do projeto (https://github.com/EricDerre/TCC): as decisões numeradas (197 até 27/11/2026",
+   "motivo": "A contagem parou na 190, mas o Memorial vai à 197 em 27/11/2026. O endereço completo do repositório só aparecia no Apêndice B, abreviado.",
+   "fonte": "decisoes.md (última linha da tabela: 197); README.md, seção Como citar (https://github.com/EricDerre/TCC)"
+  },
+  {
+   "id": "A026",
+   "veredito": "procede",
+   "linha": 618,
+   "atual": "Ele também tomou parte em três pontos da avaliação, cada um declarado onde a medida é lida: escreveu os 36 casos inéditos, conferidos contra o código (seção 6.5.1); fez a pré-revisão",
+   "novo": "Ele também tomou parte em cinco pontos da avaliação, cada um declarado onde a medida é lida: escreveu os 36 casos inéditos da Fase 3-B, conferidos contra o código (seção 6.5.1), e os 36 da Fase 4, conferidos por um dos autores (seção 5.3); aplicou em primeira passada a rubrica que avalia as edições da biblioteca e deu o primeiro veredito de cada edição na curadoria da cópia L1 da biblioteca, ambos conferidos por um integrante do grupo (seção 5.4); fez a pré-revisão",
+   "motivo": "A seção 5.4 declara rubrica e curadoria em primeira passada pela IA, e ela escreveu também os 36 inéditos da Fase 4; a lista dizia três pontos.",
+   "fonte": "Seções 5.3 e 5.4 do documento; fase-4-relatorio.md §7.1"
+  }
+ ]
+}

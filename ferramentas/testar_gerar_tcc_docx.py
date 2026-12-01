@@ -118,6 +118,23 @@ class TesteGeracao(Base):
         self.assertEqual(self.saida.name, "tcc.docx")
         self.assertEqual(g.nome_de_saida(self.doc), "TCC_v1_20261103.docx")
 
+    # ! Alteração de IA - Revisar: (30/11/2026) dois testes novos: o cabeçalho a 2 cm do topo da folha e a frase que entra na
+    # fonte da tabela quando o texto não declara fonte.
+    # ! Motivo: a NBR 14724 de 2024 pede o número da página a 2 cm da borda superior e a fonte da ilustração do próprio autor
+    # dita como tal; o gerador punha o cabeçalho a 1,27 cm e escrevia "elaborado pelos autores" (decisão 201).
+    def teste_numero_da_pagina_a_2_cm_do_topo(self) -> None:
+        distancias = set(re.findall(r'<w:pgMar [^>]*w:header="(\d+)"', self.xml))
+        self.assertEqual(distancias, {"1134"})   # 1134 twips = 2 cm
+
+    def teste_tabela_sem_fonte_declarada_leva_a_frase_da_norma(self) -> None:
+        entrada = self.pasta / "sem_fonte.md"
+        entrada.write_text(MARKDOWN.replace("Fonte: tabela de teste.\n", ""), encoding="utf-8")
+        saida = self.pasta / "sem_fonte.docx"
+        g.gerar(entrada, g.MOLDE, saida)
+        with zipfile.ZipFile(saida) as z:
+            xml = z.read("word/document.xml").decode("utf-8")
+        self.assertIn("Fonte: elaborado pelos próprios autores.", "".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", xml)))
+
     def teste_capa_e_folha_de_rosto_com_os_sete_autores(self) -> None:
         textos = self.textos()
         for autor in AUTORES:

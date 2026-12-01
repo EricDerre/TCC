@@ -1,0 +1,159 @@
+{
+ "_tag": "! Alteração de IA - Revisar: relatório do corte do bloco b06b: o que mudou, os números retirados com o motivo, as tabelas e figuras que mudaram de lugar e as dúvidas (revisão final do documento do TCC, 30/11 e 01/12/2026).",
+ "_motivo": "! Motivo: a revisão final do documento do TCC (decisões 198 a 205) cita cada número pelo arquivo de origem; o arquivo foi copiado da pasta de trabalho para o Memorial, sem mudar o conteúdo.",
+ "bloco": "b06b",
+ "o_que_mudou": [
+  "6.7 (abertura): as perguntas em negrito com figura, que contavam todos os resultados da fase, saíram da abertura e foram fundidas às subseções 6.7.1 a 6.7.6; a abertura ficou com o que a fase faz, o material (os conjuntos de casos e quantos reproduzem na tela) e a organização da seção, em três parágrafos. Saíram a data de aprovação do plano, as etapas P0 a P8, a frase da recomendação e a lista das corridas acrescentadas ao plano.",
+  "6.7.1: recebeu as perguntas da reprodução na tela, do selo de confiança, dos verbetes, da tela contra o caso escrito, do tamanho do prompt e do tempo, cada uma com a figura, o Como ler e O que a figura mostra, e o resultado dito uma vez. As rodadas de ajuste (corridas 18 a 18e, 21 a 21d e 23) viraram poucas frases com o que mudou e o número final; o número de cada rodada foi para o fragmento do Apêndice D. O parágrafo da regra R2 mantém a redação da correção conferida (leitura revista, soma 9, 7 e 8, limite exato). Saiu o parágrafo das etapas P0 a P8 com as versões de ferramenta.",
+  "6.7.2: recebeu as perguntas das propostas para a biblioteca e dos casos inéditos; o funil, a revisão do lote, o ciclo de correção e os 36 inéditos são ditos uma vez. A sonda de correção passa a ser chamada pela fase (Fase 3-B), sem a data.",
+  "6.7.3: recebeu a pergunta e a figura dos sinais da trilha; a tabela dos sinais fica. O relato da sessão de revisão que não valeu como medida caiu de cerca de 380 palavras para seis frases, sem o tempo de 307 s da troca da resposta, sem o intervalo de Wilson do parecer do agente de apoio e sem a especulação sobre a leitura da palavra erro. O gatilho, a linha FONTE e o carimbo de conflito ganharam uma explicação curta.",
+  "6.7.4: o conserto da poda ficou em dois parágrafos, sem os identificadores de caso; o resultado das duas pontes de versão do runtime (R6) foi reunido aqui, junto da tabela. A tabela 'Regras da Fase 4, uma a uma' ficou como estava, com uma frase antes que explica b, c, k e fixture.",
+  "6.7.5: recebeu as perguntas da revisão humana e dos três experimentos em texto, com as duas figuras e as duas tabelas. Ficaram, como as correções conferidas deixaram, a curadoria (13 aprovadas, 26 reescritas, 77 trocas do agente de apoio) e o relógio de 70,0 s (8,5 s de carga e 2,1 s que o Ollama não registra). Os números da geração das propostas do experimento do analista de documentação (corrida 27) foram para o fragmento do Apêndice D; no corpo ficaram o que sai do ruído e o julgamento às cegas.",
+  "6.7.6: ficou curta, com uma captura de tela do hub (hub-de-revisao.png), os números do hub (170 diagnósticos de 83 casos, 43 divergências, 24 curas, 190 entradas) e a seleção pelo Git em dois parágrafos. A conta dos oito pares passou a dizer que os 3 que rodam tudo estão dentro dos 6 seguros. O resto foi para o Apêndice F.",
+  "Fragmento F-hub-b06b.md: as capturas hub-rede-da-decisao.png e hub-central-inicio.png com a legenda, a linha Fonte e os dois parágrafos de leitura; o que cada caso mostra (17 blocos, 47 casos com mais de uma iteração); o que as baterias de teste cobrem, sem as contagens; as duas corridas do botão (80 marcas de hora); e as três entregas do plano da Fase 4 que vieram com o hub.",
+  "Fragmento F-selecao-git-b06b.md: a tabela da conferência retrospectiva, com o número do par no lugar das duas colunas de código de commit e da coluna de data (os códigos continuam no comentário de fonte) e com a falha perdida chamada pelo nome do cenário na figura da seção 6.8 (Resposta cortada no meio, que os registros chamam de contrato-malformed_json); e a corrida curta (1034 arquivos alterados, trace em 8 das 10 execuções, cerca de 40 MB), sem a data e sem os códigos de commit.",
+  "Fragmento D-rodadas-de-ajuste-b06b.md (texto novo de apêndice, montado só com números que o bloco já trazia): uma tabela nova, 'A leitura da tela e do caso escrito, rodada a rodada (corridas 18 a 18e)'; o tamanho do prompt e o tempo por caso em cada rodada, com a medida sem modelo que orientou o corte; o complemento do ensaio dos dez cenários (corridas 21 a 21d); o experimento de prompt (corrida 23); e os números da geração das propostas da corrida 27.",
+  "Em todo o bloco: saíram as datas de dia, as versões do runtime por corrida, as etapas P0 a P8 e Q0 a Q8, os identificadores de caso, os nomes de arquivo, os códigos de commit e as contagens de teste; frases de 60 palavras ou mais foram quebradas (21 antes, nenhuma depois); 'O agente sabe quando pode estar errado?' passou a 'O agente sinaliza quando pode estar errado?'; a remissão à seção 6.8.1 passou a 6.8; o Como ler de várias figuras foi encurtado."
+ ],
+ "numeros_retirados": [
+  {
+   "numero": "307",
+   "motivo": "tempo, em segundos, que a página registrou na troca de uma resposta na sessão de revisão da corrida 22; mede a troca, e não a leitura, e a sessão não valeu como medida",
+   "secao": "6.7.3"
+  },
+  {
+   "numero": "74,1",
+   "motivo": "limite inferior do intervalo de Wilson (74,1 a 100,0%) do parecer do agente de apoio na sessão de revisão da corrida 22; o parecer não é medida, e os leitores e a conferência (item A043) apontaram que o intervalo sugeria resultado válido; os 11 de 11 ficaram no texto, ditos como não medida",
+   "secao": "6.7.3"
+  },
+  {
+   "numero": "36 de 24",
+   "motivo": "não é número de resultado: o conferidor leu assim a expressão '36 da 24' (os 36 relatórios da corrida 24); os 36 relatórios continuam no texto",
+   "secao": "6.7.5"
+  },
+  {
+   "numero": "603",
+   "motivo": "pedaço de código de commit (603c423e) da tabela da seleção pelo Git; os códigos saíram do texto visível e continuam no comentário de fonte da tabela, no fragmento do Apêndice F",
+   "secao": "6.7.6"
+  },
+  {
+   "numero": "633",
+   "motivo": "pedaço de código de commit (633ebb27), como acima",
+   "secao": "6.7.6"
+  },
+  {
+   "numero": "717",
+   "motivo": "pedaço de código de commit (717f68c2), como acima",
+   "secao": "6.7.6"
+  },
+  {
+   "numero": "26432",
+   "motivo": "pedaço de código de commit (26432d2c), como acima",
+   "secao": "6.7.6"
+  },
+  {
+   "numero": "35617",
+   "motivo": "pedaço de código de commit (35617a47, o commit da corrida curta), como acima",
+   "secao": "6.7.6"
+  },
+  {
+   "numero": "1.64.1",
+   "motivo": "bastidor: versão do Playwright; o quadro de versões da seção 5.2 hoje não a traz",
+   "secao": "6.7.1"
+  },
+  {
+   "numero": "156.0.8078.4",
+   "motivo": "bastidor: versão do Chromium; o quadro de versões da seção 5.2 hoje não a traz",
+   "secao": "6.7.1"
+  },
+  {
+   "numero": "8.2.35",
+   "motivo": "bastidor: versão do PHP; está no quadro de versões da seção 5.2",
+   "secao": "6.7.1"
+  },
+  {
+   "numero": "11.8.9",
+   "motivo": "bastidor: versão do MariaDB; está no quadro de versões da seção 5.2",
+   "secao": "6.7.1"
+  },
+  {
+   "numero": "0.34.4",
+   "motivo": "bastidor: versão do runtime da corrida 12, citada como base da reavaliação do lote; o texto diz 'em outra versão do runtime'; as versões das pontes da Fase 4 (0.40.2 e 0.40.14) ficaram na seção 6.7.4 e na tabela das regras",
+   "secao": "6.7.2"
+  },
+  {
+   "numero": "44",
+   "motivo": "bastidor: contagem de testes do hub (44 testes, 11 deles com a página aberta num navegador sem janela)",
+   "secao": "6.7.6"
+  },
+  {
+   "numero": "23",
+   "motivo": "bastidor: contagem de testes da central (23 testes)",
+   "secao": "6.7.6"
+  },
+  {
+   "numero": "12",
+   "motivo": "tamanho da amostra de relatórios que o plano previa para a sessão de revisão da corrida 22 ('11 relatórios, não os 12 do plano'); a sessão não valeu como medida, e os 11 relatórios ficaram no texto",
+   "secao": "6.7.3"
+  },
+  {
+   "numero": "9",
+   "motivo": "bastidor: as nove etapas de trabalho da Fase 4 (P0 a P8)",
+   "secao": "6.7"
+  }
+ ],
+ "citacoes_retiradas": [],
+ "figuras_e_tabelas_retiradas": [
+  "figuras/hub-rede-da-decisao.png: foi para o Apêndice F (fragmento F-hub-b06b.md), com a legenda, a linha Fonte e os dois parágrafos de leitura",
+  "figuras/hub-central-inicio.png: foi para o Apêndice F (fragmento F-hub-b06b.md), com a legenda, a linha Fonte e os dois parágrafos de leitura",
+  "Tabela: A seleção de cenários pelo Git conferida contra a rodada completa da corrida 28b (conta sobre o histórico; nenhuma destas seleções rodou): foi para o Apêndice F (fragmento F-selecao-git-b06b.md), com o número do par no lugar das colunas de código de commit e de data"
+ ],
+ "limitacoes_retiradas": [
+  "Ficam como limitações declaradas da Fase 4 e da Pós-Fase 4: (a lista inteira saiu; os itens estão abaixo)",
+  "a medida com revisor humano não foi feita na Fase 4; a da Pós-Fase 4 tem um leitor só, de fora do projeto, sem tempo medido, e o que ele recebeu para ler e se usou alguma ferramenta não foi declarado (no corpo ficou: um leitor só, que não é um dos autores, sem tempo medido)",
+  "a regra R1 rodou mais larga que o texto do plano; a regra R2 só fechou na corrida 18d, no limite exato e pela leitura fixada depois da corrida 18c e antes da 18d (as duas ressalvas ficaram na 6.7.1 e na tabela das regras)",
+  "o limite do prompt na tela não foi cumprido nas corridas 18b e 21b e passou a valer da corrida 18c em diante, com a ressalva de 2 prompts da corrida 18e; os limiares do selo vêm do Ollama 0.40.2 e não foram recalibrados (as duas ressalvas ficaram na 6.7.1)",
+  "a conta do carimbo de conflito por gatilho não vem de uma corrida que rodou assim, e 5 erros não sustentam ordenar os sinais (ficou na leitura da figura da 6.7.3)",
+  "a poda foi consertada depois das corridas, sem corrida nova (ficou na 6.7.4)",
+  "a quebra de localizador é armada, não ocorrida, e os 100% da corrida 19 vêm do desenho dela (ficou colada ao número, na 6.7.1)",
+  "o MTTR e o Task Success são de um ensaio, com uma repetição por cenário, intervalos largos e nenhuma linha de base manual (no corpo ficou: uma repetição por cenário e sem linha de base, com a remissão à seção 6.8)",
+  "a revisão do lote foi a pré-revisão do agente de apoio, aprovada sem mudança, e a biblioteca promovida só foi medida em casos inéditos numa condição (as duas ressalvas ficaram na 6.7.2)",
+  "só 37 dos 72 casos têm tela e modo, e os outros seguem avaliados só em texto (ficou na abertura)",
+  "o caso da tela leva uma medida que o caso escrito não tem, e por isso o acerto maior na tela não diz que o modelo lê melhor da tela (ficou colada ao número, na 6.7.1)",
+  "os três experimentos em texto da Pós-Fase 4 têm de 24 a 72 casos, e neles uma diferença pequena não sairia do ruído; a revisão às cegas da corrida 27 tem um revisor só (as duas ressalvas ficaram na 6.7.5)",
+  "o hub ainda não foi usado por um analista numa revisão de verdade; as corridas lançadas pelo botão dele são uso do produto, fora das condições de medida, e o tempo de cada etapa que elas gravam não é resultado deste trabalho; a seleção pelo Git só decidiu uma corrida curta (ATENÇÃO: este item da lista não está em limitacoes-inventario.md; por isso o corpo da 6.7.6 manteve, em orações curtas, o hub sem uso por um analista, as corridas do botão como uso do produto e a seleção parcial que não rodou)",
+  "Três entregas do plano não foram feitas na Fase 4 e ficaram para a interface do analista: o trace do Playwright gravado na falha, a visão ao vivo da probabilidade do rótulo e o explorador de casos (o parágrafo saiu do corpo e também não está em limitacoes-inventario.md; o conteúdo foi para o fragmento F-hub-b06b.md)",
+  "Com 9 casos de discordância a R2 não foi cumprida, por confusão entre rótulos vizinhos na maior parte, e ficou naquele momento como limitação declarada (a história da rodada foi para o fragmento do Apêndice D)",
+  "A árvore não separa, dentro da busca por palavras, o que veio do contrato, da referência e do sintoma, porque a trilha não guarda quanto cada termo pesou, e isso fica como limitação declarada",
+  "A terceira pergunta, com revisor humano, não foi medida nesta corrida (ficou na 6.7.3, em poucas frases)",
+  "Os limiares de palavras por frase são os calibrados no corpus de referência, e não os que o plano antecipou; o desvio está declarado (a frase ficou na 6.7.5, sem 'o desvio está declarado')"
+ ],
+ "titulos_mudados": [
+  {
+   "de": "### 6.7.1 Tela, verbetes, prompt e tempo: corridas 16 a 19, 21 a 21d e 23",
+   "para": "### 6.7.1 Tela, verbetes, prompt e tempo"
+  },
+  {
+   "de": "### 6.7.2 Biblioteca em produção e casos inéditos: corridas 20 e 24",
+   "para": "### 6.7.2 Biblioteca em produção e casos inéditos"
+  },
+  {
+   "de": "### 6.7.3 A trilha contra os erros reais: corrida 22",
+   "para": "### 6.7.3 A trilha contra os erros reais"
+  },
+  {
+   "de": "### 6.7.5 O que chega ao analista e os experimentos em texto: Pós-Fase 4",
+   "para": "### 6.7.5 O que chega ao analista e os experimentos em texto"
+  }
+ ],
+ "duvidas": [
+  "Tamanho: pelo contador do conferidor o corpo ficou perto de 7.000 palavras, acima da faixa de 5.500 a 6.500. O que é fixo soma cerca de 2.000 palavras (14 figuras com legenda, Fonte e as duas leituras, 4 tabelas e o parágrafo da regra R2 na redação conferida). Para descer mais seria preciso levar resultado a apêndice (por exemplo as intervenções e a sonda da trilha, o ciclo de correção ou os recortes dos 36 inéditos); deixei no corpo.",
+  "Fragmento do Apêndice D: o pedido previa tirar os números das rodadas intermediárias e registrá-los aqui; preferi guardá-los num fragmento, para nenhum resultado sair do documento. A tabela nova das corridas 18 a 18e traduz 'b = 1, c = 16' e 'b = 2, c = 7' por 'perde 16 e ganha 1' e 'perde 7 e ganha 2' (conferido nas leituras tela.md e tela_v2.md: b é só a tela acerta, c é só o fixture acerta); a corrida 18c ficou só com 'soma 7', porque o texto não trazia a divisão (a leitura tela_v3.md dá b = 2 e c = 5). Se o fragmento não for usado, os números dele que não estão em outro lugar passam a 'rodada intermediária de ajuste': 0,0003; 0,180; 0,453; 43,2%; 70,3%; 83,8%; 22 de 37; 26 de 37; 1 de 37; 19 de 21; 26 de 27; 8 de 16; 4 de 10; 1373; 1595; 59,2; 1219; 1340; 61,0; 133,4; 2,0; 3,6; 0,1; 176; 87 de 90; e, da corrida 27, 110; 361; 2358; 1153,5; 49,36; 158,22.",
+  "A frase de que o hub ainda não foi usado por um analista numa revisão de verdade ficou no corpo da 6.7.6, porque o item do hub da lista de limitações não está em limitacoes-inventario.md (o inventário para no item dos três experimentos). Se a seção 6.9.3 a trouxer, ela pode sair da 6.7.6.",
+  "O parágrafo da regra R2 cita as corridas 18b, 18c e 18d mais de uma vez, para manter a redação que a correção conferida deixou; nos outros pontos o número da corrida aparece uma vez por resultado.",
+  "As versões do Playwright (1.64.1) e do Chromium (156.0.8078.4) só estavam neste bloco e saíram com o bastidor; o quadro de versões da seção 5.2, como está no bloco b05a reescrito, não as traz.",
+  "A tabela de discussão da seção 6.9 remete à 6.7.1 para o tempo por caso na tela (de 82,5 para 52,0 s); por isso essa frase ficou no corpo da 6.7.1, além do fragmento do Apêndice D. A mesma tabela cita 81,5% e 75,7%, 1106,5 e 1469 tokens, 8,1% e 55,6% e 67,6 s como da 6.7.1; esses números estão nas figuras, e não no texto da 6.7.1, nem antes nem depois do corte.",
+  "Na tabela da seleção pelo Git, a célula 'contrato-malformed_json' passou a 'Resposta cortada no meio' (conferido em gerar_figuras_documentos.py); se a troca não for desejada, basta voltar o nome nas duas linhas.",
+  "Mantive três comentários de marcação antigos junto do parágrafo ou da tabela que continuou quase igual (figura por classe, leitura dos sinais da trilha e tabela das regras) e, nos fragmentos do Apêndice F, os comentários das duas capturas e da corrida curta; os demais saíram com os parágrafos reescritos."
+ ]
+}

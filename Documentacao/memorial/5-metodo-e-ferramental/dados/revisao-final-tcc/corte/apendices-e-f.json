@@ -1,0 +1,29 @@
+{
+ "_tag": "! Alteração de IA - Revisar: relatório do enxugamento dos Apêndices E e F do TCC (01/12/2026).",
+ "_motivo": "! Motivo: ficha 141: registra o que saiu dos dois apêndices e por quê.",
+ "numeros_retirados": [
+  {
+   "apendice": "F",
+   "numero": "1034",
+   "motivo": "bastidor da corrida curta: quantos arquivos mudaram entre o último commit da tabela e o da corrida, nenhum das aplicações-alvo; a corrida curta ficou em duas frases e o número não muda a leitura"
+  }
+ ],
+ "o_que_saiu": [
+  "E: o perfil do integrante, as três perguntas e a anotação de quem conduz a medida",
+  "E: o tutorial item a item (os quatro combinados, o sistema inventado dos exemplos)",
+  "E: o passo a passo da página: o aviso dos dois minutos, o fechamento no limite, a gravação de cada evento com a hora do aparelho",
+  "E: o aviso de que algo de fora atrapalhou, como a página pergunta e como a anulação é decidida (a regra fica na linha L14 da tabela)",
+  "E: os três lugares em que a sessão fica guardada e como ela é trazida, conferida e vira planilha",
+  "E: o detalhe da conferência a frio (o limite da parcela de tokens guardados e a sondagem antes da corrida)",
+  "E: a contagem de que a planilha saiu com 30 linhas e nenhuma anulada, e o intervalo de seis dias das sessões (ambos continuam no corpo)",
+  "F: a cronologia das quatro execuções do GitHub Actions e o Linux antes dos consertos",
+  "F: a descrição do relatório por caso campo a campo, dos cartões da linha de produção e da lista em grupos",
+  "F: o tempo de cada etapa e a opção que grava a hora das etapas nas corridas do botão",
+  "F: a barra de progresso e a descrição da vista Início, Métricas e Corrida ao vivo item a item",
+  "F: como o botão é liberado, a prova das 80 marcas de hora da segunda corrida do botão e onde as pastas dessas corridas ficam",
+  "F: a lista do que a bateria da central confere",
+  "F: como o trace foi provado antes de ir para a corrida curta",
+  "F: o sorteio da coletânea pelo número de quem assiste",
+  "F: na corrida curta, os arquivos alterados, a decisão seguinte de não rodar nada, a discordância com a rodada completa da Fase 5 e o tamanho dos traces (o detalhe por cenário continua no Apêndice D)"
+ ]
+}
