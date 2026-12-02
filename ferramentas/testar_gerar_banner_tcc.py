@@ -131,6 +131,45 @@ class TesteFormas(unittest.TestCase):
             g.remover(self.XML, "Não existe")
 
 
+# ! Alteração de IA - Revisar: (02/12/2026) testes da margem de segurança de 2 cm: a conferência `textos_perto_da_borda` numa
+# página montada à mão, medida também contra o tamanho real do slide do modelo, e, no pacote, nenhum texto a menos de 2 cm da
+# borda (com qualquer altura de rodapé medida pelo PowerPoint) e a legenda do gráfico dentro da coluna da direita.
+# ! Motivo: o guia do modelo do orientador pede textos a pelo menos 2 cm da borda; na entrega de 02/12/2026 o rodapé (herdado do
+# modelo) estava a 0,9 cm da borda de baixo e a legenda do gráfico passava da coluna, a 1,5 cm da borda direita, sem nenhum teste
+# notar; e o slide do modelo tem 118,8974 cm de altura, não os 118,9 do A0, o que deixava a 1,997 cm um rodapé posto "a 2 cm".
+def caixa(slide: str, nome: str) -> tuple[float, ...]:
+    m = re.search(r'name="' + re.escape(nome) + r'".*?<a:off x="(\d+)" y="(\d+)"/>\s*<a:ext cx="(\d+)" cy="(\d+)"/>', slide, flags=re.S)
+    return tuple(int(v) / g.EMU_CM for v in m.groups())
+
+
+class TesteMargem(unittest.TestCase):
+    @staticmethod
+    def sp(nome: str, x: float, y: float, w: float, h: float, texto: str | None) -> str:
+        corpo = f"<p:txBody><a:bodyPr/><a:p><a:r><a:t>{texto}</a:t></a:r></a:p></p:txBody>" if texto is not None else ""
+        return (f'<p:sp><p:nvSpPr><p:cNvPr id="9" name="{nome}"/></p:nvSpPr><p:spPr><a:xfrm><a:off x="{g.emu(x)}" y="{g.emu(y)}"/>'
+                f'<a:ext cx="{g.emu(w)}" cy="{g.emu(h)}"/></a:xfrm></p:spPr>{corpo}</p:sp>')
+
+    def test_so_texto_perto_da_borda_conta(self):
+        slide = "<p:spTree>" + "".join([
+            self.sp("Rodapé", 3.0, 116.7, 78.0, 1.3, "Apresentação Final"),       # termina a 0,9 cm da borda de baixo
+            self.sp("Faixa", 0.0, 0.0, g.LARGURA_SLIDE, 6.0, None),            # fundo sem texto encostado na borda: não conta
+            self.sp("Caixa vazia", 0.5, 0.5, 5.0, 1.0, " "),                    # sem texto visível: não conta
+            self.sp("Legenda", 70.6, 78.1, 12.0, 1.1, "Pessoas"),               # termina a 1,5 cm da borda direita
+            self.sp("No limite", 2.0, 20.0, g.LARGURA_SLIDE - 4.0, 2.0, "ok"),  # exatamente a 2 cm dos dois lados
+        ]) + "</p:spTree>"
+        self.assertEqual(g.textos_perto_da_borda(slide), ["Rodapé (0.9 cm)", "Legenda (1.5 cm)"])
+
+    def test_tamanho_real_do_slide(self):
+        # o modelo do orientador não tem 84,1 x 118,9 cm exatos; uma caixa a 2 cm da medida nominal fica a menos de 2 cm da real
+        with zipfile.ZipFile(g.MODELO) as z:
+            largura, altura = g.tamanho_do_slide(z.read("ppt/presentation.xml").decode("utf-8"))
+        self.assertAlmostEqual(largura, 30275784 / g.EMU_CM)
+        self.assertAlmostEqual(altura, 42803064 / g.EMU_CM)
+        slide = "<p:spTree>" + self.sp("Rodapé", 3.0, 115.8, 78.0, 1.1, "Apresentação Final") + "</p:spTree>"
+        self.assertEqual(g.textos_perto_da_borda(slide), [])
+        self.assertEqual(g.textos_perto_da_borda(slide, tamanho=(largura, altura)), ["Rodapé (2.0 cm)"])
+
+
 class TestePacote(unittest.TestCase):
     """Monta o banner de verdade, sem o PowerPoint, a partir do modelo e do texto do repositório."""
 
@@ -146,6 +185,7 @@ class TestePacote(unittest.TestCase):
         with zipfile.ZipFile(cls.saida) as z:
             cls.slide = z.read("ppt/slides/slide1.xml").decode("utf-8")
             cls.rels = z.read("ppt/slides/_rels/slide1.xml.rels").decode("utf-8")
+            cls.tamanho = g.tamanho_do_slide(z.read("ppt/presentation.xml").decode("utf-8"))
             cls.nomes = z.namelist()
 
     @classmethod
@@ -178,6 +218,27 @@ class TestePacote(unittest.TestCase):
 
     def test_texto_em_portugues(self):
         self.assertNotIn('lang="en-US"', self.slide)
+
+    def test_textos_a_pelo_menos_2_cm_da_borda(self):
+        self.assertEqual(g.textos_perto_da_borda(self.slide, tamanho=self.tamanho), [])
+        self.assertEqual(self.relatorio["textos_perto_da_borda"], [])
+
+    def test_rodape_a_2_cm_com_qualquer_altura_medida(self):
+        # na segunda passada a altura do rodapé vem do PowerPoint; nenhuma delas pode deixar a caixa abaixo da linha dos 2 cm
+        for k in range(12):
+            medida = 0.9 + k * 0.0123
+            saida = Path(self.pasta.name) / f"rodape-{k}.pptx"
+            rel = g.montar(g.MODELO, g.CONTEUDO, g.FONTE_TCC, self.qr, saida, alturas={"Rodapé": medida})
+            self.assertEqual(rel["textos_perto_da_borda"], [], f"altura medida {medida:.4f} cm")
+
+    def test_legenda_do_grafico_dentro_da_coluna(self):
+        x, _, w, _ = caixa(self.slide, "Referências - título")    # o título das referências ocupa a coluna da direita inteira
+        nomes = re.findall(r'name="(Gráfico - legenda [^"]*)"', self.slide)
+        self.assertEqual(len(nomes), 4)
+        for nome in nomes:
+            xl, _, wl, _ = caixa(self.slide, nome)
+            self.assertGreaterEqual(xl, x - 1e-3, nome)
+            self.assertLessEqual(xl + wl, x + w + 1e-3, nome)
 
 
 if __name__ == "__main__":

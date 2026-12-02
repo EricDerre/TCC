@@ -52,6 +52,10 @@ LARGURA_SLIDE, ALTURA_SLIDE = 84.1, 118.9
 FATOR_LINHA = 1.2            # altura de uma linha de Arial em espaçamento simples, em múltiplos do corpo
 FONTE_MINIMA = 22.0          # pt, regra da issue do banner
 FOLGA_MEDIDA = 0.2           # cm somados à altura que o PowerPoint mediu, na segunda passada
+# ! Alteração de IA - Revisar: (02/12/2026) margem de segurança de 2 cm, conferida em todo texto do slide por `textos_perto_da_borda`.
+# ! Motivo: o guia do modelo do orientador pede "mantenha textos a pelo menos 2 cm da borda"; na entrega de 02/12/2026 o rodapé do
+# modelo ficava a 0,9 cm da borda de baixo e a legenda do gráfico a 1,5 cm da borda direita, e nenhuma conferência do gerador via isso.
+MARGEM_SEGURANCA = 2.0       # cm, guia do modelo do orientador
 # cores do modelo do orientador
 AZUL, VERDE, TINTA, MUDO, CLARO, BRANCO = "003068", "009C81", "1F2937", "5B6475", "EEF3F8", "FFFFFF"
 CINZA, BORDA_CINZA, GRADE, PESSOAS = "F3F4F6", "9CA3AF", "E5E7EB", "6B7F99"
@@ -476,7 +480,14 @@ def desenhar_grafico(dados: dict, x0: float, y0: float, w: float, h: float, m: M
     # legenda
     itens = [(VERDE, f"Agente: média das {dados['n_agente']} repetições"), (PESSOAS, f"Pessoas: média dos {dados['n_pessoas']} integrantes")]
     larguras = [1.0 + 0.3 + m.largura(t, pt) + 0.2 for _, t in itens]
-    x = xb
+    # ! Alteração de IA - Revisar: (02/12/2026) a legenda começa no início das barras só se couber; senão recua até terminar na
+    # borda direita da coluna.
+    # ! Motivo: começando no início das barras, a legenda das pessoas terminava em 82,6 cm, 1,6 cm além da coluna e a 1,5 cm da borda
+    # direita do banner, contra a margem de segurança de 2 cm do guia do modelo.
+    total = sum(larguras) + 1.0 * (len(itens) - 1) + 0.1      # a caixa do último rótulo passa 0,1 cm da largura reservada
+    if total > w:
+        raise ErroDeConteudo(f"a legenda do gráfico não cabe na coluna: {total:.1f} cm")
+    x = min(xb, x0 + w - total)
     for (cor, texto), larg in zip(itens, larguras):
         xml.append(forma(ids(), f"Gráfico - legenda {texto}", x, y0 + 0.25, 1.0, 0.6, preenchimento=cor))
         xml.append(rotulo(ids, f"Gráfico - legenda {texto} - texto", texto, x + 1.3, y0, larg - 1.2, h_leg, cor=MUDO))
@@ -545,14 +556,44 @@ def restos_do_modelo(slide: str) -> list[str]:
     return achados
 
 
-def formas_fora_do_slide(slide: str, margem: float = 0.0) -> list[str]:
+# ! Alteração de IA - Revisar: (02/12/2026) as conferências de borda passam a receber o tamanho real do slide, lido do
+# `ppt/presentation.xml` do arquivo (`tamanho_do_slide`); sem ele, valem os 84,1 x 118,9 cm do A0.
+# ! Motivo: o slide do modelo do orientador tem 84,0994 x 118,8974 cm, e o PowerPoint, ao salvar, acerta o tamanho na grade dele
+# (1/576 de polegada) e o banner sai com 118,8993 cm; medido pelo A0 nominal, o rodapé posto a 2 cm ficava a 1,997 cm da borda real.
+def tamanho_do_slide(presentation_xml: str) -> tuple[float, float]:
+    cx, cy = re.search(r'<p:sldSz cx="(\d+)" cy="(\d+)"', presentation_xml).groups()
+    return int(cx) / EMU_CM, int(cy) / EMU_CM
+
+
+def formas_fora_do_slide(slide: str, margem: float = 0.0, tamanho: tuple[float, float] = (LARGURA_SLIDE, ALTURA_SLIDE)) -> list[str]:
+    largura, altura = tamanho
     fora = []
     for m in re.finditer(r'name="([^"]*)".*?<a:off x="(\d+)" y="(\d+)"/>\s*<a:ext cx="(\d+)" cy="(\d+)"/>', slide, flags=re.S):
         nome = html.unescape(m.group(1))
         x, y, w, h = (int(m.group(k)) / EMU_CM for k in range(2, 6))
-        if x < margem - 1e-6 or y < margem - 1e-6 or x + w > LARGURA_SLIDE - margem + 1e-6 or y + h > ALTURA_SLIDE - margem + 1e-6:
+        if x < margem - 1e-6 or y < margem - 1e-6 or x + w > largura - margem + 1e-6 or y + h > altura - margem + 1e-6:
             fora.append(nome)
     return fora
+
+
+# ! Alteração de IA - Revisar: (02/12/2026) conferência nova: formas com texto visível cuja caixa fica a menos de 2 cm de uma borda.
+# ! Motivo: `formas_fora_do_slide` só pega o que sai do slide; o rodapé a 0,9 cm da borda e a legenda do gráfico a 1,5 cm passavam.
+# Só contam formas com texto visível, porque a regra do guia é para texto (fundos, barras e linhas ficam de fora).
+def textos_perto_da_borda(slide: str, margem: float = MARGEM_SEGURANCA,
+                          tamanho: tuple[float, float] = (LARGURA_SLIDE, ALTURA_SLIDE)) -> list[str]:
+    largura, altura = tamanho
+    perto = []
+    for forma_xml in re.findall(r"<p:sp>.*?</p:sp>", slide, flags=re.S):
+        if not "".join(re.findall(r"<a:t>(.*?)</a:t>", forma_xml, flags=re.S)).strip():
+            continue
+        m = re.search(r'name="([^"]*)".*?<a:off x="(\d+)" y="(\d+)"/>\s*<a:ext cx="(\d+)" cy="(\d+)"/>', forma_xml, flags=re.S)
+        if not m:
+            continue
+        x, y, w, h = (int(m.group(k)) / EMU_CM for k in range(2, 6))
+        d = min(x, y, largura - x - w, altura - y - h)
+        if d < margem - 1e-6:
+            perto.append(f"{html.unescape(m.group(1))} ({d:.1f} cm)")
+    return perto
 
 
 def fonte_minima(slide: str) -> float:
@@ -579,6 +620,7 @@ def montar(modelo: Path, conteudo: Path, fonte_tcc: Path, qr_png: Path, saida: P
     with zipfile.ZipFile(modelo) as z:
         partes = {n: z.read(n) for n in z.namelist()}
     xml = partes["ppt/slides/slide1.xml"].decode("utf-8").replace('lang="en-US"', 'lang="pt-BR"')
+    tamanho = tamanho_do_slide(partes["ppt/presentation.xml"].decode("utf-8"))   # o real, do modelo; não o A0 nominal
     avisos: list[str] = []
     novas: list[str] = []
     textos_do_banner: list[str] = []
@@ -627,6 +669,18 @@ def montar(modelo: Path, conteudo: Path, fonte_tcc: Path, qr_png: Path, saida: P
     xml = preencher(xml, "Resumo - fundo", y=y_f, h=h_f)
     y0 = y_f + h_f + 1.9
 
+    # ---------------- rodapé
+    # ! Alteração de IA - Revisar: (02/12/2026) o rodapé sobe para a caixa, da altura de uma linha, terminar no milímetro inteiro
+    # acima da linha dos 2 cm da borda de baixo real do slide (116,8 cm), e o limite de baixo das duas colunas (conclusão,
+    # referências e QR Code) passa a ser 0,3 cm acima dele, no lugar de 116,4 cm fixos.
+    # ! Motivo: no modelo o rodapé ia de 116,7 a 118,0 cm, a 0,9 cm da borda de baixo, contra a margem de segurança de 2 cm do guia;
+    # o milímetro de folga cobre o acerto que o PowerPoint faz no tamanho do slide ao salvar (até 0,002 cm para mais ou para menos).
+    e = estilo(xml, "Rodapé")
+    h_rod = medida("Rodapé", m.linha_cm(e["sz"]) + 0.1)
+    y_rod = math.floor((tamanho[1] - MARGEM_SEGURANCA) * 10) / 10 - h_rod
+    xml = preencher(xml, "Rodapé", y=y_rod, h=h_rod)
+    limite = y_rod - 0.3
+
     # ---------------- coluna da esquerda
     e = estilo(xml, "Introdução - texto")
     sz, cor = e["sz"], e["cor"]
@@ -673,7 +727,7 @@ def montar(modelo: Path, conteudo: Path, fonte_tcc: Path, qr_png: Path, saida: P
         y += vao
     xml = mover_grupo(xml, ["Conclusão - número", "Conclusão - número texto", "Conclusão - título"], y_conc)
     xml = preencher(xml, "Conclusão - texto", paragrafo(runs_de(conc), sz, cor, algn="just"), y=y_conc + 4.3, h=alt["conc"])
-    if y_conc + 4.3 + alt["conc"] > 116.4:
+    if y_conc + 4.3 + alt["conc"] > limite:
         avisos.append("a conclusão passa do rodapé")
 
     # ---------------- coluna da direita
@@ -724,16 +778,22 @@ def montar(modelo: Path, conteudo: Path, fonte_tcc: Path, qr_png: Path, saida: P
     h_refs = medida("Referências - texto", m.altura([(runs_de(r), max(e["sz"], FONTE_MINIMA), 0, 10) for r in refs], 25.9) + 0.3)
     xml = preencher(xml, "Referências - texto", "".join(paragrafo(runs_de(r), max(e["sz"], FONTE_MINIMA), e["cor"], depois=10) for r in refs),
                     h=h_refs)
-    if 104.4 + h_refs > 116.4:
+    if 104.4 + h_refs > limite:
         avisos.append("as referências passam do rodapé")
     url = secao("qr").paragrafos[0]
-    lado_qr = 9.8
+    leg_qr = secao("qr-legenda").paragrafos
+    h_leg_qr = len(leg_qr) * m.linha_cm(FONTE_MINIMA) + 0.1
+    # ! Alteração de IA - Revisar: (02/12/2026) o lado do QR Code deixa de ser 9,8 cm fixos: encolhe o necessário para a legenda dele
+    # terminar no limite de cima do rodapé, arredondado para baixo ao milímetro.
+    # ! Motivo: com o rodapé subindo para ficar a 2 cm da borda de baixo, o QR Code de 9,8 cm e a legenda passariam por cima dele.
+    lado_qr = min(9.8, math.floor((limite - 104.4 - 0.2 - h_leg_qr) * 10) / 10)
+    if lado_qr < 8.0:
+        avisos.append(f"o QR Code ficou com {lado_qr} cm de lado")
     novas.append(imagem(ids(), "QR Code - imagem", "rIdQR", 70.9 + (10.2 - lado_qr) / 2, 104.4, lado_qr, lado_qr,
                         f"QR Code do repositório do projeto: {url}"))
-    leg_qr = secao("qr-legenda").paragrafos
     e = estilo(xml, "QR Code - legenda")
     xml = preencher(xml, "QR Code - legenda", "".join(paragrafo([(t, k == 0, False)], FONTE_MINIMA, e["cor"], algn="ctr") for k, t in enumerate(leg_qr)),
-                    y=104.4 + lado_qr + 0.2, h=len(leg_qr) * m.linha_cm(FONTE_MINIMA) + 0.1)
+                    y=104.4 + lado_qr + 0.2, h=h_leg_qr)
 
     # ---------------- grava
     xml = xml.replace("</p:spTree>", "".join(novas) + "</p:spTree>")
@@ -752,7 +812,9 @@ def montar(modelo: Path, conteudo: Path, fonte_tcc: Path, qr_png: Path, saida: P
             z.writestr(nome, partes[nome])
     return {"resumo_palavras": contar_palavras(resumo), "numeros_sem_origem": numeros_sem_origem("\n".join(textos_do_banner), tcc),
             "texto_de_exemplo_que_ficou": restos_do_modelo(xml), "fonte_minima_pt": fonte_minima(xml),
-            "formas_fora_do_slide": formas_fora_do_slide(xml), "espaco_entre_secoes_da_esquerda_cm": round(vao, 2),
+            "formas_fora_do_slide": formas_fora_do_slide(xml, tamanho=tamanho),
+            "textos_perto_da_borda": textos_perto_da_borda(xml, tamanho=tamanho),
+            "espaco_entre_secoes_da_esquerda_cm": round(vao, 2), "lado_do_qr_cm": lado_qr,
             "grafico": sobre_o_grafico, "fonte_do_grafico": dados["fonte"], "url_do_qr": url, "avisos": avisos}
 
 
@@ -878,8 +940,12 @@ def conferir_pptx(pptx: Path) -> dict:
     with zipfile.ZipFile(pptx) as z:
         slides = [n for n in z.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml", n)]
         junto = b"".join(z.read(n) for n in z.namelist() if n.endswith(".xml"))
+        # ! Alteração de IA - Revisar: (02/12/2026) a margem de 2 cm é conferida também no .pptx final, já salvo pelo PowerPoint.
+        # ! Motivo: o PowerPoint acerta o tamanho do slide ao salvar; a conferência da montagem vê o tamanho do modelo, não o final.
+        perto = textos_perto_da_borda(z.read("ppt/slides/slide1.xml").decode("utf-8"),
+                                      tamanho=tamanho_do_slide(z.read("ppt/presentation.xml").decode("utf-8")))
     marcas = [t for t in ("claude", "anthropic", "de IA - Revisar", "! Motivo") if t.encode("utf-8").lower() in junto.lower()]
-    return {"slides": len(slides), "marcas_de_ia": marcas}
+    return {"slides": len(slides), "marcas_de_ia": marcas, "textos_perto_da_borda": perto}
 
 
 # ---------------------------------------------------------------------------------------------- linha de comando
@@ -918,6 +984,10 @@ def main(argv: list[str] | None = None) -> int:
             falhas.append(f"fonte de {rel['fonte_minima_pt']} pt")
         if rel["formas_fora_do_slide"]:
             falhas.append("formas fora do slide: " + "; ".join(rel["formas_fora_do_slide"]))
+        # ! Alteração de IA - Revisar: (02/12/2026) texto a menos de 2 cm da borda passa a ser falha da geração.
+        # ! Motivo: o guia do modelo pede essa margem de segurança, e o rodapé a 0,9 cm da borda saiu na entrega de 02/12/2026 sem aviso.
+        if rel["textos_perto_da_borda"]:
+            falhas.append("texto a menos de 2 cm da borda: " + "; ".join(rel["textos_perto_da_borda"]))
         if args.pdf:
             pdf = args.saida.with_suffix(".pdf")
             autor, titulo = "; ".join(d["autores"]), f"{d['titulo']}: {d['subtitulo']}"
@@ -939,7 +1009,16 @@ def main(argv: list[str] | None = None) -> int:
                 falhas.append(f"PDF com {rel['pdf']['paginas']} páginas e tamanho {rel['pdf']['tamanho_cm']}")
             if rel["pdf"]["marcas_de_ia"] or rel["pptx"]["marcas_de_ia"] or rel["pptx"]["slides"] != 1:
                 falhas.append("o .pptx ou o PDF têm marca de IA ou mais de um slide")
-            if args.copiar_para:
+            # ! Alteração de IA - Revisar: (02/12/2026) texto a menos de 2 cm da borda no .pptx final também é falha.
+            # ! Motivo: é o arquivo que vai para a entrega, com o tamanho de slide que o PowerPoint gravou ao salvar.
+            if rel["pptx"]["textos_perto_da_borda"]:
+                falhas.append("no .pptx final, texto a menos de 2 cm da borda: " + "; ".join(rel["pptx"]["textos_perto_da_borda"]))
+            # ! Alteração de IA - Revisar: (02/12/2026) a cópia para a pasta de entrega só acontece se nenhuma conferência falhou.
+            # ! Motivo: antes o banner ia para `TCC/Entrega_Banner_TCC` do clone mesmo com falha (texto na borda, fonte pequena),
+            # e de lá seguia para o commit da entrega.
+            if args.copiar_para and falhas:
+                print(f"não copiado para {args.copiar_para}: a geração tem falhas", file=sys.stderr)
+            elif args.copiar_para:
                 args.copiar_para.mkdir(parents=True, exist_ok=True)
                 for arq in (args.saida, pdf):
                     shutil.copyfile(arq, args.copiar_para / arq.name)
@@ -954,7 +1033,8 @@ def main(argv: list[str] | None = None) -> int:
     args.registro.parent.mkdir(parents=True, exist_ok=True)
     args.registro.write_text(json.dumps(registro, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     for chave in ("resumo_palavras", "numeros_sem_origem", "texto_de_exemplo_que_ficou", "fonte_minima_pt", "formas_fora_do_slide",
-                  "espaco_entre_secoes_da_esquerda_cm", "grafico", "qr_lido_de_volta", "transbordos", "pdf", "pptx", "avisos"):
+                  "textos_perto_da_borda", "espaco_entre_secoes_da_esquerda_cm", "lado_do_qr_cm", "grafico", "qr_lido_de_volta",
+                  "transbordos", "pdf", "pptx", "avisos"):
         if chave in rel:
             print(f"{chave}: {rel[chave]}")
     print("RESULTADO: " + ("tudo ok" if not falhas else "FALHAS: " + " | ".join(falhas)))

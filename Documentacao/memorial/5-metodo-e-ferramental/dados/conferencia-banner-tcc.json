@@ -6,7 +6,9 @@
  "texto_de_exemplo_que_ficou": [],
  "fonte_minima_pt": 22.0,
  "formas_fora_do_slide": [],
+ "textos_perto_da_borda": [],
  "espaco_entre_secoes_da_esquerda_cm": 2.24,
+ "lado_do_qr_cm": 8.8,
  "grafico": {
   "altura_por_cenario_cm": 1.62,
   "escala_max_s": 400,
@@ -27,7 +29,8 @@
  },
  "pptx": {
   "slides": 1,
-  "marcas_de_ia": []
+  "marcas_de_ia": [],
+  "textos_perto_da_borda": []
  },
  "slides_no_powerpoint": 1,
  "copiado_para": "..\\squad-24-projeto\\TCC\\Entrega_Banner_TCC",
