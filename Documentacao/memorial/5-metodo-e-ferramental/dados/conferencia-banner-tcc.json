@@ -1,0 +1,35 @@
+{
+ "_tag": "! Alteração de IA - Revisar: registro da conferência do banner A0 do TCC, gravado por ferramentas/gerar_banner_tcc.py.",
+ "_motivo": "! Motivo: o checklist da issue do banner pede resumo de até 100 palavras, nenhum texto abaixo de 22 pt, nenhum texto de exemplo e o PDF em A0; o registro guarda o que o script conferiu.",
+ "resumo_palavras": 97,
+ "numeros_sem_origem": [],
+ "texto_de_exemplo_que_ficou": [],
+ "fonte_minima_pt": 22.0,
+ "formas_fora_do_slide": [],
+ "espaco_entre_secoes_da_esquerda_cm": 2.24,
+ "grafico": {
+  "altura_por_cenario_cm": 1.62,
+  "escala_max_s": 400,
+  "largura_dos_nomes_cm": 12.25
+ },
+ "fonte_do_grafico": "`fase5/medicao.json` (`tempo.por_cenario`, `tempo.geral`, `lados` e `task_success.por_cenario`): a corrida 28b do agente, com cinco repetições por cenário, e as três sessões da linha de base manual, uma tentativa de cada integrante por cenário",
+ "url_do_qr": "https://github.com/EricDerre/TCC",
+ "avisos": [],
+ "qr_lido_de_volta": true,
+ "transbordos": [],
+ "pdf": {
+  "paginas": 1,
+  "tamanho_cm": [
+   84.1,
+   118.9
+  ],
+  "marcas_de_ia": []
+ },
+ "pptx": {
+  "slides": 1,
+  "marcas_de_ia": []
+ },
+ "slides_no_powerpoint": 1,
+ "copiado_para": "..\\squad-24-projeto\\TCC\\Entrega_Banner_TCC",
+ "falhas": []
+}

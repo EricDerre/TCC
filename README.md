@@ -34,11 +34,14 @@ Trabalho de Conclusão de Curso em Ciência da Computação (Universidade Cidade
      ! Motivo: o Word e o PDF da versão 7 saíram em 27/11/2026, com as páginas de Hammoudi (2016) e de Faceli et al. (2025) conferidas nas fontes (decisão 191); a página apontava para a versão 6. -->
 <!-- ! Alteração de IA - Revisar: (01/12/2026, decisões 198 a 207) a frase de estado do alto, a linha "Ler o trabalho formal" e a árvore do repositório passam a apontar para a versão 8, com 144 páginas.
      ! Motivo: o Word e o PDF da versão 8 saíram em 01/12/2026, depois da revisão final do documento (o corte do texto, as datas, as normas em vigor e as correções conferidas contra as fontes); a página apontava para a versão 7. -->
+<!-- ! Alteração de IA - Revisar: (02/12/2026, decisão 208) a tabela "Quero..." ganhou a linha do banner da apresentação final, em PDF e em PowerPoint.
+     ! Motivo: o banner é entregue ao orientador até 04/12/2026 e exposto na apresentação de 07/12/2026; sem a linha, ele não seria achado pela página de entrada do repositório. -->
 | Quero... | Vá para |
 |---|---|
 | Entender o projeto e ver os resultados | as seções abaixo |
 | Explorar cada resultado, um assunto por aba | [Painel do projeto](https://claude.ai/artifact/LhXeAccx5NMk1HprycHApN) |
 | Ler o trabalho formal, nas normas da ABNT | O documento do TCC na versão final, a 8, de 01/12/2026, em [PDF](Documentacao/TCC_v8_20261201.pdf) e em [Word](Documentacao/TCC_v8_20261201.docx): 144 páginas, com todas as fases, as limitações numa lista só e, nos apêndices, o quadro das corridas, as tabelas auxiliares, o protocolo da medida com pessoas, o instalador, o hub e as ferramentas avaliadas e descartadas. Os dois saem da [fonte em Markdown](Documentacao/TCC%20-%20ABNT%2014724%20-%20V1.md) |
+| Ver o banner da apresentação final | O banner em A0, em [PDF](Documentacao/banner/Banner_TCC_Squad-24.pdf) e em [PowerPoint](Documentacao/banner/Banner_TCC_Squad-24.pptx), gerado do modelo do orientador por `ferramentas/gerar_banner_tcc.py` |
 | Ver scripts, configurações e os valores de cada rodada | [Detalhes técnicos](DETALHES-TECNICOS.md) |
 | Ver o número exato por trás de cada figura | [Dados das figuras](Documentacao/figuras/dados-das-figuras.md) |
 | Saber o que foi decidido e por quê | [Memorial](Documentacao/Memorial%20de%20Desenvolvimento.md), [roadmap](Documentacao/memorial/roadmap.md), [pendências](Documentacao/memorial/pendencias.md) e o relatório de cada fase, na tabela de [Onde o projeto está](#onde-o-projeto-está) |
