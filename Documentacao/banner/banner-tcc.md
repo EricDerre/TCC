@@ -96,11 +96,12 @@ O objetivo foi cumprido: o agente foi construído e medido, a cura de localizado
 - HAMMOUDI, M.
 - LERCHER, A.
 
+<!-- ! Alteração de IA - Revisar: (04/12/2026) as seções `qr` e `qr-legenda` passam a ter o endereço do QR Code de avaliação da banca e a legenda "Avaliação da Banca", os valores do banner entregue em 04/12/2026; a imagem do QR Code é a enviada pelo orientador, `QRCode_Avaliacao_Squad-24.png`, nesta pasta.
+     ! Motivo: o orientador pediu esse QR Code na issue #102 (03/12/2026), e a troca foi feita à mão no .pptx entregue (decisão 209); com o endereço do repositório aqui, `ferramentas/gerar_banner_tcc.py` voltaria a pôr a legenda antiga, e a leitura de volta, que compara o QR Code com a seção `qr`, reprovaria o banner. -->
 ## qr
 
-https://github.com/EricDerre/TCC
+https://asyncsoftware.com.br/a/hFHAFEdE3zjE4EklvN3LlQ
 
 ## qr-legenda
 
-Repositório do projeto
-github.com/EricDerre/TCC
+Avaliação da Banca

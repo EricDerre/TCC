@@ -13,6 +13,11 @@ from types import SimpleNamespace
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import painel_fases as pf
 import painel_textos as pt
+# ! Alteração de IA - Revisar: (08/12/2026, fechamento do projeto, decisão 210) os testes do Início passam a usar `resultado_da_banca`, que lê
+# a transcrição do resultado da banca da issue #104, para conferir o bloco "O resultado da banca" no alto da aba.
+# ! Motivo: o Início ganhou o resultado da banca em cartões; sem o teste, o bloco poderia sumir, sair com outro número que não o da
+# transcrição ou trazer uma tabela solta, que o painel recolhe como se fosse dado.
+import resultado_da_banca as rb
 
 RAIZ = Path(__file__).resolve().parents[1]
 README_REAL = pf.README.read_text(encoding="utf-8")
@@ -382,6 +387,23 @@ class TesteInicio(unittest.TestCase):
         self.assertIn("Nenhuma decisão em aberto", h)
         self.assertIn("Nenhuma corrida por rodar", h)
 
+    # ! Alteração de IA - Revisar: (08/12/2026, decisão 210) testes novos do bloco "O resultado da banca" no alto do Início.
+    # ! Motivo: o bloco vem da transcrição da issue #104; o teste confere o conceito, a nota, a média de um critério com as notas dos
+    # avaliadores, que ele vem antes de "O problema", que não traz tabela solta e que some quando não há transcrição.
+    def teste_resultado_da_banca_no_alto(self):
+        h = pf.secao_inicio(self.dados, self.pend, ROAD, NAV, README_FALSO, FLUXO, banca=rb.carregar())
+        self.assertIn("<h2>O resultado da banca</h2>", h)
+        self.assertIn("<strong>Aprovado pela banca do TCC em 07/12/2026.</strong>", h)
+        self.assertIn("<span>Nota no retorno detalhado</span><b>9,25 de 10</b>", h)
+        self.assertIn("<span>Inovação</span><b>9,40</b><small>notas: 10,00 · 9,00 · 10,00 · 10,00 · 8,00</small>", h)
+        self.assertIn("Excelente, convém caminhar para um Mestrado", h)
+        self.assertNotIn("<table", h)
+        self.assertLess(h.index("<h2>O resultado da banca</h2>"), h.index("<h2>O problema</h2>"))
+
+    def teste_sem_transcricao_da_banca_nao_ha_bloco(self):
+        h = pf.secao_inicio(self.dados, self.pend, ROAD, NAV, README_FALSO, FLUXO, banca={})
+        self.assertNotIn("O resultado da banca", h)
+
 
 class TesteCoerencia(unittest.TestCase):
     def _nav_completa(self):
@@ -481,6 +503,17 @@ class TestePaginaGerada(unittest.TestCase):
         inicio = self.secoes["inicio"]
         for trecho in ("<h2>O problema</h2>", "<h2>Como o agente trabalha</h2>", '<ol class="caminho">', "<h2>O que já descobrimos</h2>", "<h2>O que ainda não dá para afirmar</h2>"):
             self.assertIn(trecho, inicio)
+
+    # ! Alteração de IA - Revisar: confere a descrição de busca (<meta name="claude:search">) logo depois do <title> do painel gerado.
+    # ! Motivo: o servidor de artefatos do claude.ai pede essa descrição em toda página republicada (de duas a quatro frases,
+    # abaixo de 600 caracteres), e o painel publicado até a versão de 04/12/2026 não tinha; sem o teste, o gerador podia perdê-la sem aviso.
+    def teste_cabecalho_tem_descricao_de_busca_logo_depois_do_titulo(self):
+        achado = re.search(r'<title>Painel do Agente de QA</title>\n<meta name="claude:search" content="([^"]+)">', self.pagina)
+        self.assertIsNotNone(achado, "falta a descrição de busca logo depois do título")
+        descricao = achado.group(1)
+        self.assertLess(len(descricao), 600)
+        self.assertTrue(2 <= descricao.count(". ") + 1 <= 4, "de duas a quatro frases")
+        self.assertNotIn("—", descricao)
 
     def teste_pagina_fala_do_grupo(self):
         self.assertEqual(self.pg.sobras(self.pagina), [], "o painel fala do grupo, e não do autor nem de você")

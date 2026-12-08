@@ -788,9 +788,17 @@ def pagina(dados: dict, blocos: dict, figs: dict, pend: list, road: dict, topico
                   .replace("__SELETORES__", json.dumps(seletores)))
     nav = pf.html_navegacao(tp.NAV, road)
     referencias_md = (MEMORIAL / "2-pesquisa-e-literatura" / "referencias.md").read_text(encoding="utf-8")
+    # ! Alteração de IA - Revisar: (08/12/2026) descrição de busca do painel, gravada em <meta name="claude:search"> logo depois do <title>.
+    # ! Motivo: o servidor de artefatos do claude.ai pede, em toda página republicada, de duas a quatro frases dizendo o que a página é, o que
+    # quem abre faz nela e como ela se parece; o painel publicado no mesmo endereço até 04/12/2026 não tinha (testar_painel_fases.py confere).
+    descricao_de_busca = ("Painel do TCC sobre um agente de QA que testa sistemas web de ponta a ponta e conserta sozinho o localizador quebrado. "
+                          "Quem abre vê o resultado da banca, percorre as fases do projeto, o roadmap, as pendências e o glossário, "
+                          "e lê o resultado de cada experimento. A página tem menu lateral por fase, cartões com os números-chave e gráficos. "
+                          "Também funciona como relatório do projeto, dashboard de pesquisa e memorial visual.")
     return f"""<!-- ! Alteração de IA - Revisar: painel do projeto, GERADO por ferramentas/gerar_dashboard.py a partir de pendencias.md, roadmap.md e dos registros oficiais dos testes (não editar à mão; --check acusa diferença).
      ! Motivo: o Eric pediu as pendências e o roadmap em forma visual e um único painel do projeto, acessível de qualquer lugar; todo valor sai dos mesmos arquivos do Memorial. -->
 <title>Painel do Agente de QA</title>
+<meta name="claude:search" content="{descricao_de_busca}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>{CSS}{pf.CSS}{pglos.CSS}</style>
 <div class="pagina">

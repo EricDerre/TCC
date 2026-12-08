@@ -7,6 +7,29 @@
 [![PHP 8.2](https://img.shields.io/badge/PHP-8.2-777BB4?logo=php&logoColor=white)](Programacao/CobaiaFront)
 [![Modelo local](https://img.shields.io/badge/LLM%20local-Ollama%20%C2%B7%20qwen2.5%3A7b-1f6feb)](Programacao/AgenteCore/experimentos)
 [![Painel do projeto](https://img.shields.io/badge/painel-do%20projeto-8957e5)](https://claude.ai/artifact/LhXeAccx5NMk1HprycHApN)
+[![Banca do TCC: aprovado, 9,25 de 10](https://img.shields.io/badge/banca%20do%20TCC-aprovado%20%C2%B7%209%2C25%20de%2010-2ea44f)](Documentacao/memorial/5-metodo-e-ferramental/dados/resultado-da-banca.json)
+
+<!-- ! Alteração de IA - Revisar: (08/12/2026, fechamento do projeto, decisão 210) o selo "Banca do TCC" ao lado dos outros selos e, logo abaixo, o resultado da banca: o conceito Aprovado, a nota no retorno detalhado, a tabela dos cinco avaliadores, o "Como ler", os comentários da banca e a fonte. O selo e o bloco entre as marcas resultado-da-banca são escritos por `ferramentas/resultado_da_banca.py` a partir de `Documentacao/memorial/5-metodo-e-ferramental/dados/resultado-da-banca.json`: para mudar, mude o JSON e rode o script.
+     ! Motivo: o Eric pediu (08/12/2026) as notas da banca na capa do README; o TCC foi apresentado em 07/12/2026 e aprovado, e o orientador publicou o resultado na issue #104 do repositório da disciplina, que é de acesso restrito à turma, então a capa traz a tabela e aponta para a transcrição guardada neste repositório, com as contas conferidas por script. -->
+<!-- resultado-da-banca:inicio -->
+> **Aprovado pela banca do TCC em 07/12/2026.** O resultado oficial é o conceito Aprovado. No retorno detalhado, a nota do trabalho foi **9,25 de 10** (37 de 40 pontos), a média dos cinco avaliadores.
+
+| Critério (0 a 10) | Avaliador(a) 1 | Avaliador(a) 2 | Avaliador(a) 3 | Avaliador(a) 4 | Avaliador(a) 5 | Média |
+|---|---:|---:|---:|---:|---:|---:|
+| Inovação | 10,00 | 9,00 | 10,00 | 10,00 | 8,00 | **9,40** |
+| Problema, Solução e Impacto | 9,00 | 9,00 | 8,00 | 9,00 | 10,00 | **9,00** |
+| Demonstração e Qualidade Técnica | 10,00 | 8,00 | 9,00 | 10,00 | 10,00 | **9,40** |
+| Comunicação e Arguição | 9,00 | 9,00 | 9,00 | 9,00 | 10,00 | **9,20** |
+| Total (0 a 40) | 38,00 | 35,00 | 36,00 | 38,00 | 38,00 | **37,00** |
+| Nota na escala 0 a 10 | 9,50 | 8,75 | 9,00 | 9,50 | 9,50 | **9,25** |
+
+**Como ler:** cada linha é um critério da banca, e cada coluna, a nota que um avaliador deu, de 0 a 10; quanto maior, melhor. A coluna Média é a média dos cinco avaliadores. A linha "Total (0 a 40)" soma os quatro critérios, e a linha "Nota na escala 0 a 10" é esse total dividido por 4.
+
+**O que a banca escreveu para o grupo:** "Excelente, convém caminhar para um Mestrado" (avaliador(a) 1) e "Investir em segurança do código e vulnerabilidades. Conceitos de harness pode ajudar em decisões futuras" (avaliador(a) 3).
+
+Fonte: issue #104 ("[TCC] Resultado da Banca - Squad 24"), aberta pelo orientador em 08/12/2026 no repositório da disciplina, de acesso restrito à turma; a transcrição, com as contas conferidas por `ferramentas/resultado_da_banca.py`, está em [resultado-da-banca.json](Documentacao/memorial/5-metodo-e-ferramental/dados/resultado-da-banca.json).
+
+<!-- resultado-da-banca:fim -->
 
 Trabalho de Conclusão de Curso em Ciência da Computação (Universidade Cidade de São Paulo, 2026). É um agente de testes que abre um sistema web como uma pessoa abriria, percebe quando algo quebrou, diz por que quebrou e, quando a causa é só um seletor que mudou, conserta o próprio teste. Tudo roda na máquina de quem testa: o modelo de linguagem é local (Ollama, só CPU, sem nuvem).
 
@@ -20,7 +43,9 @@ Trabalho de Conclusão de Curso em Ciência da Computação (Universidade Cidade
      ! Motivo: a frase dizia que a Pós-Fase 4 estava em andamento e que faltava a documentação final; o Eric fechou a fase em 26/11/2026 (decisão 179), com o texto final do TCC escrito e o hub aprovado. Os números da Fase 5 são os que já estavam na frase. -->
 <!-- ! Alteração de IA - Revisar: (26/11/2026, revisão geral do README) a frase de estado do alto passa a dizer que todas as fases estão concluídas e a dar só o resultado central; saiu o que ela contava da Pós-Fase 4 (as três corridas, o hub, a seleção pelo Git e a corrida curta, com as datas).
      ! Motivo: o Eric olhou a página no GitHub e pediu o README como documento geral do projeto, sem informação específica de uma fase; o que saiu está na linha da Pós-Fase 4 da tabela "Onde o projeto está" e no relatório da fase, para onde ela aponta. Os números da Fase 5 são os que já estavam na frase. -->
-> **Em 26/11/2026:** todas as fases do projeto estão concluídas, e a tabela de [Onde o projeto está](#onde-o-projeto-está) diz o que cada uma respondeu. O resultado central: nos dez cenários medidos, o agente reparou mais rápido que as pessoas, 66,3 s contra 219,7 s na média. O documento do TCC está na versão final, a 8, em [PDF](Documentacao/TCC_v8_20261201.pdf) e em [Word](Documentacao/TCC_v8_20261201.docx). O que resta é a leitura do texto pelo grupo.
+<!-- ! Alteração de IA - Revisar: (08/12/2026, fechamento do projeto, decisão 210) a frase de estado do alto passou de 26/11/2026 a 08/12/2026: diz que o projeto está encerrado e que o documento do TCC foi apresentado à banca em 07/12/2026, com o resultado no alto da página; sai "O que resta é a leitura do texto pelo grupo".
+     ! Motivo: o TCC foi apresentado em 07/12/2026 e aprovado pela banca, e o Eric pediu (08/12/2026) para fechar o projeto de vez; a frase ainda dava o projeto como à espera da leitura do grupo. Os números do resultado central são os que já estavam na frase. -->
+> **Em 08/12/2026:** o projeto está encerrado. Todas as fases estão concluídas, e a tabela de [Onde o projeto está](#onde-o-projeto-está) diz o que cada uma respondeu. O resultado central: nos dez cenários medidos, o agente reparou mais rápido que as pessoas, 66,3 s contra 219,7 s na média. O documento do TCC está na versão final, a 8, em [PDF](Documentacao/TCC_v8_20261201.pdf) e em [Word](Documentacao/TCC_v8_20261201.docx), e foi apresentado à banca em 07/12/2026, com o resultado no alto desta página.
 
 <!-- ! Alteração de IA - Revisar: (26/11/2026, fechamento da Pós-Fase 4) a linha "Ler o trabalho formal" passa a dizer que o texto final está na fonte em Markdown e que o Word e o PDF da versão 5 ainda não foram gerados; o Word de 05/11/2026 fica dito como a versão 3.
      ! Motivo: o Eric pediu, no fechamento, que o README traga o documento do TCC na versão final; a fase fechou antes de o Word e o PDF da versão 5 serem gerados (decisão 179), e a página apontava o Word de 05/11/2026 como "o documento do TCC", quando ele é a versão 3, sem a Fase 5 nem a Pós-Fase 4. O `TCC_v4_20261105.docx` é de um coautor e não é a versão oficial (decisões 173 e 174). -->
@@ -36,12 +61,14 @@ Trabalho de Conclusão de Curso em Ciência da Computação (Universidade Cidade
      ! Motivo: o Word e o PDF da versão 8 saíram em 01/12/2026, depois da revisão final do documento (o corte do texto, as datas, as normas em vigor e as correções conferidas contra as fontes); a página apontava para a versão 7. -->
 <!-- ! Alteração de IA - Revisar: (02/12/2026, decisão 208) a tabela "Quero..." ganhou a linha do banner da apresentação final, em PDF e em PowerPoint.
      ! Motivo: o banner é entregue ao orientador até 04/12/2026 e exposto na apresentação de 07/12/2026; sem a linha, ele não seria achado pela página de entrada do repositório. -->
+<!-- ! Alteração de IA - Revisar: (04/12/2026, decisão 209) a linha do banner na tabela "Quero..." passa a dizer que o PDF e o PowerPoint são os do banner entregue em 04/12/2026, com o QR Code de avaliação da banca, e a apontar para o texto-fonte do banner.
+     ! Motivo: a linha descrevia o banner de 02/12/2026, com o QR Code do repositório; os dois arquivos desta linha passaram a ser os entregues, e `ferramentas/gerar_banner_tcc.py` passou a montar o mesmo banner, com o QR Code enviado pelo orientador. -->
 | Quero... | Vá para |
 |---|---|
 | Entender o projeto e ver os resultados | as seções abaixo |
 | Explorar cada resultado, um assunto por aba | [Painel do projeto](https://claude.ai/artifact/LhXeAccx5NMk1HprycHApN) |
 | Ler o trabalho formal, nas normas da ABNT | O documento do TCC na versão final, a 8, de 01/12/2026, em [PDF](Documentacao/TCC_v8_20261201.pdf) e em [Word](Documentacao/TCC_v8_20261201.docx): 144 páginas, com todas as fases, as limitações numa lista só e, nos apêndices, o quadro das corridas, as tabelas auxiliares, o protocolo da medida com pessoas, o instalador, o hub e as ferramentas avaliadas e descartadas. Os dois saem da [fonte em Markdown](Documentacao/TCC%20-%20ABNT%2014724%20-%20V1.md) |
-| Ver o banner da apresentação final | O banner em A0, em [PDF](Documentacao/banner/Banner_TCC_Squad-24.pdf) e em [PowerPoint](Documentacao/banner/Banner_TCC_Squad-24.pptx), gerado do modelo do orientador por `ferramentas/gerar_banner_tcc.py` |
+| Ver o banner da apresentação final | O banner em A0 entregue em 04/12/2026, em [PDF](Documentacao/banner/Banner_TCC_Squad-24.pdf) e em [PowerPoint](Documentacao/banner/Banner_TCC_Squad-24.pptx), com o QR Code de avaliação da banca. Ele sai do modelo do orientador e do [texto do banner](Documentacao/banner/banner-tcc.md) por `ferramentas/gerar_banner_tcc.py` |
 | Ver scripts, configurações e os valores de cada rodada | [Detalhes técnicos](DETALHES-TECNICOS.md) |
 | Ver o número exato por trás de cada figura | [Dados das figuras](Documentacao/figuras/dados-das-figuras.md) |
 | Saber o que foi decidido e por quê | [Memorial](Documentacao/Memorial%20de%20Desenvolvimento.md), [roadmap](Documentacao/memorial/roadmap.md), [pendências](Documentacao/memorial/pendencias.md) e o relatório de cada fase, na tabela de [Onde o projeto está](#onde-o-projeto-está) |

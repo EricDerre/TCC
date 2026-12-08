@@ -8,16 +8,20 @@
  "formas_fora_do_slide": [],
  "textos_perto_da_borda": [],
  "espaco_entre_secoes_da_esquerda_cm": 2.24,
- "lado_do_qr_cm": 8.8,
+ "qr": {
+  "lado_cm": 12.0,
+  "lido": [
+   "https://asyncsoftware.com.br/a/hFHAFEdE3zjE4EklvN3LlQ"
+  ],
+  "falhas": []
+ },
  "grafico": {
   "altura_por_cenario_cm": 1.62,
   "escala_max_s": 400,
   "largura_dos_nomes_cm": 12.25
  },
  "fonte_do_grafico": "`fase5/medicao.json` (`tempo.por_cenario`, `tempo.geral`, `lados` e `task_success.por_cenario`): a corrida 28b do agente, com cinco repetições por cenário, e as três sessões da linha de base manual, uma tentativa de cada integrante por cenário",
- "url_do_qr": "https://github.com/EricDerre/TCC",
  "avisos": [],
- "qr_lido_de_volta": true,
  "transbordos": [],
  "pdf": {
   "paginas": 1,
@@ -25,14 +29,23 @@
    84.1,
    118.9
   ],
-  "marcas_de_ia": []
+  "marcas_de_ia": [],
+  "qr_lido": [
+   "https://asyncsoftware.com.br/a/hFHAFEdE3zjE4EklvN3LlQ"
+  ]
  },
  "pptx": {
   "slides": 1,
   "marcas_de_ia": [],
-  "textos_perto_da_borda": []
+  "textos_perto_da_borda": [],
+  "qr": {
+   "lado_cm": 12.0,
+   "lido": [
+    "https://asyncsoftware.com.br/a/hFHAFEdE3zjE4EklvN3LlQ"
+   ],
+   "falhas": []
+  }
  },
  "slides_no_powerpoint": 1,
- "copiado_para": "..\\squad-24-projeto\\TCC\\Entrega_Banner_TCC",
  "falhas": []
 }

@@ -2,20 +2,29 @@
 # ! Alteração de IA - Revisar: script novo (02/12/2026) que gera o banner A0 da apresentação final do TCC (squad 24). Abre o modelo do
 # orientador (`Documentacao/banner/Modelo_Banner_TCC_A0.pptx`), preenche os textos a partir de `Documentacao/banner/banner-tcc.md` e
 # do bloco Dados e das referências do documento do TCC, desenha com formas do PowerPoint o fluxo do agente e o gráfico do agente
-# contra as pessoas (dados de `fase5/medicao.json`, pelo `coletar()` de `gerar_figuras_documentos.py`), põe o QR Code estático do
-# repositório, confere os números, o tamanho mínimo das fontes e o texto de exemplo esquecido, e, pelo PowerPoint (COM), apaga a
+# contra as pessoas (dados de `fase5/medicao.json`, pelo `coletar()` de `gerar_figuras_documentos.py`), põe o QR Code de avaliação
+# da banca, confere os números, o tamanho mínimo das fontes e o texto de exemplo esquecido, e, pelo PowerPoint (COM), apaga a
 # página do guia, mede se algum texto transborda da caixa e exporta o PDF em A0.
 # ! Motivo: a issue do banner, no repositório da disciplina, pede o .pptx editável e o PDF até 04/12/2026, sem texto abaixo de 22 pt,
 # com resumo de até 100 palavras e imagens a 150 dpi; as figuras do documento, feitas para A4, ficariam com rótulos de cerca de 12 pt
 # no banner, e o Eric escolheu (02/12/2026) desenhar as duas figuras com formas nativas, editáveis, e o QR Code para
 # github.com/EricDerre/TCC. Cada número do texto do banner é conferido contra a versão 8 do TCC, para nenhum ser digitado sem origem.
+# ! Alteração de IA - Revisar: (04/12/2026) o QR Code passa a ser a imagem de avaliação da banca enviada pelo orientador
+# (`Documentacao/banner/QRCode_Avaliacao_Squad-24.png`), com 12 cm de lado e a legenda "Avaliação da Banca", na posição do banner
+# entregue em 04/12/2026; a leitura de volta passa a ser feita por `ler_qr.py`, sem pacote de fora, no QR Code do .pptx montado,
+# no do .pptx final e no do PDF, e reprova a geração, assim como um QR Code com menos de 12 cm; a opção --gerar-qr sai.
+# ! Motivo: na issue #102 (03/12/2026) o orientador pediu esse QR Code, com no mínimo 12 x 12 cm, e a troca foi feita à mão no
+# .pptx entregue (decisão 209); o gerador ainda punha o QR Code do repositório com 8,8 cm e desfaria a troca na próxima geração.
+# A leitura de volta dependia do pyzbar, baixado numa pasta temporária em 02/12/2026 e que não está mais na máquina: sem ele, a
+# geração terminava com "tudo ok" sem ter lido o QR Code.
 """Gera o banner A0 do TCC a partir do modelo do orientador.
 
 Uso (na raiz do repositório, com o Python da venv do projeto):
     python ferramentas/gerar_banner_tcc.py                 # monta o .pptx e confere, sem o PowerPoint
     python ferramentas/gerar_banner_tcc.py --pdf           # e, pelo PowerPoint, apaga o guia, mede o texto e exporta o PDF
     python ferramentas/gerar_banner_tcc.py --pdf --copiar-para ..\\squad-24-projeto\\TCC\\Entrega_Banner_TCC
-Opção --gerar-qr: refaz `Documentacao/banner/qr-repositorio.png` (precisa do pacote segno; a leitura de volta usa o pyzbar, se houver).
+O QR Code é a imagem enviada pelo orientador (`Documentacao/banner/QRCode_Avaliacao_Squad-24.png`), lida de volta por `ler_qr.py`:
+a geração falha se ele não abrir o endereço da seção `qr` do texto-fonte ou tiver menos de 12 cm de lado.
 Saída: `Documentacao/banner/Banner_TCC_Squad-24.pptx` (e `.pdf`) e o registro da conferência em
 `Documentacao/memorial/5-metodo-e-ferramental/dados/conferencia-banner-tcc.json`.
 """
@@ -34,18 +43,31 @@ import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
+# ! Alteração de IA - Revisar: (04/12/2026) o leitor de QR Code próprio (`ler_qr.py`, na mesma pasta) entra no lugar do pyzbar.
+# ! Motivo: rodando com `python -I`, a pasta do script não entra no caminho de importação; sem esta linha, `import ler_qr` falha.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ler_qr  # noqa: E402
+
 RAIZ = Path(__file__).resolve().parent.parent
 PASTA = RAIZ / "Documentacao" / "banner"
 MODELO = PASTA / "Modelo_Banner_TCC_A0.pptx"
 CONTEUDO = PASTA / "banner-tcc.md"
-QR = PASTA / "qr-repositorio.png"
+# ! Alteração de IA - Revisar: (04/12/2026) o QR Code passa a ser a imagem do orientador, e o desenho dele segue o banner entregue
+# em 04/12/2026: 12 cm de lado, o topo em y = 100,979 cm e a legenda 0,317 cm abaixo (y = 113,296 cm), centrado na caixa da legenda
+# do modelo (x = 69,965 cm).
+# ! Motivo: o orientador pediu na issue #102 o QR Code de avaliação com no mínimo 12 x 12 cm; a posição foi escolhida à mão no
+# .pptx entregue, para caber acima do rodapé sem tocar o texto das referências, e o gerador a repete para não desfazer a entrega.
+QR = PASTA / "QRCode_Avaliacao_Squad-24.png"
+QR_LADO = 12.0               # cm, o lado desenhado
+QR_LADO_MINIMO = 12.0        # cm, o mínimo pedido pelo orientador; abaixo disso a geração falha
+QR_Y = 100.979               # cm, o topo do QR Code no banner entregue
+QR_VAO_LEGENDA = 0.317       # cm entre o QR Code e a legenda, no banner entregue
 SAIDA = PASTA / "Banner_TCC_Squad-24.pptx"
 FONTE_TCC = RAIZ / "Documentacao" / "TCC - ABNT 14724 - V1.md"
 EXPERIMENTOS = RAIZ / "Programacao" / "AgenteCore" / "experimentos"
 REGISTRO = RAIZ / "Documentacao" / "memorial" / "5-metodo-e-ferramental" / "dados" / "conferencia-banner-tcc.json"
 FONTES = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
 PASTA_TEMPORARIA = Path.home() / "Documents" / "_tcc_tmp_banner"
-OFFICE_DLL = Path("C:/Program Files/Microsoft Office/root/Office16")   # traz o msvcr120.dll que o leitor zbar pede
 
 EMU_CM = 360000
 LARGURA_SLIDE, ALTURA_SLIDE = 84.1, 118.9
@@ -309,6 +331,15 @@ def texto_da_forma(xml: str, nome: str) -> str:
     return "".join(html.unescape(t) for t in re.findall(r"<a:t>(.*?)</a:t>", _exigir(xml, nome).group(0), flags=re.S))
 
 
+# ! Alteração de IA - Revisar: (04/12/2026) função nova: posição e tamanho (cm) de uma forma do slide.
+# ! Motivo: o QR Code passa a ser centrado na caixa da legenda do modelo, e a conferência do lado mínimo lê o tamanho da forma.
+def caixa_da_forma(xml: str, nome: str) -> tuple[float, float, float, float]:
+    corpo = _exigir(xml, nome).group(0)
+    off = re.search(r'<a:off x="(-?\d+)" y="(-?\d+)"/>', corpo)
+    ext = re.search(r'<a:ext cx="(\d+)" cy="(\d+)"/>', corpo)
+    return (int(off.group(1)) / EMU_CM, int(off.group(2)) / EMU_CM, int(ext.group(1)) / EMU_CM, int(ext.group(2)) / EMU_CM)
+
+
 def mover_grupo(xml: str, nomes: list[str], y: float) -> str:
     for n in nomes:
         xml = preencher(xml, n, y=y)
@@ -521,29 +552,43 @@ def desenhar_grafico(dados: dict, x0: float, y0: float, w: float, h: float, m: M
 
 # ---------------------------------------------------------------------------------------------- QR Code
 
-def gerar_qr(url: str, destino: Path, exigir: bool = True) -> bool:
-    try:
-        import segno
-    except ImportError:
-        if exigir:
-            raise ErroDeConteudo("o pacote segno não está disponível para gerar o QR Code")
-        return False
-    destino.parent.mkdir(parents=True, exist_ok=True)
-    segno.make(url, error="h", micro=False).save(str(destino), kind="png", scale=30, border=4, dark="#000000", light="#FFFFFF")
-    return True
-
-
-def conferir_qr(png: Path, url: str) -> bool | None:
-    """Lê o QR Code de volta; None se o leitor (pyzbar) não estiver disponível."""
-    if OFFICE_DLL.is_dir() and hasattr(os, "add_dll_directory"):
-        os.add_dll_directory(str(OFFICE_DLL))
-    try:
-        from PIL import Image
-        from pyzbar import pyzbar
-    except (ImportError, OSError, FileNotFoundError):
+# ! Alteração de IA - Revisar: (04/12/2026) a conferência do QR Code passa a olhar o banner, e não só a imagem de origem: o lado
+# menor da forma "QR Code - imagem" (mínimo de 12 cm) e o que o leitor próprio (`ler_qr.py`) lê da imagem que essa forma mostra,
+# comparado com o endereço do texto-fonte; as duas falhas vão para a lista de falhas da geração. `gerar_qr` (segno) sai.
+# ! Motivo: o orientador pediu, na issue #102, o QR Code de avaliação com no mínimo 12 x 12 cm; antes o lado não era conferido
+# (o gerador o encolhia até 8,8 cm), a leitura de volta só via o PNG de origem e, sem o pyzbar na máquina, devolvia "sem leitor"
+# sem reprovar a geração. O QR Code agora é a imagem do orientador, que o gerador não pode refazer.
+def lado_do_qr(slide: str) -> float | None:
+    """O lado menor (cm) da forma "QR Code - imagem"; None se o slide não tiver essa forma."""
+    if not _forma(slide, "QR Code - imagem"):
         return None
-    lidos = [x.data.decode("utf-8") for x in pyzbar.decode(Image.open(png))]
-    return lidos == [url]
+    _, _, w, h = caixa_da_forma(slide, "QR Code - imagem")
+    return min(w, h)
+
+
+def imagem_da_forma(z: zipfile.ZipFile, slide: str, nome: str) -> bytes | None:
+    """Os bytes da imagem que a forma mostra, pelo r:embed dela e pelas relações do slide 1 (o PowerPoint renomeia a mídia)."""
+    m = _forma(slide, nome)
+    rid = re.search(r'r:embed="([^"]+)"', m.group(0)) if m else None
+    rels = z.read("ppt/slides/_rels/slide1.xml.rels").decode("utf-8") if rid else ""
+    rel = re.search(r'<Relationship [^>]*Id="' + re.escape(rid.group(1)) + r'"[^>]*>', rels) if rid else None
+    alvo = re.search(r'Target="\.\./media/([^"]+)"', rel.group(0)) if rel else None
+    return z.read("ppt/media/" + alvo.group(1)) if alvo else None
+
+
+def conferir_qr(slide: str, png: bytes | None, url: str) -> dict:
+    """O QR Code do banner: o lado menor (cm), o que a leitura própria lê da imagem `png` e as falhas (lado abaixo de 12 cm, ou a
+    leitura diferente de exatamente `url`)."""
+    lado = lado_do_qr(slide)
+    lido = ler_qr.ler_imagem(png) if png else []
+    falhas = []
+    if lado is None:
+        falhas.append("o banner não tem a forma QR Code - imagem")
+    elif lado < QR_LADO_MINIMO - 1e-6:
+        falhas.append(f"o QR Code tem {lado:.2f} cm de lado; o orientador pede no mínimo {QR_LADO_MINIMO:.0f} cm")
+    if lido != [url]:
+        falhas.append(f"o QR Code lido de volta abre {' | '.join(lido) or 'nada'}, e não {url}")
+    return {"lado_cm": round(lado, 3) if lado is not None else None, "lido": lido, "falhas": falhas}
 
 
 # ---------------------------------------------------------------------------------------------- conferências
@@ -782,40 +827,54 @@ def montar(modelo: Path, conteudo: Path, fonte_tcc: Path, qr_png: Path, saida: P
         avisos.append("as referências passam do rodapé")
     url = secao("qr").paragrafos[0]
     leg_qr = secao("qr-legenda").paragrafos
-    h_leg_qr = len(leg_qr) * m.linha_cm(FONTE_MINIMA) + 0.1
-    # ! Alteração de IA - Revisar: (02/12/2026) o lado do QR Code deixa de ser 9,8 cm fixos: encolhe o necessário para a legenda dele
-    # terminar no limite de cima do rodapé, arredondado para baixo ao milímetro.
-    # ! Motivo: com o rodapé subindo para ficar a 2 cm da borda de baixo, o QR Code de 9,8 cm e a legenda passariam por cima dele.
-    lado_qr = min(9.8, math.floor((limite - 104.4 - 0.2 - h_leg_qr) * 10) / 10)
-    if lado_qr < 8.0:
-        avisos.append(f"o QR Code ficou com {lado_qr} cm de lado")
-    novas.append(imagem(ids(), "QR Code - imagem", "rIdQR", 70.9 + (10.2 - lado_qr) / 2, 104.4, lado_qr, lado_qr,
-                        f"QR Code do repositório do projeto: {url}"))
+    # ! Alteração de IA - Revisar: (04/12/2026) o QR Code deixa de encolher para caber acima do rodapé: fica com 12 cm de lado, o
+    # topo em y = 100,979 cm e o centro alinhado ao centro da caixa "QR Code - legenda" do modelo; a legenda vai 0,317 cm abaixo
+    # (y = 113,296 cm), numa caixa com a altura de duas linhas de 22 pt, a primeira linha em negrito. É o desenho do banner entregue
+    # em 04/12/2026. Se a legenda passar do limite de cima do rodapé, a geração avisa.
+    # ! Motivo: o lado calculado pelo espaço acima do rodapé dava 8,8 cm com o topo em 104,4 cm, e a próxima geração desfaria o
+    # QR Code de avaliação com no mínimo 12 x 12 cm que o orientador pediu na issue #102 e que foi posto à mão no .pptx entregue
+    # (decisão 209). A caixa da legenda manteve no banner entregue a altura de duas linhas da legenda de 02/12/2026 (nome e
+    # endereço do repositório); com a mesma altura, uma segunda linha na seção `qr-legenda` cabe sem mexer no QR Code.
+    x_leg, _, w_leg, _ = caixa_da_forma(xml, "QR Code - legenda")
+    y_leg_qr = QR_Y + QR_LADO + QR_VAO_LEGENDA
+    h_leg_qr = max(2, len(leg_qr)) * m.linha_cm(FONTE_MINIMA) + 0.1
+    if y_leg_qr + h_leg_qr > limite:
+        avisos.append(f"a legenda do QR Code termina em {y_leg_qr + h_leg_qr:.2f} cm, abaixo do limite do rodapé ({limite:.2f} cm)")
+    novas.append(imagem(ids(), "QR Code - imagem", "rIdQR", x_leg + w_leg / 2 - QR_LADO / 2, QR_Y, QR_LADO, QR_LADO,
+                        f"QR Code ({' '.join(leg_qr)}): {url}"))
     e = estilo(xml, "QR Code - legenda")
     xml = preencher(xml, "QR Code - legenda", "".join(paragrafo([(t, k == 0, False)], FONTE_MINIMA, e["cor"], algn="ctr") for k, t in enumerate(leg_qr)),
-                    y=104.4 + lado_qr + 0.2, h=h_leg_qr)
+                    y=y_leg_qr, h=h_leg_qr)
 
     # ---------------- grava
     xml = xml.replace("</p:spTree>", "".join(novas) + "</p:spTree>")
     rels = partes["ppt/slides/_rels/slide1.xml.rels"].decode("utf-8")
+    # ! Alteração de IA - Revisar: (04/12/2026) a imagem do QR Code vai para o pacote como `ppt/media/qr-code.png`, no lugar de
+    # `qr-repositorio.png`.
+    # ! Motivo: a imagem passou a ser a do QR Code de avaliação da banca, e o nome antigo diria que é o do repositório.
     if 'Id="rIdQR"' not in rels:
         rels = rels.replace("</Relationships>", '<Relationship Id="rIdQR" Type="http://schemas.openxmlformats.org/officeDocument/2006/'
-                                                'relationships/image" Target="../media/qr-repositorio.png"/></Relationships>')
+                                                'relationships/image" Target="../media/qr-code.png"/></Relationships>')
     partes["ppt/slides/slide1.xml"] = xml.encode("utf-8")
     partes["ppt/slides/_rels/slide1.xml.rels"] = rels.encode("utf-8")
-    partes["ppt/media/qr-repositorio.png"] = qr_png.read_bytes()
+    partes["ppt/media/qr-code.png"] = qr_png.read_bytes()
     # o modelo traz o orientador como autor e "Modelo de Banner de TCC (A0)" como título; o PDF exportado herda os dois
     ajustar_propriedades(partes, "; ".join(d["autores"]), f"{d['titulo']}: {d['subtitulo']}")
     saida.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(saida, "w", zipfile.ZIP_DEFLATED) as z:
         for nome in ([n for n in partes if n == "[Content_Types].xml"] + [n for n in partes if n != "[Content_Types].xml"]):
             z.writestr(nome, partes[nome])
+    # ! Alteração de IA - Revisar: (04/12/2026) o relatório troca `lado_do_qr_cm` e `url_do_qr` por `qr`: o lado e a leitura de volta
+    # do QR Code tirados do .pptx recém-gravado (a imagem achada pela forma e pelas relações do slide) e as falhas dessa conferência.
+    # ! Motivo: conferir o arquivo gravado, e não a imagem de origem, pega também uma relação do slide que aponte para outra imagem.
+    with zipfile.ZipFile(saida) as z:
+        qr = conferir_qr(xml, imagem_da_forma(z, xml, "QR Code - imagem"), url)
     return {"resumo_palavras": contar_palavras(resumo), "numeros_sem_origem": numeros_sem_origem("\n".join(textos_do_banner), tcc),
             "texto_de_exemplo_que_ficou": restos_do_modelo(xml), "fonte_minima_pt": fonte_minima(xml),
             "formas_fora_do_slide": formas_fora_do_slide(xml, tamanho=tamanho),
             "textos_perto_da_borda": textos_perto_da_borda(xml, tamanho=tamanho),
-            "espaco_entre_secoes_da_esquerda_cm": round(vao, 2), "lado_do_qr_cm": lado_qr,
-            "grafico": sobre_o_grafico, "fonte_do_grafico": dados["fonte"], "url_do_qr": url, "avisos": avisos}
+            "espaco_entre_secoes_da_esquerda_cm": round(vao, 2), "qr": qr,
+            "grafico": sobre_o_grafico, "fonte_do_grafico": dados["fonte"], "avisos": avisos}
 
 
 # ---------------------------------------------------------------------------------------------- PowerPoint (COM)
@@ -933,19 +992,27 @@ def conferir_pdf(pdf: Path) -> dict:
     paginas = len(re.findall(rb"/Type\s*/Page(?![s\w])", bruto))
     tamanho = [round(float(c) / 72 * 2.54, 1) for c in caixas[0]] if caixas else None
     marcas = [t for t in ("claude", "anthropic", "de IA - Revisar", "! Motivo") if t.encode("utf-8").lower() in bruto.lower()]
-    return {"paginas": paginas, "tamanho_cm": tamanho, "marcas_de_ia": marcas}
+    # ! Alteração de IA - Revisar: (04/12/2026) o QR Code também é lido de volta no PDF exportado (`qr_lido`), pelas imagens que o
+    # PowerPoint grava nele.
+    # ! Motivo: o PDF é o arquivo que vai para a impressão; se a exportação estragasse a imagem, só a banca notaria, na apresentação.
+    return {"paginas": paginas, "tamanho_cm": tamanho, "marcas_de_ia": marcas, "qr_lido": ler_qr.ler_pdf(bruto)}
 
 
-def conferir_pptx(pptx: Path) -> dict:
+def conferir_pptx(pptx: Path, url: str) -> dict:
     with zipfile.ZipFile(pptx) as z:
         slides = [n for n in z.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml", n)]
         junto = b"".join(z.read(n) for n in z.namelist() if n.endswith(".xml"))
+        slide = z.read("ppt/slides/slide1.xml").decode("utf-8")
         # ! Alteração de IA - Revisar: (02/12/2026) a margem de 2 cm é conferida também no .pptx final, já salvo pelo PowerPoint.
         # ! Motivo: o PowerPoint acerta o tamanho do slide ao salvar; a conferência da montagem vê o tamanho do modelo, não o final.
-        perto = textos_perto_da_borda(z.read("ppt/slides/slide1.xml").decode("utf-8"),
-                                      tamanho=tamanho_do_slide(z.read("ppt/presentation.xml").decode("utf-8")))
+        perto = textos_perto_da_borda(slide, tamanho=tamanho_do_slide(z.read("ppt/presentation.xml").decode("utf-8")))
+        # ! Alteração de IA - Revisar: (04/12/2026) o QR Code do .pptx final é conferido como o da montagem: lado de no mínimo
+        # 12 cm e leitura de volta igual a `url`, com a imagem achada pela forma "QR Code - imagem".
+        # ! Motivo: o PowerPoint renomeia as imagens ao salvar (image1.png, image2.png...), então a imagem só se acha pela relação
+        # da forma; e é o .pptx final que vai para a entrega.
+        qr = conferir_qr(slide, imagem_da_forma(z, slide, "QR Code - imagem"), url)
     marcas = [t for t in ("claude", "anthropic", "de IA - Revisar", "! Motivo") if t.encode("utf-8").lower() in junto.lower()]
-    return {"slides": len(slides), "marcas_de_ia": marcas, "textos_perto_da_borda": perto}
+    return {"slides": len(slides), "marcas_de_ia": marcas, "textos_perto_da_borda": perto, "qr": qr}
 
 
 # ---------------------------------------------------------------------------------------------- linha de comando
@@ -958,21 +1025,20 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--conteudo", type=Path, default=CONTEUDO)
     ap.add_argument("--saida", type=Path, default=SAIDA)
     ap.add_argument("--pdf", action="store_true", help="apaga o guia, mede o texto e exporta o PDF pelo PowerPoint")
-    ap.add_argument("--gerar-qr", action="store_true", help="refaz o QR Code (precisa do pacote segno)")
     ap.add_argument("--copiar-para", type=Path, default=None, help="pasta que recebe o .pptx e o .pdf (a de entrega no clone)")
     ap.add_argument("--registro", type=Path, default=REGISTRO)
     args = ap.parse_args(argv)
     falhas: list[str] = []
     try:
         url = ler_conteudo(args.conteudo.read_text(encoding="utf-8"))["qr"].paragrafos[0]
-        if args.gerar_qr:
-            gerar_qr(url, QR)
-        qr_lido = conferir_qr(QR, url) if QR.is_file() else False
-        if qr_lido is False:
-            falhas.append("o QR Code não lê o endereço do repositório")
         rascunho = args.saida.with_name(args.saida.stem + "-rascunho.pptx") if args.pdf else args.saida
         rel = montar(args.modelo, args.conteudo, FONTE_TCC, QR, rascunho)
-        rel["qr_lido_de_volta"] = qr_lido
+        # ! Alteração de IA - Revisar: (04/12/2026) as falhas da conferência do QR Code do .pptx montado (lado abaixo de 12 cm, ou
+        # leitura de volta diferente do endereço da seção `qr` do texto-fonte) entram nas falhas da geração; sai a leitura do PNG
+        # de origem pelo pyzbar.
+        # ! Motivo: sem o pyzbar na máquina, a conferência antiga devolvia "sem leitor" e a geração terminava com "tudo ok" sem ter
+        # lido o QR Code.
+        falhas += rel["qr"]["falhas"]
         d = dados_do_tcc(FONTE_TCC.read_text(encoding="utf-8"))
         if rel["resumo_palavras"] > 100:
             falhas.append(f"o resumo tem {rel['resumo_palavras']} palavras")
@@ -995,13 +1061,12 @@ def main(argv: list[str] | None = None) -> int:
             # segunda passada: as caixas de texto ganham a altura que o PowerPoint mediu, e o espaço entre as seções fica igual
             alturas = {x["nome"]: (x["texto_pt"] + x["margens_pt"]) / 72 * 2.54 for x in medidas[1:] if "texto_pt" in x}
             rel = montar(args.modelo, args.conteudo, FONTE_TCC, QR, rascunho, alturas=alturas)
-            rel["qr_lido_de_volta"] = qr_lido
             medidas = exportar(rascunho, args.saida, pdf, autor, titulo)
             rascunho.unlink(missing_ok=True)
             limpar_propriedades(args.saida, autor, titulo)
             rel["transbordos"] = transbordos(medidas)
             rel["pdf"] = conferir_pdf(pdf)
-            rel["pptx"] = conferir_pptx(args.saida)
+            rel["pptx"] = conferir_pptx(args.saida, url)
             rel["slides_no_powerpoint"] = medidas[0]["slides"]
             if rel["transbordos"]:
                 falhas.append("texto que transborda: " + "; ".join(rel["transbordos"]))
@@ -1013,6 +1078,13 @@ def main(argv: list[str] | None = None) -> int:
             # ! Motivo: é o arquivo que vai para a entrega, com o tamanho de slide que o PowerPoint gravou ao salvar.
             if rel["pptx"]["textos_perto_da_borda"]:
                 falhas.append("no .pptx final, texto a menos de 2 cm da borda: " + "; ".join(rel["pptx"]["textos_perto_da_borda"]))
+            # ! Alteração de IA - Revisar: (04/12/2026) o QR Code do .pptx final e o do PDF também são lidos de volta, e o do .pptx
+            # final tem o lado conferido; qualquer diferença é falha, antes da cópia para a pasta de entrega.
+            # ! Motivo: são os dois arquivos que vão para a entrega e para a impressão; a conferência da montagem vê o rascunho,
+            # antes de o PowerPoint salvar e exportar.
+            falhas += ["no .pptx final, " + f for f in rel["pptx"]["qr"]["falhas"]]
+            if rel["pdf"]["qr_lido"] != [url]:
+                falhas.append(f"no PDF, o QR Code lido de volta abre {' | '.join(rel['pdf']['qr_lido']) or 'nada'}, e não {url}")
             # ! Alteração de IA - Revisar: (02/12/2026) a cópia para a pasta de entrega só acontece se nenhuma conferência falhou.
             # ! Motivo: antes o banner ia para `TCC/Entrega_Banner_TCC` do clone mesmo com falha (texto na borda, fonte pequena),
             # e de lá seguia para o commit da entrega.
@@ -1033,7 +1105,7 @@ def main(argv: list[str] | None = None) -> int:
     args.registro.parent.mkdir(parents=True, exist_ok=True)
     args.registro.write_text(json.dumps(registro, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     for chave in ("resumo_palavras", "numeros_sem_origem", "texto_de_exemplo_que_ficou", "fonte_minima_pt", "formas_fora_do_slide",
-                  "textos_perto_da_borda", "espaco_entre_secoes_da_esquerda_cm", "lado_do_qr_cm", "grafico", "qr_lido_de_volta",
+                  "textos_perto_da_borda", "espaco_entre_secoes_da_esquerda_cm", "qr", "grafico",
                   "transbordos", "pdf", "pptx", "avisos"):
         if chave in rel:
             print(f"{chave}: {rel[chave]}")

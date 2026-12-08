@@ -1,0 +1,29 @@
+{
+  "_tag": "! Alteração de IA - Revisar: resultado da banca do TCC (apresentação de 07/12/2026), transcrito em 08/12/2026 da issue #104 do repositório da disciplina: as células da tabela foram lidas da página da issue pelo navegador do aplicativo, sem digitar os números, e as contas são conferidas por `ferramentas/resultado_da_banca.py`. ! Motivo: o Eric pediu as notas da banca na capa do README no fechamento do projeto (decisão 210); o repositório da disciplina é de acesso restrito à turma, então a capa e o painel leem deste arquivo, que fica no repositório público com a origem de cada número.",
+  "fonte": {
+    "issue": 104,
+    "titulo": "[TCC] Resultado da Banca - Squad 24",
+    "repositorio": "unicid-projeto-software-2026-2/squad-24-projeto",
+    "endereco": "https://github.com/unicid-projeto-software-2026-2/squad-24-projeto/issues/104",
+    "acesso": "restrito à turma",
+    "aberta_por": "orientador",
+    "aberta_em": "2026-12-08",
+    "transcrita_em": "2026-12-08"
+  },
+  "apresentacao": "2026-12-07",
+  "conceito": "Aprovado",
+  "como_ler_na_fonte": "O resultado do TCC é registrado como conceito (Aprovado). A tabela é um retorno detalhado da avaliação: cada avaliador atribuiu de 0 a 10 em quatro critérios (total de 0 a 40), e o total também aparece convertido para a escala de 0 a 10 (total ÷ 4).",
+  "tabela": [
+    ["Critério (0 a 10)", "Avaliador(a) 1", "Avaliador(a) 2", "Avaliador(a) 3", "Avaliador(a) 4", "Avaliador(a) 5", "Média"],
+    ["Inovação", "10,00", "9,00", "10,00", "10,00", "8,00", "9,40"],
+    ["Problema, Solução e Impacto", "9,00", "9,00", "8,00", "9,00", "10,00", "9,00"],
+    ["Demonstração e Qualidade Técnica", "10,00", "8,00", "9,00", "10,00", "10,00", "9,40"],
+    ["Comunicação e Arguição", "9,00", "9,00", "9,00", "9,00", "10,00", "9,20"],
+    ["Total (0 a 40)", "38,00", "35,00", "36,00", "38,00", "38,00", "37,00"],
+    ["Nota na escala 0 a 10", "9,50", "8,75", "9,00", "9,50", "9,50", "9,25"]
+  ],
+  "comentarios": [
+    {"avaliador": "Avaliador(a) 1", "texto": "Excelente, convém caminhar para um Mestrado"},
+    {"avaliador": "Avaliador(a) 3", "texto": "Investir em segurança do código e vulnerabilidades. Conceitos de harness pode ajudar em decisões futuras"}
+  ]
+}

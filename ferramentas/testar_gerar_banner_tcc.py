@@ -5,20 +5,42 @@
 # PowerPoint (XML bem formado, nenhum texto de exemplo, nenhuma fonte abaixo de 22 pt, QR Code ligado ao slide).
 # ! Motivo: o banner vai impresso em A0 e é conferido pelo orientador pelo checklist da issue; sem os testes, uma mudança no
 # gerador poderia deixar texto de exemplo do modelo, fonte abaixo de 22 pt ou número sem origem no documento sem ninguém notar.
+# ! Alteração de IA - Revisar: (04/12/2026) testes do QR Code de avaliação da banca: o leitor próprio (`ler_qr.py`) lê a imagem do
+# orientador, não lê nada numa imagem sem QR Code nem num QR Code com um módulo trocado e acha o QR Code dentro do PDF; no pacote
+# montado, o QR Code é a imagem do orientador, com 12 cm de lado, na posição do banner entregue em 04/12/2026, com a legenda
+# "Avaliação da Banca" e sem sobra do QR Code do repositório; a geração falha quando o QR Code não abre o endereço do texto-fonte
+# ou tem menos de 12 cm; e o banner guardado no repositório (.pptx e PDF) abre o link de avaliação.
+# ! Motivo: na issue #102 (03/12/2026) o orientador pediu esse QR Code, com no mínimo 12 x 12 cm; a troca foi feita à mão no .pptx
+# entregue, e o gerador, que ainda punha o QR Code do repositório com 8,8 cm, desfaria a troca na próxima geração sem nenhum teste
+# notar. A leitura de volta dependia do pyzbar, que não está mais na máquina, e a geração passava sem ler o QR Code.
 # Uso: python ferramentas/testar_gerar_banner_tcc.py
 """Testes de gerar_banner_tcc.py."""
 from __future__ import annotations
 
+import contextlib
+import io
+import json
 import re
 import sys
 import tempfile
 import unittest
 import zipfile
+import zlib
 from pathlib import Path
 from xml.dom import minidom
 
+from PIL import Image
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gerar_banner_tcc as g  # noqa: E402
+import ler_qr  # noqa: E402
+
+# ! Alteração de IA - Revisar: (04/12/2026) endereços e imagem usados nos testes do QR Code.
+# ! Motivo: o link de avaliação é o que o orientador deu na issue #102 e o que a imagem dele abre; o do repositório é o que o
+# banner deixou de levar, e serve para provar que a geração falha quando o texto-fonte e a imagem não batem.
+AVALIACAO = "https://asyncsoftware.com.br/a/hFHAFEdE3zjE4EklvN3LlQ"
+REPOSITORIO = "https://github.com/EricDerre/TCC"
+QR_DO_ORIENTADOR = g.PASTA / "QRCode_Avaliacao_Squad-24.png"   # cópia de TCC/Entrega_Banner_TCC/ do clone
 
 CONTEUDO = """<!-- comentário que some -->
 ## resumo
@@ -170,6 +192,107 @@ class TesteMargem(unittest.TestCase):
         self.assertEqual(g.textos_perto_da_borda(slide, tamanho=(largura, altura)), ["Rodapé (2.0 cm)"])
 
 
+# ! Alteração de IA - Revisar: (04/12/2026) testes do leitor de QR Code próprio (`ler_qr.py`), com a imagem real do orientador.
+# ! Motivo: a conferência do banner passa a depender desse leitor; se ele lesse errado ou "achasse" texto onde não há QR Code, o
+# banner podia sair com um QR Code que não abre o link de avaliação sem a geração falhar.
+def pdf_com_imagens(*imagens: Image.Image) -> bytes:
+    """PDF mínimo com cada imagem num objeto igual ao que o PowerPoint grava no banner: dicionário numa linha, FlateDecode,
+    comprimento direto e `stream` depois de CR LF (o QR Code em cinza de 1 bit; a logo, em RGB de 8 bits)."""
+    partes = [b"%PDF-1.7\r\n%\xb5\xb5\xb5\xb5\r\n"]
+    for k, im in enumerate(imagens, start=1):
+        cor, bits = {"1": (b"DeviceGray", 1), "L": (b"DeviceGray", 8), "RGB": (b"DeviceRGB", 8)}[im.mode]
+        dados = zlib.compress(im.tobytes())
+        partes.append(b"%d 0 obj\r\n<</Type/XObject/Subtype/Image/Width %d/Height %d/ColorSpace/%s/BitsPerComponent %d"
+                      b"/Interpolate false/Filter/FlateDecode/Length %d>>\r\nstream\r\n" % (k, im.width, im.height, cor, bits, len(dados))
+                      + dados + b"\r\nendstream\r\nendobj\r\n")
+    partes.append(b"trailer\r\n<<>>\r\n%%EOF\r\n")
+    return b"".join(partes)
+
+
+class TesteLeituraDoQr(unittest.TestCase):
+    def test_le_a_imagem_do_orientador(self):
+        self.assertEqual(ler_qr.ler_imagem(QR_DO_ORIENTADOR), [AVALIACAO])
+        self.assertEqual(ler_qr.ler_imagem(QR_DO_ORIENTADOR.read_bytes()), [AVALIACAO])
+
+    def test_imagem_sem_qr_code_nao_le_nada(self):
+        self.assertEqual(ler_qr.ler_imagem(Image.new("1", (300, 300), 1)), [])
+        self.assertEqual(ler_qr.ler_imagem(Image.new("RGB", (120, 45), (0, 48, 104))), [])   # um bloco da cor da logo
+
+    def test_qr_code_com_um_modulo_trocado_nao_e_lido(self):
+        # o símbolo do orientador tem 37 x 37 módulos de 23 px, depois de 92 px de margem: o módulo da linha 20, coluna 20
+        # (pixels 552 a 574) é de dados; com ele trocado, o texto não confere com os blocos de correção e nada é devolvido
+        im = Image.open(QR_DO_ORIENTADOR).convert("L")
+        im.paste(255 - im.getpixel((563, 563)), (552, 552, 575, 575))
+        self.assertEqual(ler_qr.ler_imagem(im), [])
+
+    def test_tabela_de_caracteres_declarada(self):
+        # um segmento ECI declara a tabela dos bytes seguintes: 26 é UTF-8, e o travessão vem em três bytes (E2 80 94); 23 é a
+        # Windows-1252, em que o travessão é o byte 97 e que o leitor não conhece: ele se recusa a ler, em vez de devolver o byte
+        # como outro caractere (em UTF-8 ou Latin-1, 97 não é o travessão)
+        def palavras(bits: str) -> list[int]:
+            bits += "0" * (-len(bits) % 8)
+            return [int(bits[i:i + 8], 2) for i in range(0, len(bits), 8)]
+
+        utf8 = palavras("0111" + "00011010" + "0100" + "00000011" + "11100010" + "10000000" + "10010100" + "0000")
+        self.assertEqual(ler_qr._decodificar(utf8, 1), "—")
+        windows = palavras("0111" + "00010111" + "0100" + "00000001" + "10010111" + "0000")
+        with self.assertRaises(ler_qr.ErroDeLeitura):
+            ler_qr._decodificar(windows, 1)
+
+    def test_le_o_qr_code_dentro_do_pdf(self):
+        logo = Image.new("RGB", (120, 45), (0, 48, 104))
+        pdf = pdf_com_imagens(logo, Image.open(QR_DO_ORIENTADOR))
+        self.assertEqual(ler_qr.ler_pdf(pdf), [AVALIACAO])
+        self.assertEqual(ler_qr.ler_pdf(pdf_com_imagens(logo)), [])
+
+
+# ! Alteração de IA - Revisar: (04/12/2026) testes da conferência do QR Code do banner (`conferir_qr`): o lado mínimo de 12 cm,
+# lido da forma no slide, e a leitura de volta da imagem, comparada com o endereço do texto-fonte.
+# ! Motivo: são as duas exigências do orientador na issue #102; antes o lado era calculado pelo espaço acima do rodapé (8,8 cm) e a
+# leitura de volta, sem o pyzbar, não reprovava nada.
+def pic(nome: str, x: float, y: float, w: float, h: float) -> str:
+    return (f'<p:pic><p:nvPicPr><p:cNvPr id="190" name="{nome}"/><p:cNvPicPr/><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="rIdQR"/>'
+            f'</p:blipFill><p:spPr><a:xfrm><a:off x="{g.emu(x)}" y="{g.emu(y)}"/><a:ext cx="{g.emu(w)}" cy="{g.emu(h)}"/></a:xfrm>'
+            f'</p:spPr></p:pic>')
+
+
+class TesteConferenciaDoQr(unittest.TestCase):
+    def test_qr_code_de_12_cm_que_abre_o_link(self):
+        slide = "<p:spTree>" + pic("QR Code - imagem", 69.965, 100.979, 12.0, 12.0) + "</p:spTree>"
+        r = g.conferir_qr(slide, QR_DO_ORIENTADOR.read_bytes(), AVALIACAO)
+        self.assertEqual(r["falhas"], [])
+        self.assertAlmostEqual(r["lado_cm"], 12.0)
+        self.assertEqual(r["lido"], [AVALIACAO])
+
+    def test_qr_code_abaixo_de_12_cm_falha(self):
+        for w, h in ((11.9, 11.9), (12.0, 11.9)):      # vale o lado menor
+            slide = "<p:spTree>" + pic("QR Code - imagem", 69.965, 100.979, w, h) + "</p:spTree>"
+            r = g.conferir_qr(slide, QR_DO_ORIENTADOR.read_bytes(), AVALIACAO)
+            self.assertAlmostEqual(r["lado_cm"], 11.9)
+            self.assertEqual(len(r["falhas"]), 1, r["falhas"])
+            self.assertIn("11.9", r["falhas"][0])
+
+    def test_qr_code_que_abre_outro_endereco_falha(self):
+        slide = "<p:spTree>" + pic("QR Code - imagem", 69.965, 100.979, 12.0, 12.0) + "</p:spTree>"
+        r = g.conferir_qr(slide, QR_DO_ORIENTADOR.read_bytes(), REPOSITORIO)
+        self.assertEqual(len(r["falhas"]), 1, r["falhas"])
+        self.assertIn(REPOSITORIO, r["falhas"][0])
+
+    def test_banner_sem_o_qr_code_falha(self):
+        r = g.conferir_qr("<p:spTree></p:spTree>", None, AVALIACAO)
+        self.assertIsNone(r["lado_cm"])
+        self.assertEqual(r["lido"], [])
+        self.assertEqual(len(r["falhas"]), 2, r["falhas"])
+
+
+def midia_da_forma(z: zipfile.ZipFile, slide: str, nome: str) -> bytes:
+    """Os bytes da imagem que a forma `nome` mostra, pelo r:embed dela e pelo rels do slide."""
+    rid = re.search(r'name="' + re.escape(nome) + r'".*?r:embed="([^"]+)"', slide, flags=re.S).group(1)
+    rels = z.read("ppt/slides/_rels/slide1.xml.rels").decode("utf-8")
+    alvo = re.search(r'Id="' + re.escape(rid) + r'"[^>]*Target="\.\./media/([^"]+)"', rels).group(1)
+    return z.read("ppt/media/" + alvo)
+
+
 class TestePacote(unittest.TestCase):
     """Monta o banner de verdade, sem o PowerPoint, a partir do modelo e do texto do repositório."""
 
@@ -177,16 +300,16 @@ class TestePacote(unittest.TestCase):
     def setUpClass(cls):
         cls.pasta = tempfile.TemporaryDirectory()
         cls.saida = Path(cls.pasta.name) / "banner.pptx"
-        cls.qr = Path(cls.pasta.name) / "qr.png"
-        g.gerar_qr("https://github.com/EricDerre/TCC", cls.qr, exigir=False)
-        if not cls.qr.exists():
-            cls.qr = g.QR
+        # ! Alteração de IA - Revisar: (04/12/2026) o pacote é montado com o QR Code do próprio gerador (`g.QR`), sem gerar outro.
+        # ! Motivo: antes o teste gerava, pelo segno, um QR Code do repositório; o banner passou a levar a imagem do orientador.
+        cls.qr = g.QR
         cls.relatorio = g.montar(g.MODELO, g.CONTEUDO, g.FONTE_TCC, cls.qr, cls.saida)
         with zipfile.ZipFile(cls.saida) as z:
             cls.slide = z.read("ppt/slides/slide1.xml").decode("utf-8")
             cls.rels = z.read("ppt/slides/_rels/slide1.xml.rels").decode("utf-8")
             cls.tamanho = g.tamanho_do_slide(z.read("ppt/presentation.xml").decode("utf-8"))
             cls.nomes = z.namelist()
+            cls.midia_do_qr = midia_da_forma(z, cls.slide, "QR Code - imagem")
 
     @classmethod
     def tearDownClass(cls):
@@ -204,10 +327,39 @@ class TestePacote(unittest.TestCase):
         self.assertTrue(tamanhos)
         self.assertGreaterEqual(min(tamanhos), 22)
 
-    def test_qr_code_ligado_ao_slide(self):
-        self.assertIn("ppt/media/qr-repositorio.png", self.nomes)
-        self.assertIn('Target="../media/qr-repositorio.png"', self.rels)
-        self.assertIn('name="QR Code - imagem"', self.slide)
+    # ! Alteração de IA - Revisar: (04/12/2026) o QR Code do pacote passa a ser conferido pela imagem que a forma mostra (a do
+    # orientador, que abre o link de avaliação), pela posição e pelo lado do banner entregue e pela legenda; nenhum texto do slide
+    # pode citar o repositório.
+    # ! Motivo: o teste antigo só via o arquivo `qr-repositorio.png` ligado ao slide; uma volta ao QR Code do repositório, ou ao
+    # cálculo antigo (8,8 cm em y = 104,4 cm), passaria. Os valores esperados são os do .pptx entregue em 04/12/2026 (commit
+    # 795d3e1 do clone), medidos em cm a partir das coordenadas dele.
+    def test_qr_code_do_orientador_no_banner(self):
+        self.assertEqual(self.midia_do_qr, QR_DO_ORIENTADOR.read_bytes())
+        self.assertEqual(ler_qr.ler_imagem(self.midia_do_qr), [AVALIACAO])
+        self.assertNotIn("github.com/EricDerre", self.slide)
+
+    def test_qr_code_na_posicao_do_banner_entregue(self):
+        for nome, esperado in (("QR Code - imagem", (69.965, 100.979, 12.0, 12.0)),
+                               ("QR Code - legenda", (70.117, 113.296, 11.697, 1.963))):
+            for valor, alvo, eixo in zip(caixa(self.slide, nome), esperado, "xywh"):
+                self.assertAlmostEqual(valor, alvo, delta=0.01, msg=f"{nome}, {eixo}")
+
+    def test_legenda_do_qr_code(self):
+        corpo = g._exigir(self.slide, "QR Code - legenda").group(0)
+        paragrafos = ["".join(re.findall(r"<a:t>(.*?)</a:t>", p)) for p in re.findall(r"<a:p>.*?</a:p>", corpo, flags=re.S)]
+        self.assertEqual(paragrafos, ["Avaliação da Banca"])
+        self.assertEqual(re.findall(r'<a:rPr[^>]* sz="(\d+)" b="(\d)"', corpo), [("2200", "1")])
+
+    def test_conferencia_do_qr_no_relatorio(self):
+        self.assertEqual(self.relatorio["qr"]["falhas"], [])
+        self.assertGreaterEqual(self.relatorio["qr"]["lado_cm"], 12.0)
+
+    def test_conferencia_do_pptx_acha_a_imagem_pela_forma(self):
+        # a mesma conferência que roda no .pptx final, depois do PowerPoint: a imagem é achada pela forma, não pelo nome do arquivo
+        qr = g.conferir_pptx(self.saida, AVALIACAO)["qr"]
+        self.assertEqual(qr["falhas"], [])
+        self.assertEqual(qr["lido"], [AVALIACAO])
+        self.assertEqual(len(g.conferir_pptx(self.saida, REPOSITORIO)["qr"]["falhas"]), 1)
 
     def test_resumo_e_numeros_conferidos(self):
         self.assertLessEqual(self.relatorio["resumo_palavras"], 100)
@@ -239,6 +391,58 @@ class TestePacote(unittest.TestCase):
             xl, _, wl, _ = caixa(self.slide, nome)
             self.assertGreaterEqual(xl, x - 1e-3, nome)
             self.assertLessEqual(xl + wl, x + w + 1e-3, nome)
+
+
+# ! Alteração de IA - Revisar: (04/12/2026) testes da geração inteira, sem o PowerPoint: com o texto-fonte do repositório ela passa
+# e lê o link de avaliação; com o endereço do texto-fonte trocado pelo do repositório, ela falha.
+# ! Motivo: um QR Code que não abre o endereço da seção `qr` do texto-fonte tem de reprovar a geração, porque só a banca notaria o
+# erro, na apresentação; antes, sem o pyzbar, `conferir_qr` devolvia "sem leitor" e a geração terminava com "tudo ok" sem ter lido
+# o QR Code.
+class TesteGeracao(unittest.TestCase):
+    def setUp(self):
+        self.pasta = tempfile.TemporaryDirectory()
+        self.addCleanup(self.pasta.cleanup)
+        self.dir = Path(self.pasta.name)
+
+    def gerar(self, *extra: str) -> tuple[int, dict]:
+        registro = self.dir / "registro.json"
+        with contextlib.redirect_stdout(io.StringIO()):
+            codigo = g.main(["--saida", str(self.dir / "banner.pptx"), "--registro", str(registro), *extra])
+        return codigo, json.loads(registro.read_text(encoding="utf-8"))
+
+    def test_gera_sem_falhas_com_o_texto_do_repositorio(self):
+        codigo, registro = self.gerar()
+        self.assertEqual(registro["falhas"], [])
+        self.assertEqual(codigo, 0)
+        self.assertEqual(registro.get("qr", {}).get("lido"), [AVALIACAO])
+
+    def test_falha_quando_o_qr_code_nao_abre_o_endereco_do_texto(self):
+        texto = re.sub(r"(## qr\n\n)\S+", lambda m: m.group(1) + REPOSITORIO, g.CONTEUDO.read_text(encoding="utf-8"), count=1)
+        conteudo = self.dir / "banner-tcc.md"
+        conteudo.write_text(texto, encoding="utf-8")
+        codigo, registro = self.gerar("--conteudo", str(conteudo))
+        self.assertEqual(codigo, 1)
+        self.assertTrue(any(REPOSITORIO in f for f in registro["falhas"]), registro["falhas"])
+
+
+# ! Alteração de IA - Revisar: (04/12/2026) o banner guardado no repositório (`Documentacao/banner/Banner_TCC_Squad-24.pptx` e o
+# PDF ao lado) tem o QR Code de pelo menos 12 cm e abre o link de avaliação, lido também de dentro do PDF.
+# ! Motivo: o gerador grava esses dois arquivos mesmo quando alguma conferência falha; o PDF é o que vai para a impressão em A0, e
+# o .pptx de 02/12/2026 ainda levava o QR Code do repositório, com 8,8 cm.
+class TesteBannerDoRepositorio(unittest.TestCase):
+    def test_pptx_abre_o_link_de_avaliacao(self):
+        with zipfile.ZipFile(g.SAIDA) as z:
+            slide = z.read("ppt/slides/slide1.xml").decode("utf-8")
+            midia = midia_da_forma(z, slide, "QR Code - imagem")
+        _, _, w, h = caixa(slide, "QR Code - imagem")
+        self.assertGreaterEqual(min(w, h), 12.0 - 1e-6)
+        self.assertEqual(ler_qr.ler_imagem(midia), [AVALIACAO])
+        # o arquivo salvo pelo PowerPoint renomeia a imagem (image2.png) e a liga por outro rId; a conferência acha do mesmo jeito
+        self.assertEqual(g.conferir_pptx(g.SAIDA, AVALIACAO)["qr"]["falhas"], [])
+
+    def test_pdf_abre_o_link_de_avaliacao(self):
+        self.assertEqual(ler_qr.ler_pdf(g.SAIDA.with_suffix(".pdf")), [AVALIACAO])
+        self.assertEqual(g.conferir_pdf(g.SAIDA.with_suffix(".pdf"))["qr_lido"], [AVALIACAO])
 
 
 if __name__ == "__main__":

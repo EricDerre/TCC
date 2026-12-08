@@ -18,6 +18,11 @@ from collections.abc import Callable
 from pathlib import Path
 
 import painel_textos as pt
+# ! Alteração de IA - Revisar: (08/12/2026, fechamento do projeto, decisão 210) o painel passa a ler o resultado da banca por `resultado_da_banca`:
+# o Início ganha o bloco "O resultado da banca" (`bloco_da_banca`), e a leitura da apresentação do README pula o bloco da capa que o mesmo script escreve.
+# ! Motivo: o TCC foi aprovado pela banca em 07/12/2026, e o Eric pediu o resultado na capa do README e no Início do painel; a capa ficou entre os selos e o
+# parágrafo de apresentação, e `apresentacao_do_readme`, que pega o primeiro parágrafo depois dos selos, passou a devolver o "Como ler" da capa.
+import resultado_da_banca as rb
 
 RAIZ = Path(__file__).resolve().parents[1]
 README = RAIZ / "README.md"
@@ -185,7 +190,13 @@ def _paragrafos(md: str) -> list[str]:
 
 
 def apresentacao_do_readme(readme_md: str) -> str:
-    """O parágrafo que apresenta o projeto, logo abaixo do título e dos selos do README."""
+    """O parágrafo que apresenta o projeto, logo abaixo do título, dos selos e do resultado da banca do README."""
+    # ! Alteração de IA - Revisar: (08/12/2026, decisão 210) o bloco do resultado da banca, entre as marcas que `resultado_da_banca.py` escreve, sai antes
+    # da busca pelo parágrafo.
+    # ! Motivo: as marcas são comentários e somem em `sem_comentarios`, mas o conteúdo fica; o "Como ler" da capa começa com negrito, não com selo, citação
+    # ou tabela, e era devolvido como a apresentação do projeto.
+    if rb.INICIO in readme_md and rb.FIM in readme_md:
+        readme_md = readme_md[:readme_md.index(rb.INICIO)] + readme_md[readme_md.index(rb.FIM) + len(rb.FIM):]
     topo = pt.sem_comentarios(readme_md).split("\n## ")[0]
     for p in _paragrafos(topo):
         if not p.startswith(("#", "[![", ">", "|")):
@@ -543,11 +554,37 @@ def secoes_das_fases(nav: list, road: dict, readme_md: str | None = None, fluxo:
     return "\n".join(secao_fase(f, nav, road, readme_md, fluxo, figura) for f in FASES)
 
 
-def secao_inicio(dados: dict, pend: list, road: dict, nav: list, readme_md: str | None = None, fluxo: dict | None = None) -> str:
-    """A aba Início: o que o projeto é, o problema, como o agente trabalha, o caminho das fases, onde o projeto está, o que já se descobriu, o que ainda não dá
-    para afirmar, o que espera decisão, as próximas corridas e o mapa do painel."""
+# ! Alteração de IA - Revisar: (08/12/2026, fechamento do projeto, decisão 210) função nova: o bloco "O resultado da banca" do Início, lido da transcrição
+# da issue #104 por `resultado_da_banca`, em cartões (o conceito, a nota e a média de cada critério com as notas dos avaliadores), com o "Como ler", os
+# comentários da banca e a fonte.
+# ! Motivo: o Eric pediu o resultado da banca no Início do painel, ao fechar o projeto; os números saem do mesmo arquivo da capa do README, e o bloco não
+# usa tabela porque o painel recolhe tabela solta como se fosse dado (teste do Início).
+def bloco_da_banca(banca: dict) -> str:
+    """O resultado da banca no Início: a frase do resultado, os cartões, como ler, os comentários e a fonte. Vazio quando não há transcrição."""
+    if not banca:
+        return ""
+    _, criterios, _, _, _ = rb.partes(banca)
+    r = rb.resumo(banca)
+    t = rb.frases(banca)
+    cartoes = [("Resultado da banca", r["conceito"], f'apresentação em {r["apresentacao"]}'),
+               ("Nota no retorno detalhado", f'{rb.br(r["nota"])} de 10',
+                f'{rb.br(r["total"], 0)} de {r["maximo_do_total"]} pontos, média de {rb.extenso(r["avaliadores"])} avaliadores')]
+    cartoes += [(c[0], c[-1], "notas: " + " · ".join(c[1:-1])) for c in criterios]
+    kp = '<div class="kpis">' + "".join(f"<div class='kpi'><span>{_esc(a)}</span><b>{_esc(b)}</b><small>{_esc(s)}</small></div>" for a, b, s in cartoes) + "</div>"
+    como_ler = (f'<strong>Como ler:</strong> os dois primeiros cartões dão o resultado; cada um dos outros é um critério da banca, com a média em destaque e, '
+                f'embaixo, a nota de cada avaliador, do 1 ao {r["avaliadores"]}, de 0 a 10; quanto maior, melhor. A nota de 0 a 10 é o total dos '
+                f'{rb.extenso(r["criterios"])} critérios dividido por {r["criterios"]}.')
+    return (f'<h2>O resultado da banca</h2><p>{pt.inline(t["resultado"])}</p>{kp}<p class="nota">{como_ler}</p>'
+            f'<p>{pt.inline(t["comentarios"])}</p><p class="nota">{pt.inline(t["fonte"])}</p>')
+
+
+def secao_inicio(dados: dict, pend: list, road: dict, nav: list, readme_md: str | None = None, fluxo: dict | None = None,
+                 banca: dict | None = None) -> str:
+    """A aba Início: o que o projeto é, o resultado da banca, o problema, como o agente trabalha, o caminho das fases, onde o projeto está, o que já se
+    descobriu, o que ainda não dá para afirmar, o que espera decisão, as próximas corridas e o mapa do painel. Sem `banca`, lê a transcrição do resultado."""
     readme_md = README.read_text(encoding="utf-8") if readme_md is None else readme_md
     fluxo = ler_fluxo() if fluxo is None else fluxo
+    banca = (rb.carregar() if rb.DADOS.exists() else {}) if banca is None else banca
     nav_ids = {sid for _, abas in nav for sid, _, _ in abas}
     perguntas = tabela_do_readme(readme_md)
     fichas = [f for b in pend for f in b.fichas]
@@ -601,6 +638,7 @@ def secao_inicio(dados: dict, pend: list, road: dict, nav: list, readme_md: str 
 <h1>O projeto em uma página</h1>
 <p class="lead">{pt.inline(apresentacao_do_readme(readme_md))}</p>
 {kp}
+{bloco_da_banca(banca)}
 <h2>O problema</h2>
 <div class="problema">{problema}</div>
 <h2>Como o agente trabalha</h2>
